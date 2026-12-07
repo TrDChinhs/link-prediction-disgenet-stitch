@@ -1,0 +1,10 @@
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+== gon 1 gk bo dem duong+ease them z (21 cot, 796 cay, 1371 s) mu 0.1: A MRR 0.4456 H@1 0.4012 H@10 0.5268
+   so voi 2 gk: A MRR 0.4547 H@1 0.4148 H@10 0.5280 | -0.0091 [-0.0108, -0.0075] | H@1 -0.0136 [-0.0161, -0.0111] | H@10 -0.0012 [-0.0037, +0.0011]
+   so voi gk1: A MRR 0.4472 H@1 0.4053 H@10 0.5283 | -0.0015 [-0.0031, +0.0001] | H@1 -0.0041 [-0.0064, -0.0017] | H@10 -0.0015 [-0.0038, +0.0010]
+   so voi 1 gk: A MRR 0.4524 H@1 0.4101 H@10 0.5293 | -0.0068 [-0.0083, -0.0053] | H@1 -0.0090 [-0.0111, -0.0069] | H@10 -0.0024 [-0.0047, +0.0000]
+   so voi 1 gk bo dem duong+ease them: A MRR 0.4526 H@1 0.4097 H@10 0.5324 | -0.0070 [-0.0083, -0.0057] | H@1 -0.0085 [-0.0104, -0.0065] | H@10 -0.0056 [-0.0077, -0.0033]
+   so voi nhe GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | -0.0129 [-0.0149, -0.0109] | H@1 -0.0132 [-0.0160, -0.0104] | H@10 -0.0128 [-0.0156, -0.0099]
+   so voi chinh 10 the gioi: A MRR 0.4705 H@1 0.4285 H@10 0.5478 | -0.0249 [-0.0270, -0.0228] | H@1 -0.0273 [-0.0303, -0.0245] | H@10 -0.0210 [-0.0237, -0.0182]
+z dg: exit 0 11-23 06:06

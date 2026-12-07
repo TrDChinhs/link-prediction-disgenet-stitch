@@ -1,0 +1,4 @@
+NUA B gon 1 gk bo dem duong+ease them don dieu tru jaccard+ban cung top_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: MRR 0.4653 H@1 0.4247 H@10 0.5401
+   so voi 2 gk: B MRR 0.4712 H@1 0.4317 H@10 0.5451 | -0.0059 [-0.0073, -0.0045] | H@1 -0.0070 [-0.0092, -0.0049] | H@10 -0.0050 [-0.0072, -0.0027]
+   so voi nhe GPU + luat: B MRR 0.4633 H@1 0.4199 H@10 0.5429 | +0.0020 [+0.0003, +0.0038] | H@1 +0.0048 [+0.0024, +0.0074] | H@10 -0.0028 [-0.0056, +0.0000]
+   so voi chinh 10 the gioi: B MRR 0.4760 H@1 0.4354 H@10 0.5506 | -0.0106 [-0.0124, -0.0089] | H@1 -0.0107 [-0.0134, -0.0082] | H@10 -0.0105 [-0.0131, -0.0079]

@@ -1,0 +1,49 @@
+top giau1: (18810, 500) | MRR 0.3290 | top 100 0.6209 | top 500 0.7403 | hoa lech 0 | 34 s
+cot co ban giau1: (18810, 500, 5), 27 s
+cot jac giau1: (18810, 500, 4), 54 s
+cot ease giau1 num [64, 64]: (18810, 500, 4), 26 s
+cot luat giau1 num [5, 5]: (18810, 500, 4), 49 s
+cot svd giau1: (18810, 500, 7), TB [0.107  0.4074 0.3352 0.4252 0.1286 0.3808 0.1403], 35 s
+top giau2: (18176, 500) | MRR 0.3310 | top 100 0.6233 | top 500 0.7528 | hoa lech 0 | 29 s
+cot co ban giau2: (18176, 500, 5), 13 s
+cot jac giau2: (18176, 500, 4), 36 s
+cot ease giau2 num [64, 64]: (18176, 500, 4), 25 s
+cot luat giau2 num [5, 5]: (18176, 500, 4), 29 s
+cot svd giau2: (18176, 500, 7), TB [0.1068 0.4102 0.3374 0.4238 0.1284 0.3819 0.1405], 19 s
+top giau3: (18424, 500) | MRR 0.3278 | top 100 0.6157 | top 500 0.7444 | hoa lech 0 | 24 s
+cot co ban giau3: (18424, 500, 5), 16 s
+cot jac giau3: (18424, 500, 4), 51 s
+cot ease giau3 num [64, 64]: (18424, 500, 4), 33 s
+cot luat giau3 num [5, 5]: (18424, 500, 4), 42 s
+cot svd giau3: (18424, 500, 7), TB [0.1063 0.4064 0.3342 0.4227 0.1278 0.3792 0.1397], 19 s
+== khong_gpu_svd_de_giau+giau1+giau2+giau3 giam khao 1 (24 cot, 1051 cay, 1763 s) mu 0.1: A MRR 0.4547 H@1 0.4140 H@10 0.5322
+   so voi giam khao 1 co GPU: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0118 [+0.0097, +0.0137] | H@10 +0.0025 [-0.0003, +0.0052]
+   so voi giam khao 1 khong GPU 1 the gioi: A MRR 0.4472 H@1 0.4053 H@10 0.5283 | +0.0076 [+0.0064, +0.0088] | H@10 +0.0039 [+0.0020, +0.0059]
+oof phan 0: 413 cay, 2281 s
+oof phan 1: 1180 cay, 3478 s
+oof phan 2: 315 cay, 3910 s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 oof: xong, 3910 s
+giau prf 0/18040 0s
+giau prf 10000/18040 22s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.1029 0.2289 0.0194]
+giau1 prf 0/18810 0s
+giau1 prf 10000/18810 23s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau1 (mu top 5 0.1): (18810, 500, 4), TB [-0.      0.1029  0.2281  0.0195]
+giau2 prf 0/18176 0s
+giau2 prf 10000/18176 22s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau2 (mu top 5 0.1): (18176, 500, 4), TB [0.     0.1018 0.227  0.0194]
+giau3 prf 0/18424 0s
+giau3 prf 10000/18424 22s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau3 (mu top 5 0.1): (18424, 500, 4), TB [-0.      0.1032  0.229   0.0195]
+valid prf 0/52328 0s
+valid prf 10000/52328 22s
+valid prf 20000/52328 44s
+valid prf 30000/52328 66s
+valid prf 40000/52328 89s
+valid prf 50000/52328 111s
+   khong_gpu_svd_de_giau+giau1+giau2+giau3 prf valid (mu top 5 0.1): (52328, 500, 4), TB [-0.      0.1015  0.2196  0.0205]
+== khong_gpu_svd_de_giau+giau1+giau2+giau3 BAN NHE KHONG GPU (28 cot, 359 cay, 1142 s) mu 0.1: A MRR 0.4615 H@1 0.4196 H@10 0.5382
+   so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0091 [+0.0072, +0.0112] | H@10 +0.0026 [-0.0002, +0.0055]
+   so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | +0.0029 [+0.0011, +0.0047] | H@10 -0.0014 [-0.0041, +0.0015]
+   so voi ban khong GPU 1 the gioi: A MRR 0.4547 H@1 0.4148 H@10 0.5280 | +0.0067 [+0.0053, +0.0081] | H@10 +0.0102 [+0.0079, +0.0126]
+   so voi ban co GPU 4 the gioi: A MRR 0.4593 H@1 0.4145 H@10 0.5424 | +0.0022 [+0.0003, +0.0040] | H@10 -0.0041 [-0.0070, -0.0014]

@@ -1,0 +1,39 @@
+== 2026-11-21 tron 2 ban (tron2.py): nua A (chon w, c)
+trung binh 329/500 ung vien chung | dap an: ca 2 0.7640, chi chinh 0.0508, chi khong GPU 0.0131, khong ban nao 0.1722
+nua A: ban chinh MRR 0.4705 H@1 0.4285 H@10 0.5478 | khong GPU MRR 0.4663 H@1 0.4262 H@10 0.5403
+w 0.3 c 0.0: A MRR 0.4731 H@1 0.4330 H@10 0.5481 | so voi ban chinh +0.0025
+w 0.4 c 0.0: A MRR 0.4738 H@1 0.4335 H@10 0.5499 | so voi ban chinh +0.0033
+w 0.5 c 0.0: A MRR 0.4741 H@1 0.4340 H@10 0.5503 | so voi ban chinh +0.0036
+w 0.6 c 0.0: A MRR 0.4742 H@1 0.4334 H@10 0.5503 | so voi ban chinh +0.0036
+w 0.7 c 0.0: A MRR 0.4737 H@1 0.4327 H@10 0.5504 | so voi ban chinh +0.0032
+w 0.8 c 0.0: A MRR 0.4729 H@1 0.4318 H@10 0.5494 | so voi ban chinh +0.0024
+w 0.9 c 0.0: A MRR 0.4721 H@1 0.4306 H@10 0.5487 | so voi ban chinh +0.0015
+w 1.0 c 0.0: A MRR 0.4705 H@1 0.4285 H@10 0.5478 | so voi ban chinh +0.0000
+w 0.3 c 0.5: A MRR 0.4731 H@1 0.4330 H@10 0.5481 | so voi ban chinh +0.0025
+w 0.4 c 0.5: A MRR 0.4738 H@1 0.4335 H@10 0.5497 | so voi ban chinh +0.0033
+w 0.5 c 0.5: A MRR 0.4741 H@1 0.4340 H@10 0.5503 | so voi ban chinh +0.0036
+w 0.6 c 0.5: A MRR 0.4741 H@1 0.4334 H@10 0.5503 | so voi ban chinh +0.0036
+w 0.7 c 0.5: A MRR 0.4737 H@1 0.4327 H@10 0.5504 | so voi ban chinh +0.0031
+w 0.8 c 0.5: A MRR 0.4729 H@1 0.4318 H@10 0.5494 | so voi ban chinh +0.0024
+w 0.9 c 0.5: A MRR 0.4721 H@1 0.4306 H@10 0.5486 | so voi ban chinh +0.0015
+w 1.0 c 0.5: A MRR 0.4705 H@1 0.4285 H@10 0.5478 | so voi ban chinh +0.0000
+w 0.3 c 1.0: A MRR 0.4731 H@1 0.4330 H@10 0.5480 | so voi ban chinh +0.0025
+w 0.4 c 1.0: A MRR 0.4738 H@1 0.4335 H@10 0.5497 | so voi ban chinh +0.0032
+w 0.5 c 1.0: A MRR 0.4741 H@1 0.4340 H@10 0.5503 | so voi ban chinh +0.0036
+w 0.6 c 1.0: A MRR 0.4741 H@1 0.4334 H@10 0.5502 | so voi ban chinh +0.0036
+w 0.7 c 1.0: A MRR 0.4737 H@1 0.4327 H@10 0.5503 | so voi ban chinh +0.0031
+w 0.8 c 1.0: A MRR 0.4729 H@1 0.4318 H@10 0.5492 | so voi ban chinh +0.0023
+w 0.9 c 1.0: A MRR 0.4721 H@1 0.4306 H@10 0.5486 | so voi ban chinh +0.0015
+w 1.0 c 1.0: A MRR 0.4705 H@1 0.4285 H@10 0.5478 | so voi ban chinh +0.0000
+w 0.3 c 2.0: A MRR 0.4730 H@1 0.4330 H@10 0.5479 | so voi ban chinh +0.0025
+w 0.4 c 2.0: A MRR 0.4738 H@1 0.4335 H@10 0.5497 | so voi ban chinh +0.0032
+w 0.5 c 2.0: A MRR 0.4741 H@1 0.4340 H@10 0.5503 | so voi ban chinh +0.0035
+w 0.6 c 2.0: A MRR 0.4741 H@1 0.4334 H@10 0.5502 | so voi ban chinh +0.0035
+w 0.7 c 2.0: A MRR 0.4736 H@1 0.4327 H@10 0.5503 | so voi ban chinh +0.0031
+w 0.8 c 2.0: A MRR 0.4729 H@1 0.4318 H@10 0.5492 | so voi ban chinh +0.0023
+w 0.9 c 2.0: A MRR 0.4720 H@1 0.4306 H@10 0.5486 | so voi ban chinh +0.0015
+w 1.0 c 2.0: A MRR 0.4705 H@1 0.4285 H@10 0.5478 | so voi ban chinh +0.0000
+== TOT NHAT nua A w 0.6 c 0.0: MRR 0.4742 H@1 0.4334 H@10 0.5503 | so voi ban chinh +0.0036 [+0.0027, +0.0046] | so voi khong GPU +0.0079 [+0.0065, +0.0093]
+
+[exited with code 0]
+== NUA B w 0.6 c 0.0: MRR 0.4792 H@1 0.4392 H@10 0.5536 | ban chinh MRR 0.4760 H@1 0.4354 H@10 0.5506 | so voi ban chinh +0.0032 [+0.0022, +0.0042] | so voi khong GPU +0.0080 [+0.0067, +0.0094]

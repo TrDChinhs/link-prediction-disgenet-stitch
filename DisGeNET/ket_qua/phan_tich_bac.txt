@@ -1,0 +1,37 @@
+tong: phieu MRR 0.2743 | tot nhat MRR 0.3193 | khong cau 10.2%
+  chieu benh -> gen: phieu 0.2738 | tot nhat 0.3293 | khong cau 10.2%
+  chieu gen -> benh: phieu 0.2748 | tot nhat 0.3094 | khong cau 10.2%
+
+== theo bac cua DAP AN (test, 2 chieu) ==
+      bac  so cau  ti le | phieu MRR tot nhat MRR   H@10 | khong cau
+   0-0       1216   4.6% |    0.0001       0.0000  0.000 |    100.0%
+   1-2       1244   4.8% |    0.0521       0.0383  0.067 |     20.9%
+   3-5       1228   4.7% |    0.1329       0.0892  0.156 |     11.0%
+   6-20      4581  17.5% |    0.2262       0.2116  0.313 |      5.9%
+  21-100    13104  50.1% |    0.3194       0.3675  0.507 |      4.1%
+ 101-        4791  18.3% |    0.3604       0.5037  0.694 |      5.2%
+
+== theo bac cua NUT HOI (test, 2 chieu) ==
+      bac  so cau  ti le | phieu MRR tot nhat MRR   H@10 | khong cau
+   0-0       1216   4.6% |    0.0001       0.0518  0.113 |    100.0%
+   1-2       1244   4.8% |    0.2346       0.2766  0.391 |     20.9%
+   3-5       1228   4.7% |    0.3038       0.3288  0.453 |     11.0%
+   6-20      4581  17.5% |    0.3355       0.3661  0.496 |      5.9%
+  21-100    13104  50.1% |    0.3142       0.3535  0.489 |      4.1%
+ 101-        4791  18.3% |    0.1789       0.2579  0.379 |      5.2%
+
+-- dap an la gen (chieu benh -> gen) --
+  bac 0-0:    469 cau | phieu 0.0001 | tot nhat 0.0001 | khong cau 100.0%
+  bac 1-2:    509 cau | phieu 0.0352 | tot nhat 0.0453 | khong cau 26.9%
+  bac 3-5:    507 cau | phieu 0.0688 | tot nhat 0.0751 | khong cau 16.8%
+  bac 6-20:   2131 cau | phieu 0.1961 | tot nhat 0.2229 | khong cau 9.4%
+  bac 21-100:   8013 cau | phieu 0.3288 | tot nhat 0.3897 | khong cau 4.6%
+  bac 101-:   1453 cau | phieu 0.3277 | tot nhat 0.4464 | khong cau 4.8%
+
+-- dap an la benh (chieu gen -> benh) --
+  bac 0-0:    747 cau | phieu 0.0001 | tot nhat 0.0000 | khong cau 100.0%
+  bac 1-2:    735 cau | phieu 0.0638 | tot nhat 0.0334 | khong cau 16.7%
+  bac 3-5:    721 cau | phieu 0.1780 | tot nhat 0.0990 | khong cau 6.9%
+  bac 6-20:   2450 cau | phieu 0.2524 | tot nhat 0.2018 | khong cau 2.9%
+  bac 21-100:   5091 cau | phieu 0.3045 | tot nhat 0.3325 | khong cau 3.3%
+  bac 101-:   3338 cau | phieu 0.3747 | tot nhat 0.5286 | khong cau 5.3%

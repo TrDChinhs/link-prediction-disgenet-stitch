@@ -1,0 +1,132 @@
+11-20 11:14 [DisGeNET] top valid: (52328, 500) | MRR 0.3840 | top 100 0.6580 | top 500 0.7770 | hoa lech 0 | 44 s
+11-20 11:15 [DisGeNET_giau0] top giau: (18040, 500) | MRR 0.3325 | top 100 0.6216 | top 500 0.7523 | hoa lech 0 | 31 s
+11-20 11:16 [DisGeNET] cot co ban valid: (52328, 500, 5), 52 s
+11-20 11:17 [DisGeNET] cot jac valid: (52328, 500, 4), 139 s
+11-20 11:22 [DisGeNET_giau0] cot co ban giau: (18040, 500, 5), 27 s
+11-20 11:23 [DisGeNET_giau0] cot jac giau: (18040, 500, 4), 88 s
+11-20 11:31 [DisGeNET] == khong_gpu giam khao 1 (17 cot, 523 cay, 374 s) mu 0.1: A MRR 0.4456 H@1 0.4038 H@10 0.5248 | giam khao 1 co GPU A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0026 [+0.0005, +0.0046]
+11-20 11:38 [DisGeNET]    khong_gpu oof: xong, 800 s
+11-20 11:39 [DisGeNET_giau0]    khong_gpu prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.1007 0.2271 0.0197]
+11-20 11:41 [DisGeNET]    khong_gpu prf valid (mu top 5 0.1): (52328, 500, 4), TB [0.     0.0987 0.2171 0.0207]
+11-20 11:48 [DisGeNET] == khong_gpu BAN NHE KHONG GPU (21 cot, 277 cay, 384 s) mu 0.1: A MRR 0.4518 H@1 0.4089 H@10 0.5305
+11-20 11:48 [DisGeNET]    so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | -0.0006 [-0.0025, +0.0014]
+11-20 11:48 [DisGeNET]    so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | -0.0068 [-0.0085, -0.0050]
+11-20 12:42 [DisGeNET] cot svd valid: (52328, 500, 7), TB [0.1039 0.4098 0.3418 0.4786 0.1262 0.3759 0.1396], 167 s
+11-20 12:43 [DisGeNET_giau0] cot svd giau: (18040, 500, 7), TB [0.1076 0.4113 0.3385 0.4287 0.1296 0.3828 0.1418], 57 s
+11-20 12:51 [DisGeNET] == khong_gpu_svd giam khao 1 (24 cot, 409 cay, 465 s) mu 0.1: A MRR 0.4472 H@1 0.4053 H@10 0.5283
+11-20 12:51 [DisGeNET]    so voi giam khao 1 co GPU: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0042 [+0.0022, +0.0061] | H@10 -0.0015 [-0.0041, +0.0014]
+11-20 12:51 [DisGeNET]    so voi giam khao 1 khong GPU chua SVD: A MRR 0.4456 H@1 0.4038 H@10 0.5248 | +0.0016 [+0.0004, +0.0028] | H@10 +0.0035 [+0.0013, +0.0057]
+11-20 12:59 [DisGeNET]    khong_gpu_svd oof: xong, 912 s
+11-20 12:59 [DisGeNET_giau0]    khong_gpu_svd prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.104  0.2293 0.0196]
+11-20 13:00 [DisGeNET]    khong_gpu_svd prf valid (mu top 5 0.1): (52328, 500, 4), TB [0.     0.1014 0.2187 0.0206]
+11-20 13:11 [DisGeNET] == khong_gpu_svd BAN NHE KHONG GPU (28 cot, 876 cay, 633 s) mu 0.1: A MRR 0.4547 H@1 0.4148 H@10 0.5280
+11-20 13:11 [DisGeNET]    so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0024 [+0.0003, +0.0045] | H@10 -0.0076 [-0.0103, -0.0046]
+11-20 13:11 [DisGeNET]    so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | -0.0038 [-0.0056, -0.0020] | H@10 -0.0116 [-0.0144, -0.0086]
+11-20 13:11 [DisGeNET]    so voi ban khong GPU chua SVD: A MRR 0.4518 H@1 0.4089 H@10 0.5305 | +0.0030 [+0.0015, +0.0044] | H@10 -0.0025 [-0.0048, -0.0002]
+11-20 13:12 [DisGeNET] NUA B khong_gpu_svd: MRR 0.4588 H@1 0.4193 H@10 0.5312
+11-20 13:12 [DisGeNET]    so voi ban nhe co GPU: B MRR 0.4586 H@1 0.4142 H@10 0.5398 | +0.0001 [-0.0019, +0.0020] | H@10 -0.0086 [-0.0117, -0.0057]
+11-20 13:12 [DisGeNET]    so voi ban nhe co GPU + luat: B MRR 0.4633 H@1 0.4199 H@10 0.5429 | -0.0046 [-0.0063, -0.0027] | H@10 -0.0117 [-0.0146, -0.0088]
+11-20 13:23 [DisGeNET] top test: (26164, 500) | MRR 0.3757 | top 100 0.6566 | top 500 0.7784 | hoa lech 0 | 36 s
+11-20 13:23 [DisGeNET] cot co ban test: (26164, 500, 5), 27 s
+11-20 13:24 [DisGeNET] cot jac test: (26164, 500, 4), 76 s
+11-20 13:26 [DisGeNET] cot svd test: (26164, 500, 7), TB [0.1102 0.425  0.3522 0.4711 0.1323 0.3976 0.145 ], 47 s
+11-20 13:30 [DisGeNET] == TEST 1 lan khong_gpu_svd mu 0.1 (top 5 mu 0.1), 26164 cau: MRR 0.4522 H@1 0.4103 H@10 0.5298 | BGF 0.429/0.377/0.529 | vong 1 EASE MRR 0.3757 H@1 0.3176 H@10 0.4885
+11-20 13:30 [DisGeNET]    so voi ban nhe co GPU test MRR 0.4515 H@1 0.4052 H@10 0.5360: +0.0007 [-0.0013, +0.0028] | H@10 -0.0062 [-0.0092, -0.0032]
+11-20 13:30 [DisGeNET]    so voi ban nhe co GPU + luat test MRR 0.4573 H@1 0.4121 H@10 0.5392: -0.0051 [-0.0069, -0.0032] | H@10 -0.0094 [-0.0122, -0.0067]
+11-21 00:00 [DisGeNET_giau1] top giau1: (18810, 500) | MRR 0.3290 | top 100 0.6209 | top 500 0.7403 | hoa lech 0 | 34 s
+11-21 00:01 [DisGeNET_giau1] cot co ban giau1: (18810, 500, 5), 27 s
+11-21 00:01 [DisGeNET_giau1] cot jac giau1: (18810, 500, 4), 54 s
+11-21 00:03 [DisGeNET_giau1] cot svd giau1: (18810, 500, 7), TB [0.107  0.4074 0.3352 0.4252 0.1286 0.3808 0.1403], 35 s
+11-21 00:04 [DisGeNET_giau2] top giau2: (18176, 500) | MRR 0.3310 | top 100 0.6233 | top 500 0.7528 | hoa lech 0 | 29 s
+11-21 00:04 [DisGeNET_giau2] cot co ban giau2: (18176, 500, 5), 13 s
+11-21 00:04 [DisGeNET_giau2] cot jac giau2: (18176, 500, 4), 36 s
+11-21 00:06 [DisGeNET_giau2] cot svd giau2: (18176, 500, 7), TB [0.1068 0.4102 0.3374 0.4238 0.1284 0.3819 0.1405], 19 s
+11-21 00:06 [DisGeNET_giau3] top giau3: (18424, 500) | MRR 0.3278 | top 100 0.6157 | top 500 0.7444 | hoa lech 0 | 24 s
+11-21 00:06 [DisGeNET_giau3] cot co ban giau3: (18424, 500, 5), 16 s
+11-21 00:07 [DisGeNET_giau3] cot jac giau3: (18424, 500, 4), 51 s
+11-21 00:09 [DisGeNET_giau3] cot svd giau3: (18424, 500, 7), TB [0.1063 0.4064 0.3342 0.4227 0.1278 0.3792 0.1397], 19 s
+11-21 00:39 [DisGeNET] == khong_gpu_svd_de_giau+giau1+giau2+giau3 giam khao 1 (24 cot, 1051 cay, 1763 s) mu 0.1: A MRR 0.4547 H@1 0.4140 H@10 0.5322
+11-21 00:39 [DisGeNET]    so voi giam khao 1 co GPU: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0118 [+0.0097, +0.0137] | H@10 +0.0025 [-0.0003, +0.0052]
+11-21 00:39 [DisGeNET]    so voi giam khao 1 khong GPU 1 the gioi: A MRR 0.4472 H@1 0.4053 H@10 0.5283 | +0.0076 [+0.0064, +0.0088] | H@10 +0.0039 [+0.0020, +0.0059]
+11-21 01:14 [DisGeNET]    khong_gpu_svd_de_giau+giau1+giau2+giau3 oof: xong, 3910 s
+11-21 01:16 [DisGeNET_giau0]    khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.1029 0.2289 0.0194]
+11-21 01:17 [DisGeNET_giau1]    khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau1 (mu top 5 0.1): (18810, 500, 4), TB [-0.      0.1029  0.2281  0.0195]
+11-21 01:18 [DisGeNET_giau2]    khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau2 (mu top 5 0.1): (18176, 500, 4), TB [0.     0.1018 0.227  0.0194]
+11-21 01:19 [DisGeNET_giau3]    khong_gpu_svd_de_giau+giau1+giau2+giau3 prf giau3 (mu top 5 0.1): (18424, 500, 4), TB [-0.      0.1032  0.229   0.0195]
+11-21 01:21 [DisGeNET]    khong_gpu_svd_de_giau+giau1+giau2+giau3 prf valid (mu top 5 0.1): (52328, 500, 4), TB [-0.      0.1015  0.2196  0.0205]
+11-21 01:40 [DisGeNET] == khong_gpu_svd_de_giau+giau1+giau2+giau3 BAN NHE KHONG GPU (28 cot, 359 cay, 1142 s) mu 0.1: A MRR 0.4615 H@1 0.4196 H@10 0.5382
+11-21 01:40 [DisGeNET]    so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0091 [+0.0072, +0.0112] | H@10 +0.0026 [-0.0002, +0.0055]
+11-21 01:40 [DisGeNET]    so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | +0.0029 [+0.0011, +0.0047] | H@10 -0.0014 [-0.0041, +0.0015]
+11-21 01:40 [DisGeNET]    so voi ban khong GPU 1 the gioi: A MRR 0.4547 H@1 0.4148 H@10 0.5280 | +0.0067 [+0.0053, +0.0081] | H@10 +0.0102 [+0.0079, +0.0126]
+11-21 01:40 [DisGeNET]    so voi ban co GPU 4 the gioi: A MRR 0.4593 H@1 0.4145 H@10 0.5424 | +0.0022 [+0.0003, +0.0040] | H@10 -0.0041 [-0.0070, -0.0014]
+11-21 01:41 [DisGeNET] NUA B khong_gpu_svd_de_giau+giau1+giau2+giau3: MRR 0.4654 H@1 0.4240 H@10 0.5419
+11-21 01:41 [DisGeNET]    so voi ban nhe co GPU: B MRR 0.4586 H@1 0.4142 H@10 0.5398 | +0.0068 [+0.0048, +0.0087] | H@10 +0.0021 [-0.0005, +0.0048]
+11-21 01:41 [DisGeNET]    so voi ban nhe co GPU + luat: B MRR 0.4633 H@1 0.4199 H@10 0.5429 | +0.0021 [+0.0004, +0.0038] | H@10 -0.0010 [-0.0036, +0.0017]
+11-21 01:41 [DisGeNET]    so voi ban khong GPU 1 the gioi: B MRR 0.4588 H@1 0.4193 H@10 0.5312 | +0.0067 [+0.0052, +0.0081] | H@10 +0.0107 [+0.0084, +0.0132]
+11-21 01:41 [DisGeNET]    so voi ban co GPU 4 the gioi: B MRR 0.4642 H@1 0.4199 H@10 0.5439 | +0.0012 [-0.0004, +0.0029] | H@10 -0.0019 [-0.0046, +0.0008]
+11-21 03:44 [DisGeNET] == TEST 1 lan khong_gpu_svd_de_giau+giau1+giau2+giau3 mu 0.1 (top 5 mu 0.1), 26164 cau: MRR 0.4607 H@1 0.4176 H@10 0.5403 | BGF 0.429/0.377/0.529 | vong 1 EASE MRR 0.3757 H@1 0.3176 H@10 0.4885
+11-21 03:44 [DisGeNET]    so voi ban nhe co GPU test MRR 0.4515 H@1 0.4052 H@10 0.5360: +0.0091 [+0.0072, +0.0112] | H@10 +0.0044 [+0.0015, +0.0073]
+11-21 03:44 [DisGeNET]    so voi ban nhe co GPU + luat test MRR 0.4573 H@1 0.4121 H@10 0.5392: +0.0034 [+0.0016, +0.0052] | H@10 +0.0011 [-0.0015, +0.0039]
+11-21 03:44 [DisGeNET]    so voi ban khong GPU 1 the gioi test MRR 0.4522 H@1 0.4103 H@10 0.5298: +0.0084 [+0.0069, +0.0099] | H@10 +0.0105 [+0.0079, +0.0130]
+11-21 03:44 [DisGeNET]    so voi ban co GPU 4 the gioi test MRR 0.4585 H@1 0.4134 H@10 0.5409: +0.0021 [+0.0002, +0.0041] | H@10 -0.0006 [-0.0033, +0.0020]
+11-21 03:44 [DisGeNET]    so voi ban chinh 10 the gioi + jac test MRR 0.4662 H@1 0.4241 H@10 0.5441: -0.0056 [-0.0073, -0.0036] | H@10 -0.0038 [-0.0065, -0.0011]
+11-21 04:23 [DisGeNET_giau4] top giau4: (18298, 500) | MRR 0.3310 | top 100 0.6213 | top 500 0.7535 | hoa lech 0 | 69 s
+11-21 04:23 [DisGeNET_giau4] cot co ban giau4: (18298, 500, 5), 33 s
+11-21 04:24 [DisGeNET_giau4] cot jac giau4: (18298, 500, 4), 90 s
+11-21 04:30 [DisGeNET_giau4] cot svd giau4: (18298, 500, 7), TB [0.1073 0.4109 0.3384 0.4291 0.1289 0.3828 0.1409], 109 s
+11-21 04:31 [DisGeNET_giau5] top giau5: (18496, 500) | MRR 0.3281 | top 100 0.6159 | top 500 0.7468 | hoa lech 0 | 65 s
+11-21 04:31 [DisGeNET_giau5] cot co ban giau5: (18496, 500, 5), 32 s
+11-21 04:32 [DisGeNET_giau5] cot jac giau5: (18496, 500, 4), 86 s
+11-21 04:37 [DisGeNET_giau5] cot svd giau5: (18496, 500, 7), TB [0.1058 0.4032 0.3318 0.4193 0.127  0.376  0.1389], 103 s
+11-21 04:39 [DisGeNET_giau6] top giau6: (18292, 500) | MRR 0.3312 | top 100 0.6285 | top 500 0.7617 | hoa lech 0 | 66 s
+11-21 04:39 [DisGeNET_giau6] cot co ban giau6: (18292, 500, 5), 33 s
+11-21 04:40 [DisGeNET_giau6] cot jac giau6: (18292, 500, 4), 85 s
+11-21 04:45 [DisGeNET_giau6] cot svd giau6: (18292, 500, 7), TB [0.1078 0.4122 0.3389 0.4288 0.1296 0.3849 0.1417], 102 s
+11-21 04:47 [DisGeNET_giau7] top giau7: (18246, 500) | MRR 0.3304 | top 100 0.6114 | top 500 0.7410 | hoa lech 0 | 67 s
+11-21 04:47 [DisGeNET_giau7] cot co ban giau7: (18246, 500, 5), 41 s
+11-21 04:48 [DisGeNET_giau7] cot jac giau7: (18246, 500, 4), 93 s
+11-21 04:53 [DisGeNET_giau7] cot svd giau7: (18246, 500, 7), TB [0.1062 0.4067 0.3341 0.4169 0.1276 0.3789 0.1394], 104 s
+11-21 04:55 [DisGeNET_giau8] top giau8: (17922, 500) | MRR 0.3330 | top 100 0.6326 | top 500 0.7602 | hoa lech 0 | 68 s
+11-21 04:55 [DisGeNET_giau8] cot co ban giau8: (17922, 500, 5), 32 s
+11-21 04:56 [DisGeNET_giau8] cot jac giau8: (17922, 500, 4), 84 s
+11-21 05:01 [DisGeNET_giau8] cot svd giau8: (17922, 500, 7), TB [0.1083 0.4126 0.3396 0.4303 0.1305 0.3861 0.1426], 104 s
+11-21 05:03 [DisGeNET_giau9] top giau9: (18444, 500) | MRR 0.3324 | top 100 0.6213 | top 500 0.7495 | hoa lech 0 | 67 s
+11-21 05:03 [DisGeNET_giau9] cot co ban giau9: (18444, 500, 5), 32 s
+11-21 05:04 [DisGeNET_giau9] cot jac giau9: (18444, 500, 4), 91 s
+11-21 05:09 [DisGeNET_giau9] cot svd giau9: (18444, 500, 7), TB [0.1064 0.4054 0.3337 0.4185 0.1276 0.3784 0.1395], 102 s
+11-21 07:47 [DisGeNET] == khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 giam khao 1 (24 cot, 1826 cay, 9449 s) mu 0.1: A MRR 0.4608 H@1 0.4212 H@10 0.5368
+11-21 07:47 [DisGeNET]    so voi giam khao 1 co GPU: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0179 [+0.0158, +0.0199] | H@10 +0.0071 [+0.0043, +0.0101]
+11-21 07:47 [DisGeNET]    so voi giam khao 1 khong GPU 1 the gioi: A MRR 0.4472 H@1 0.4053 H@10 0.5283 | +0.0136 [+0.0121, +0.0150] | H@10 +0.0085 [+0.0065, +0.0106]
+11-21 11:47 [DisGeNET]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 oof: xong, 23817 s
+11-21 11:48 [DisGeNET_giau0]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.1032 0.2285 0.0194]
+11-21 11:49 [DisGeNET_giau1]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau1 (mu top 5 0.1): (18810, 500, 4), TB [-0.      0.1032  0.229   0.0194]
+11-21 11:50 [DisGeNET_giau2]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau2 (mu top 5 0.1): (18176, 500, 4), TB [-0.      0.102   0.228   0.0194]
+11-21 11:51 [DisGeNET_giau3]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau3 (mu top 5 0.1): (18424, 500, 4), TB [0.     0.1035 0.229  0.0194]
+11-21 11:51 [DisGeNET_giau4]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau4 (mu top 5 0.1): (18298, 500, 4), TB [-0.      0.1028  0.2278  0.0193]
+11-21 11:52 [DisGeNET_giau5]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau5 (mu top 5 0.1): (18496, 500, 4), TB [0.     0.1025 0.2269 0.0195]
+11-21 11:53 [DisGeNET_giau6]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau6 (mu top 5 0.1): (18292, 500, 4), TB [-0.      0.1035  0.229   0.0194]
+11-21 11:54 [DisGeNET_giau7]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau7 (mu top 5 0.1): (18246, 500, 4), TB [0.     0.1022 0.2277 0.0194]
+11-21 11:55 [DisGeNET_giau8]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau8 (mu top 5 0.1): (17922, 500, 4), TB [0.     0.104  0.2302 0.0194]
+11-21 11:56 [DisGeNET_giau9]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf giau9 (mu top 5 0.1): (18444, 500, 4), TB [0.     0.1039 0.2294 0.0195]
+11-21 11:58 [DisGeNET]    khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 prf valid (mu top 5 0.1): (52328, 500, 4), TB [-0.      0.1013  0.2196  0.0205]
+11-21 13:39 [DisGeNET] == khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 BAN NHE KHONG GPU (28 cot, 1484 cay, 6045 s) mu 0.1: A MRR 0.4663 H@1 0.4262 H@10 0.5403
+11-21 13:39 [DisGeNET]    so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0139 [+0.0119, +0.0161] | H@10 +0.0047 [+0.0019, +0.0077]
+11-21 13:39 [DisGeNET]    so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | +0.0077 [+0.0060, +0.0096] | H@10 +0.0007 [-0.0021, +0.0034]
+11-21 13:39 [DisGeNET]    so voi ban khong GPU 1 the gioi: A MRR 0.4547 H@1 0.4148 H@10 0.5280 | +0.0115 [+0.0100, +0.0130] | H@10 +0.0122 [+0.0098, +0.0148]
+11-21 13:39 [DisGeNET]    so voi ban co GPU 4 the gioi: A MRR 0.4593 H@1 0.4145 H@10 0.5424 | +0.0070 [+0.0049, +0.0090] | H@10 -0.0021 [-0.0049, +0.0008]
+11-21 13:39 [DisGeNET]    so voi ban khong GPU 4 the gioi: A MRR 0.4615 H@1 0.4196 H@10 0.5382 | +0.0048 [+0.0035, +0.0062] | H@10 +0.0021 [-0.0000, +0.0042]
+11-21 13:39 [DisGeNET]    so voi ban chinh 10 the gioi + jac: A MRR 0.4665 H@1 0.4238 H@10 0.5460 | -0.0002 [-0.0022, +0.0017] | H@10 -0.0057 [-0.0084, -0.0030]
+11-21 13:40 [DisGeNET] NUA B khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: MRR 0.4712 H@1 0.4317 H@10 0.5451
+11-21 13:40 [DisGeNET]    so voi ban nhe co GPU: B MRR 0.4586 H@1 0.4142 H@10 0.5398 | +0.0126 [+0.0105, +0.0146] | H@10 +0.0052 [+0.0028, +0.0080]
+11-21 13:40 [DisGeNET]    so voi ban nhe co GPU + luat: B MRR 0.4633 H@1 0.4199 H@10 0.5429 | +0.0079 [+0.0061, +0.0097] | H@10 +0.0022 [-0.0006, +0.0050]
+11-21 13:40 [DisGeNET]    so voi ban khong GPU 1 the gioi: B MRR 0.4588 H@1 0.4193 H@10 0.5312 | +0.0125 [+0.0109, +0.0139] | H@10 +0.0139 [+0.0115, +0.0166]
+11-21 13:40 [DisGeNET]    so voi ban co GPU 4 the gioi: B MRR 0.4642 H@1 0.4199 H@10 0.5439 | +0.0070 [+0.0052, +0.0088] | H@10 +0.0012 [-0.0016, +0.0041]
+11-21 13:40 [DisGeNET]    so voi ban khong GPU 4 the gioi: B MRR 0.4654 H@1 0.4240 H@10 0.5419 | +0.0058 [+0.0045, +0.0070] | H@10 +0.0031 [+0.0011, +0.0053]
+11-21 13:40 [DisGeNET]    so voi ban chinh 10 the gioi + jac: B MRR 0.4717 H@1 0.4298 H@10 0.5485 | -0.0005 [-0.0024, +0.0012] | H@10 -0.0034 [-0.0061, -0.0008]
+11-21 13:50 [DisGeNET] == TEST 1 lan khong_gpu_svd_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 0.1 (top 5 mu 0.1), 26164 cau: MRR 0.4669 H@1 0.4264 H@10 0.5426 | BGF 0.429/0.377/0.529 | vong 1 EASE MRR 0.3757 H@1 0.3176 H@10 0.4885
+11-21 13:50 [DisGeNET]    so voi ban nhe co GPU test MRR 0.4515 H@1 0.4052 H@10 0.5360: +0.0154 [+0.0133, +0.0176] | H@10 +0.0067 [+0.0037, +0.0097]
+11-21 13:50 [DisGeNET]    so voi ban nhe co GPU + luat test MRR 0.4573 H@1 0.4121 H@10 0.5392: +0.0096 [+0.0076, +0.0116] | H@10 +0.0034 [+0.0006, +0.0063]
+11-21 13:50 [DisGeNET]    so voi ban khong GPU 1 the gioi test MRR 0.4522 H@1 0.4103 H@10 0.5298: +0.0147 [+0.0131, +0.0164] | H@10 +0.0128 [+0.0103, +0.0153]
+11-21 13:50 [DisGeNET]    so voi ban co GPU 4 the gioi test MRR 0.4585 H@1 0.4134 H@10 0.5409: +0.0084 [+0.0064, +0.0104] | H@10 +0.0017 [-0.0012, +0.0045]
+11-21 13:50 [DisGeNET]    so voi ban chinh 10 the gioi + jac test MRR 0.4662 H@1 0.4241 H@10 0.5441: +0.0007 [-0.0012, +0.0026] | H@10 -0.0015 [-0.0042, +0.0011]
+11-21 13:50 [DisGeNET]    so voi ban khong GPU 4 the gioi test MRR 0.4607 H@1 0.4176 H@10 0.5403: +0.0062 [+0.0049, +0.0076] | H@10 +0.0023 [+0.0002, +0.0045]

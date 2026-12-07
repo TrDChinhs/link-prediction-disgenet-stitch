@@ -1,0 +1,7 @@
+valid prf 0/52328 0s
+valid prf 10000/52328 11s
+valid prf 20000/52328 22s
+valid prf 30000/52328 33s
+valid prf 40000/52328 44s
+valid prf 50000/52328 55s
+ban_top prf valid_de_giau+giau1+giau2+giau3: (52328, 500, 4), TB [-0.      0.0995  0.2009  0.023 ]

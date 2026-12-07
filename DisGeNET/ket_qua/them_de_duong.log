@@ -1,0 +1,11 @@
+== them_de duong hoc (cat100 la63 ca, the gioi 0, nua A): vong 1 A MRR 0.3483 H@1 0.2832 H@10 0.4756
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+0.25 de (3262 cau, 208 cay, 106 s) mu 0.2: A MRR 0.4370 H@1 0.3907 H@10 0.5243
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+ 0.5 de (6525 cau, 228 cay, 135 s) mu 0.2: A MRR 0.4411 H@1 0.3937 H@10 0.5314 | so voi 1/4 +0.0041 [+0.0028, +0.0054]
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+ 1.0 de (13050 cau, 646 cay, 444 s) mu 0.2: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | so voi 1/4 +0.0059 [+0.0045, +0.0073]
+RAM dinh 0.0 GB

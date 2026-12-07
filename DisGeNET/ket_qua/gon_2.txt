@@ -1,0 +1,25 @@
+== 256 chieu: top 100 chua dap an valid 0.672, de giau 0.647 | vong 1: A 0.3345 | B MRR 0.3342 H@1 0.2683 H@10 0.4583
+7 cot                              mu 0.5: A 0.3802 | B MRR 0.3806 H@1 0.3264 H@10 0.4821
+5 cot, khong cos                   mu 2: A 0.3375 | B MRR 0.3382 H@1 0.2742 H@10 0.4603
+3 cot, khong cos, khong hoi nguoc  mu 2: A 0.3345 | B MRR 0.3347 H@1 0.2698 H@10 0.4581
+  (256 5b cot, khong hoi nguoc: 296 cay, 46 s)
+5b cot, khong hoi nguoc            mu 0.5: A 0.3746 | B MRR 0.3770 H@1 0.3215 H@10 0.4808
+  (256 6a cot, chi cos TB: 277 cay, 41 s)
+6a cot, chi cos TB                 mu 2: A 0.3403 | B MRR 0.3408 H@1 0.2771 H@10 0.4632
+  (256 6b cot, chi cos max: 212 cay, 33 s)
+6b cot, chi cos max                mu 0.5: A 0.3766 | B MRR 0.3786 H@1 0.3244 H@10 0.4807
+  (256 3b cot, diem cu + cos: 283 cay, 39 s)
+3b cot, diem cu + cos              mu 0.75: A 0.3605 | B MRR 0.3622 H@1 0.3016 H@10 0.4769
+== 128 chieu: top 100 chua dap an valid 0.666, de giau 0.642 | vong 1: A 0.3172 | B MRR 0.3173 H@1 0.2507 H@10 0.4447
+7 cot                              mu 0.5: A 0.3704 | B MRR 0.3719 H@1 0.3178 H@10 0.4764
+5 cot, khong cos                   mu 2: A 0.3218 | B MRR 0.3233 H@1 0.2593 H@10 0.4461
+3 cot, khong cos, khong hoi nguoc  mu 2: A 0.3187 | B MRR 0.3193 H@1 0.2535 H@10 0.4453
+  (128 5b cot, khong hoi nguoc: 315 cay, 45 s)
+5b cot, khong hoi nguoc            mu 0.5: A 0.3642 | B MRR 0.3656 H@1 0.3099 H@10 0.4714
+  (128 6a cot, chi cos TB: 429 cay, 65 s)
+6a cot, chi cos TB                 mu 1.5: A 0.3274 | B MRR 0.3268 H@1 0.2628 H@10 0.4487
+  (128 6b cot, chi cos max: 276 cay, 41 s)
+6b cot, chi cos max                mu 0.5: A 0.3668 | B MRR 0.3675 H@1 0.3137 H@10 0.4702
+  (128 3b cot, diem cu + cos: 229 cay, 32 s)
+3b cot, diem cu + cos              mu 0.75: A 0.3484 | B MRR 0.3498 H@1 0.2899 H@10 0.4664
+moc nua B: day du 3 giam khao 27 cot 0.3965; 1 giam khao 13 cot (van dung 3 ho so 1024 va 3 ho so doc lap) 0.3894; vong 1 ban day du 0.3434

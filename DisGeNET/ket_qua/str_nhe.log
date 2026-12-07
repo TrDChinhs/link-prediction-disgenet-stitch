@@ -1,0 +1,26 @@
+== luat_nhe giam khao 1 + luat+str (681 cay, 658 s) mu 0.1: A MRR 0.4560 H@1 0.4123 H@10 0.5375 | ban chot (giam khao 1) mu 0.2 A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0130 [+0.0112, +0.0148]
+oof phan 0: 400 cay, 937 s
+oof phan 1: 348 cay, 1168 s
+oof phan 2: 354 cay, 1401 s
+   luat_nhe oof luat+str: xong, 1401 s
+giau prf 0/18040 0s
+giau prf 10000/18040 37s
+   luat_nhe prf luat+str giau: (18040, 500, 4)
+valid prf 0/52328 0s
+valid prf 10000/52328 24s
+valid prf 20000/52328 48s
+valid prf 30000/52328 72s
+valid prf 40000/52328 95s
+valid prf 50000/52328 118s
+   luat_nhe prf luat+str valid: (52328, 500, 4)
+== luat_nhe + luat+str (214 cay, 268 s) mu 0.1: A MRR 0.4638 H@1 0.4201 H@10 0.5442 | ban nhe hien tai mu 0.2 A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0115 [+0.0095, +0.0132] | H@10 +0.0086 [+0.0061, +0.0111]
+nua A | ban nhe + luat (mu 0.1): MRR 0.4586 H@1 0.4144 H@10 0.5396
+      | + chieu, dong nhat (mu 0.1): MRR 0.4638 H@1 0.4201 H@10 0.5442
+hieu MRR +0.0053 [+0.0039, +0.0066] | H@10 +0.0046 [+0.0021, +0.0070]
+  dap an 0 canh    1194 cau | MRR 0.0000 -> 0.0000 (+0.0000)
+  1-5 canh         2426 cau | MRR 0.1353 -> 0.1401 (+0.0047)
+  6-50            11734 cau | MRR 0.4470 -> 0.4526 (+0.0057)
+  >50             10784 cau | MRR 0.5946 -> 0.6002 (+0.0055)
+nua B ban nhe + luat      : MRR 0.4633 H@1 0.4199 H@10 0.5429
+nua B ban nhe + luat + str: MRR 0.4682 H@1 0.4252 H@10 0.5469
+hieu MRR +0.0049 [+0.0035, +0.0062] | H@1 +0.0053 [+0.0033, +0.0074] | H@10 +0.0040 [+0.0016, +0.0065]

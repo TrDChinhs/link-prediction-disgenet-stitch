@@ -1,0 +1,7 @@
+test jac 0/26164 0s
+test jac 5000/26164 35s
+test jac 10000/26164 69s
+test jac 15000/26164 104s
+test jac 20000/26164 131s
+test jac 25000/26164 160s
+ban_top jac test: (26164, 500, 4), TB [0.1023 0.0227 0.0995 0.0281], 167 s

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình SCN1A</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Trang trình chiếu: hình đồ thị bên trái, giải thích + bảng xếp hạng bên phải; hẹp thì xếp chồng. Chỉ nền sáng (máy chiếu). */
+:root {
+  --bg: #f7f6f1; --surface: #ffffff; --ink: #1f2a37; --muted: #55606e; --line: #d5d9de;
+  --blue: #1f5fa8; --blue-soft: #dce8f5; --blue-mid: #a9c6e6; --ok: #1e7a4c; --ok-soft: #dff2e7; --dim: #c9cdd2;
+  --f-text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--f-text); }
+main { max-width: 1400px; margin: 0 auto; padding: 20px 16px 32px; display: grid; gap: 14px; }
+h1 { font-size: 1.7rem; margin: 0; } h2 { font-size: 1.15rem; margin: 0; } p { margin: 0; }
+.muted { color: var(--muted); } .small { font-size: .85rem; color: var(--muted); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+/* thanh hạng: 250 → 9 → 14 → 1, bấm để nhảy bước */
+.ladder { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.ladder button { flex: 1 1 140px; display: grid; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); font: inherit; color: inherit; cursor: pointer; }
+.ladder button .k { font-size: .8rem; color: var(--muted); }
+.ladder button .r { font: 700 1.5rem var(--f-num); }
+.ladder button[aria-current="step"] { border-color: var(--blue); background: var(--blue-soft); }
+.ladder button.done .r { color: var(--blue); }
+.ladder button:last-child[aria-current="step"] { background: var(--blue); color: #fff; } .ladder button:last-child[aria-current="step"] .k { color: #e6eef8; }
+.work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; display: grid; gap: 12px; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--f-text); fill: var(--ink); }
+.e { stroke: var(--muted); stroke-opacity: .5; fill: none; transition: stroke-opacity .3s, stroke .3s; }
+.e.on { stroke: var(--blue); stroke-opacity: .9; }
+.e.hid { stroke: var(--ok); stroke-dasharray: 9 7; stroke-width: 3; stroke-opacity: 1; }
+.off { opacity: 0; transition: opacity .3s; } g, path, text { transition: opacity .3s; }
+.n circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.n.q circle { fill: var(--ink); } .n.q text.in { fill: #fff; }
+.n.t circle { stroke: var(--ok); stroke-width: 4; }
+.n.b { cursor: pointer; } .n.b circle { fill: var(--blue-soft); stroke: var(--blue); }
+.n.b:hover circle, .n.b.sel circle { stroke-width: 4; } .n.b.sel circle { fill: var(--blue-mid); }
+.lab { font-size: 15px; font-weight: 500; } .sub { font-size: 13px; fill: var(--muted); font-family: var(--f-num); }
+.elab { font: 500 13px var(--f-num); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button.nav { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 14px; }
+button.nav:hover { border-color: var(--muted); } button.nav:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.eq { font-family: var(--f-num); font-size: .9rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+.note { padding: 8px 12px; border-radius: 8px; border-left: 4px solid var(--blue); background: var(--blue-soft); font-size: .92rem; }
+.note.ok { border-color: var(--ok); background: var(--ok-soft); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: .78rem; font-weight: 500; color: var(--muted); vertical-align: bottom; }
+th.l, td.l { text-align: left; }
+td { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+tr.x td { background: var(--ok-soft); font-weight: 700; }
+tr.gap td { color: var(--muted); text-align: center; border-bottom: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; }
+.card b.big { font: 700 1.4rem var(--f-num); color: var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <header style="display:grid;gap:4px">
+    <h1>Hành trình của SCN1A qua mô hình đề xuất</h1>
+    <p class="muted">Câu hỏi thật trong tập valid DisGeNET: <b>(<span id="hq"></span>, disease_gene, ?)</b>. Đáp án <b>SCN1A</b> bị giấu khi chấm. Mọi số trên trang là kết quả đã lưu của bản chốt, không học lại.</p>
+  </header>
+
+  <nav class="ladder" id="ladder" aria-label="Các bước"></nav>
+
+  <div class="work">
+    <section class="panel" aria-label="Đồ thị">
+      <svg id="g" viewBox="0 0 760 540" role="img" aria-label="Epilepsy nối tới SCN1A qua các bệnh giống nó"></svg>
+      <p class="small" id="cap"></p>
+    </section>
+    <section class="panel" aria-live="polite">
+      <div class="btns">
+        <button class="nav" id="prev">← Trước</button>
+        <button class="nav" id="next">Sau →</button>
+        <span class="small">hoặc phím ← →</span>
+      </div>
+      <h2 id="title"></h2>
+      <div id="body" style="display:grid;gap:12px"></div>
+    </section>
+  </div>
+  <p class="small">Ví dụ này được chọn vì dễ giải thích, không đại diện cho mọi câu hỏi: có câu bị vòng 2 làm tụt hạng. Hạng là hạng lọc (filtered) trên <span class="num" id="nn"></span> nút. Tên bệnh chỉ để hiển thị, mô hình không dùng tên.</p>
+</main>
+
+<script>
+const D = {"hoi": {"cui": "C0014544", "ten": "Epilepsy", "so_gen": 394}, "dap_an": {"gen": "SCN1A", "bac": 52}, "hang": {"ho_so": 250, "phieu": 9, "vong1": 14, "cuoi": 1}, "top": {"ho_so": [{"gen": "C1970456", "hang": 1}, {"gen": "MCCC2", "hang": 2}, {"gen": "MT3", "hang": 3}, {"gen": "PNMA1", "hang": 4}, {"gen": "PGD", "hang": 5}, {"gen": "GFPT2", "hang": 6}, {"gen": "APEX1", "hang": 7}, {"gen": "C0001349", "hang": 8}, {"gen": "CHRNB4", "hang": 9}, {"gen": "C3554021", "hang": 10}], "phieu": [{"gen": "RBFOX1", "hang": 1}, {"gen": "PLPPR1", "hang": 2}, {"gen": "SLC30A1", "hang": 3}, {"gen": "ACAT1", "hang": 4}, {"gen": "NRP2", "hang": 5}, {"gen": "SLC1A4", "hang": 6}, {"gen": "SLC8A3", "hang": 7}, {"gen": "SSTR2", "hang": 8}, {"gen": "SCN1A", "hang": 9}, {"gen": "KIAA0556", "hang": 10}], "vong1": [{"gen": "RBFOX1", "hang": 1}, {"gen": "SLC30A1", "hang": 2}, {"gen": "SSTR2", "hang": 3}, {"gen": "MT3", "hang": 4}, {"gen": "SLC8A3", "hang": 5}, {"gen": "NRP2", "hang": 6}, {"gen": "CHRNB4", "hang": 7}, {"gen": "APEX1", "hang": 8}, {"gen": "PLPPR1", "hang": 9}, {"gen": "NGFR", "hang": 10}]}, "bang": [{"gen": "SCN1A", "cuoi": 1, "vong1": 14, "ho_so": 250, "phieu": 9, "cau_max": 0.825, "cos_max": 0.567, "bac": 52}, {"gen": "ACAT1", "cuoi": 2, "vong1": 21, "ho_so": 1909, "phieu": 4, "cau_max": 0.825, "cos_max": 0.505, "bac": 10}, {"gen": "SLC6A1", "cuoi": 3, "vong1": 27, "ho_so": 268, "phieu": 33, "cau_max": 0.825, "cos_max": 0.588, "bac": 21}, {"gen": "TRH", "cuoi": 4, "vong1": 29, "ho_so": 587, "phieu": 16, "cau_max": 0.825, "cos_max": 0.409, "bac": 26}, {"gen": "CYP11A1", "cuoi": 5, "vong1": 56, "ho_so": 53, "phieu": 283, "cau_max": 0.825, "cos_max": 0.37, "bac": 40}, {"gen": "PDYN", "cuoi": 6, "vong1": 46, "ho_so": 213, "phieu": 121, "cau_max": 0.825, "cos_max": 0.389, "bac": 38}, {"gen": "ALAD", "cuoi": 7, "vong1": 17, "ho_so": 22, "phieu": 83, "cau_max": 0.825, "cos_max": 0.532, "bac": 21}, {"gen": "CRH", "cuoi": 8, "vong1": 31, "ho_so": 44, "phieu": 134, "cau_max": 0.825, "cos_max": 0.4, "bac": 22}, {"gen": "OPRK1", "cuoi": 9, "vong1": 15, "ho_so": 27, "phieu": 57, "cau_max": 0.825, "cos_max": 0.526, "bac": 13}, {"gen": "ABCC2", "cuoi": 10, "vong1": 62, "ho_so": 136, "phieu": 246, "cau_max": 0.825, "cos_max": 0.53, "bac": 21}], "cau": [{"cui": "C0036572", "ten": "Seizures", "cos": 0.825, "phan": 0.29, "gen_chung": 270}, {"cui": "C0557874", "ten": "Global developmental delay", "cos": 0.477, "phan": 0.064, "gen_chung": 148}, {"cui": "C4020875", "ten": "Global developmental delay", "cos": 0.457, "phan": 0.061, "gen_chung": 142}, {"cui": "C0423903", "ten": "Intellectual disability", "cos": 0.437, "phan": 0.045, "gen_chung": 130}, {"cui": "C3714756", "ten": "Intellectual disability", "cos": 0.395, "phan": 0.044, "gen_chung": 136}, {"cui": "C1843367", "ten": "Intellectual disability", "cos": 0.428, "phan": 0.044, "gen_chung": 128}], "cau_khac": {"so": 37, "phan": 0.451}, "W": 1.624, "c": 0.0557, "so_nut": 32953, "hai_phia": {"cos_max": 0.567, "cau_max": 0.825, "gen_giong": "CHD2", "benh_giong": "C0036572", "ten_benh_giong": "Seizures", "hang_cos_max": 61, "hang_cau_max": 1}};
+const fmt = (x, d = 2) => x.toFixed(d).replace(".", ",");
+const pct = x => Math.round(x * 100) + "%";
+const $ = id => document.getElementById(id);
+$("hq").textContent = D.hoi.ten;
+$("nn").textContent = D.so_nut.toLocaleString("vi-VN");
+
+const STEPS = [
+  { k: "Câu hỏi", r: null },
+  { k: "Chỉ ComplEx", r: D.hang.ho_so },
+  { k: "Chỉ phiếu", r: D.hang.phieu },
+  { k: "Vòng 1: gộp", r: D.hang.vong1 },
+  { k: "Vòng 2: LightGBM", r: D.hang.cuoi },
+];
+let step = 0, sel = null;
+
+// ---------- đồ thị: Epilepsy (trái) → các bệnh giống (giữa) → SCN1A (phải) ----------
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (parent || svg).appendChild(e); return e; };
+const svg = $("g");
+const Q = { x: 95, y: 250 }, T = { x: 665, y: 250 };
+const B = D.cau.map((b, i) => ({ ...b, x: 380, y: 52 + i * 72 }));
+const maxG = Math.max(...B.map(b => b.gen_chung));
+const parts = { qb: [], bt: [], b: [], hid: null, other: null, vec: null };
+
+B.forEach(b => {
+  const w1 = 1.5 + 7 * b.gen_chung / maxG, w2 = 1.5 + 22 * b.phan;
+  const p1 = el("path", { d: `M${Q.x},${Q.y} C${Q.x + 140},${Q.y} ${b.x - 150},${b.y} ${b.x - 26},${b.y}`, class: "e", "stroke-width": w1 });
+  const p2 = el("path", { d: `M${b.x + 26},${b.y} C${b.x + 150},${b.y} ${T.x - 140},${T.y} ${T.x},${T.y}`, class: "e", "stroke-width": w2 });
+  parts.qb.push(p1); parts.bt.push(p2);
+});
+parts.hid = el("path", { d: `M${Q.x},${Q.y + 34} C${Q.x + 120},${540} ${T.x - 120},${540} ${T.x},${T.y + 34}`, class: "e hid" });
+const hidLab = el("text", { x: 380, y: 505, "text-anchor": "middle", class: "elab", fill: "var(--ok)" }); hidLab.textContent = "cạnh valid bị giấu: mô hình phải tìm lại";
+
+const labs = [];
+B.forEach((b, i) => {
+  const l1 = el("text", { x: b.x - 32, y: b.y + 5, "text-anchor": "end", class: "elab" }); l1.textContent = b.gen_chung + " gen chung";
+  const l2 = el("text", { x: b.x + 32, y: b.y + 5, "text-anchor": "start", class: "elab" }); l2.textContent = pct(b.phan) + " phiếu";
+  labs.push([l1, l2]);
+  const g = el("g", { class: "n b", tabindex: 0, role: "button", "aria-label": `${b.ten} ${b.cui}` });
+  el("circle", { cx: b.x, cy: b.y, r: 24 }, g);
+  const t1 = el("text", { x: b.x, y: b.y - 30, "text-anchor": "middle", class: "lab" }, g); t1.textContent = b.ten;
+  const t2 = el("text", { x: b.x, y: b.y + 5, "text-anchor": "middle", class: "sub" }, g); t2.textContent = fmt(b.cos);
+  g.addEventListener("click", () => pick(i)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } });
+  parts.b.push(g);
+});
+parts.other = el("text", { x: 380, y: 448, "text-anchor": "middle", class: "sub" });
+parts.other.textContent = `+ ${D.cau_khac.so} bệnh khác: ${pct(D.cau_khac.phan)} phiếu`;
+
+const node = (p, cls, r, name, sub) => {
+  const g = el("g", { class: "n " + cls });
+  el("circle", { cx: p.x, cy: p.y, r }, g);
+  const t = el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", class: "lab in" }, g); t.textContent = name;
+  const s = el("text", { x: p.x, y: p.y - r - 12, "text-anchor": "middle", class: "sub" }, g); s.textContent = sub;
+  return g;
+};
+const nQ = node(Q, "q", 42, D.hoi.ten, `${D.hoi.so_gen} gen đã biết`);
+const nT = node(T, "t", 38, D.dap_an.gen, `bậc ${D.dap_an.bac}`);
+parts.vec = el("text", { x: 380, y: 250, "text-anchor": "middle", class: "lab" });
+parts.vec.textContent = "điểm = vector(Epilepsy) · vector(gen)";
+
+function pick(i) { sel = sel === i ? null : i; render(); }
+
+// ---------- bảng ----------
+function topTable(list, rank, extra) {
+  const rows = list.map(x => `<tr${x.gen === D.dap_an.gen ? ' class="x"' : ""}><td>${x.hang}</td><td class="l">${x.gen}</td></tr>`).join("");
+  const tail = rank > list.length ? `<tr class="gap"><td colspan="2">…</td></tr><tr class="x"><td>${rank}</td><td class="l">${D.dap_an.gen}</td></tr>` : "";
+  return `<div class="scroll"><table><thead><tr><th>Hạng</th><th class="l">Gen</th></tr></thead><tbody>${rows}${tail}</tbody></table></div>${extra || ""}`;
+}
+
+function finalTable() {
+  const rows = D.bang.map(x => `<tr${x.gen === D.dap_an.gen ? ' class="x"' : ""}><td>${x.cuoi}</td><td class="l">${x.gen}</td><td>${x.ho_so}</td><td>${x.phieu}</td><td>${x.vong1}</td><td>${fmt(x.cau_max)}</td><td>${fmt(x.cos_max)}</td></tr>`).join("");
+  return `<div class="scroll"><table><thead><tr><th>Hạng<br>cuối</th><th class="l">Gen</th><th>Hạng<br>ComplEx</th><th>Hạng<br>phiếu</th><th>Hạng<br>vòng 1</th><th>Phía gen<br>(cos max)</th><th>Phía bệnh<br>(cos max)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const H = D.hai_phia;
+const TEXT = [
+  () => ({
+    t: "Câu hỏi: gen nào liên quan tới Epilepsy?",
+    b: `<p>Đồ thị có <b class="num">${D.so_nut.toLocaleString("vi-VN")}</b> nút bệnh và gen. Epilepsy đã nối với <b>${D.hoi.so_gen}</b> gen trong train. Cạnh Epilepsy – SCN1A nằm trong valid nên bị giấu.</p>
+        <p>Mô hình phải xếp hạng mọi gen, và mong SCN1A đứng càng cao càng tốt. Các gen đã biết của Epilepsy bị loại khỏi bảng xếp hạng (chuẩn filtered).</p>
+        <div class="note ok">SCN1A mã hóa kênh natri trong nơ-ron, một gen động kinh kinh điển.</div>`,
+  }),
+  () => ({
+    t: "Chỉ ComplEx: so khớp vector",
+    b: `<p>Mỗi nút có một vector 256 chiều, học từ toàn bộ đồ thị train. Điểm của một gen là độ khớp giữa vector của Epilepsy và vector của gen đó.</p>
+        <p>Chỉ dựa vào vector, SCN1A đứng hạng <b class="num">${D.hang.ho_so}</b>.</p>${topTable(D.top.ho_so, D.hang.ho_so)}`,
+  }),
+  () => {
+    const b = sel === null ? null : B[sel];
+    return {
+      t: "Chỉ phiếu: hỏi các bệnh giống Epilepsy",
+      b: `<p>Đường đi Epilepsy → gen chung → bệnh b → gen ứng viên. Bệnh b càng giống Epilepsy (cos vector cao) thì phiếu càng nặng. Độ dày cạnh bên phải là phần phiếu b góp cho SCN1A.</p>
+          ${b ? `<div class="note"><b>${b.ten}</b> <span class="num">(${b.cui})</span>: cos với Epilepsy <b class="num">${fmt(b.cos)}</b>, chung <b>${b.gen_chung}</b> gen với Epilepsy, góp <b>${pct(b.phan)}</b> phiếu của SCN1A.</div>` : `<p class="small">Bấm vào một bệnh trên hình để xem chi tiết.</p>`}
+          <p>Chỉ dựa vào phiếu, SCN1A lên hạng <b class="num">${D.hang.phieu}</b>.</p>${topTable(D.top.phieu, D.hang.phieu)}`,
+    };
+  },
+  () => ({
+    t: "Vòng 1: gộp ba nguồn, giữ top 500",
+    b: `<div class="eq">điểm = ComplEx + ${fmt(D.W)} × log(tỉ lệ phiếu) − ${fmt(D.c, 3)} × log(bậc + 1)</div>
+        <p>Trừ theo bậc để bớt thiên vị gen quá phổ biến (SCN1A có bậc ${D.dap_an.bac}). Hệ số do máy dò trên dữ liệu giấu, không chỉnh tay.</p>
+        <p>Gộp lại, SCN1A đứng hạng <b class="num">${D.hang.vong1}</b>, lọt vào 500 ứng viên cho vòng 2.</p>${topTable(D.top.vong1, D.hang.vong1)}`,
+  }),
+  () => ({
+    t: "Vòng 2: LightGBM xếp lại 500 ứng viên",
+    b: `<p>Mỗi ứng viên có 33 đặc trưng. Hai đặc trưng "hai phía" kể câu chuyện của SCN1A:</p>
+        <div class="two">
+          <div class="card"><span class="small">Phía gen ứng viên</span><span>Trong các bệnh đã nối với SCN1A, bệnh giống Epilepsy nhất là <b>${H.ten_benh_giong}</b></span><b class="big">cos ${fmt(H.cau_max)}</b><span class="small">hạng ${H.hang_cau_max}/500</span></div>
+          <div class="card"><span class="small">Phía bệnh hỏi</span><span>Trong các gen đã biết của Epilepsy, gen giống SCN1A nhất là <b>${H.gen_giong}</b></span><b class="big">cos ${fmt(H.cos_max)}</b><span class="small">hạng ${H.hang_cos_max}/500</span></div>
+        </div>
+        <p>LightGBM (646 cây, LambdaRank) đưa SCN1A lên hạng <b class="num">${D.hang.cuoi}</b>. Bảng dưới là top 10 sau vòng 2 cùng hạng của từng gen ở các bước trước:</p>${finalTable()}`,
+  }),
+];
+
+// ---------- vẽ lại theo bước ----------
+function render() {
+  $("ladder").innerHTML = STEPS.map((s, i) => `<button data-i="${i}" ${i === step ? 'aria-current="step"' : ""} class="${i < step ? "done" : ""}"><span class="k">${s.k}</span><span class="r">${s.r === null ? "?" : "#" + s.r}</span></button>`).join("");
+  $("ladder").querySelectorAll("button").forEach(b => b.onclick = () => { step = +b.dataset.i; render(); });
+  const x = TEXT[step]();
+  $("title").textContent = x.t; $("body").innerHTML = x.b;
+  $("prev").disabled = step === 0; $("next").disabled = step === STEPS.length - 1;
+
+  const showB = step >= 2;
+  parts.b.forEach((g, i) => { g.classList.toggle("off", !showB); g.classList.toggle("sel", sel === i && step === 2); });
+  parts.qb.forEach((p, i) => { p.classList.toggle("off", !showB); p.classList.toggle("on", step === 2 && (sel === null || sel === i)); });
+  parts.bt.forEach((p, i) => { p.classList.toggle("off", !showB); p.classList.toggle("on", step === 2 && (sel === null || sel === i)); });
+  labs.forEach(([a, b], i) => { a.classList.toggle("off", !showB); b.classList.toggle("off", !showB); });
+  parts.other.classList.toggle("off", !showB);
+  parts.vec.classList.toggle("off", step !== 1);
+  $("cap").textContent = step < 2 ? "Xanh lá đứt nét: cạnh bị giấu." :
+    "Số trong vòng tròn: cos giữa vector của bệnh đó và Epilepsy. Cạnh trái: số gen chung với Epilepsy. Cạnh phải: phần phiếu góp cho SCN1A. Bệnh trùng tên là các mã UMLS khác nhau cho cùng một kiểu hình (tên theo HPO).";
+}
+$("prev").onclick = () => { if (step > 0) { step--; render(); } };
+$("next").onclick = () => { if (step < STEPS.length - 1) { step++; render(); } };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") $("next").click();
+  if (e.key === "ArrowLeft" || e.key === "PageUp") $("prev").click();
+});
+render();
+</script>
+</body>
+</html>

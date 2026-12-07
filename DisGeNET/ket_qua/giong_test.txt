@@ -1,0 +1,9 @@
+TEST cay da do (khong giong)        : MRR 0.4153 H@1 0.3705 H@10 0.5000 (874 cay)
+TEST cay da do + giong dap an da biet: MRR 0.4495 H@1 0.4135 H@10 0.5170 (773 cay)
+giong - khong: +0.0343, 95% bootstrap [+0.0317, +0.0369]; tot hon 3674 / te hon 2266
+BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529
+hoc nua A valid (theo nut dap an, 26062 cau): TEST MRR 0.4212 H@1 0.3782 H@10 0.5032 (378 cay)
+hoc nua B valid (theo nut dap an, 26266 cau): TEST MRR 0.4253 H@1 0.3836 H@10 0.5046 (432 cay)
+hoc nua A valid (theo cau, 26138 cau): TEST MRR 0.4229 H@1 0.3791 H@10 0.5045 (377 cay)
+hoc nua B valid (theo cau, 26190 cau): TEST MRR 0.4241 H@1 0.3816 H@10 0.5053 (404 cay)
+hoc ca valid: TEST 0.4495 | BioGraphFusion: MRR 0.429  H@1 0.377  H@10 0.529

@@ -1,0 +1,12 @@
+giau9 500/3134 9s
+giau9 1000/3134 19s
+giau9 1500/3134 28s
+D:\\u0110\u1ed3 án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\giong.py:33: RuntimeWarning: Mean of empty slice
+  s /= s[np.unique(B.M[Mh.indices].indices)].mean()  # giu co cua phieu so voi dem
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+giau9 2000/3134 32s
+giau9 2500/3134 35s
+giau9 3000/3134 39s
+giau9 3134/3134 40s
+giau9: (3134, 500) | MRR 0.6810 | top 100 0.9237 | top 500 0.9783 | 40s

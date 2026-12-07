@@ -1,0 +1,7 @@
+{'num_leaves': 63}                                                                                        nut B seed 0: MRR 0.4180 H@1 0.3758 H@10 0.4986 (748 cay, 62 s) | lan 1 seed 0 0.4316
+{'learning_rate': 0.02, 'pat': 200}                                                                       nut B seed 0: MRR 0.4401 H@1 0.4024 H@10 0.5104 (2917 cay, 447 s) | lan 1 seed 0 0.4316
+{'num_leaves': 63, 'learning_rate': 0.02, 'pat': 200}                                                     nut B seed 0: MRR 0.4238 H@1 0.3839 H@10 0.4986 (2917 cay, 246 s) | lan 1 seed 0 0.4316
+{'pat': 200, 'lambdarank_truncation_level': 100}                                                          nut B seed 0: MRR 0.4516 H@1 0.4189 H@10 0.5088 (2991 cay, 517 s) | lan 1 seed 0 0.4316
+{'num_leaves': 63, 'learning_rate': 0.02, 'pat': 200, 'lambdarank_truncation_level': 100, 'min_child_samples': 100} nut B seed 0: MRR 0.4208 H@1 0.3781 H@10 0.4991 (2242 cay, 223 s) | lan 1 seed 0 0.4316
+CHON {'pat': 200, 'lambdarank_truncation_level': 100} [theo nut dap an] trung binh 3 seed: MRR 0.4525 H@1 0.4187 H@10 0.5129 | cay phan loai 0.4383
+CHON {'pat': 200, 'lambdarank_truncation_level': 100} [theo cau] trung binh 3 seed: MRR 0.4576 H@1 0.4234 H@10 0.5213 | cay phan loai 0.439

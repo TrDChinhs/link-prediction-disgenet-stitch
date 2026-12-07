@@ -1,0 +1,10 @@
+=== TI_LE 0.25
+LambdaRank chi de giau seed 0: valid MRR 0.3784 H@1 0.3279 H@10 0.4723 | nua B MRR 0.3775 H@1 0.3272 H@10 0.4708 (851 cay, 200 s)
+LambdaRank chi de giau seed 1: valid MRR 0.3815 H@1 0.3289 H@10 0.4778 | nua B MRR 0.3823 H@1 0.3305 H@10 0.4777 (336 cay, 86 s)
+LambdaRank chi de giau seed 2: valid MRR 0.3803 H@1 0.3301 H@10 0.4753 | nua B MRR 0.3813 H@1 0.3317 H@10 0.4749 (487 cay, 134 s)
+LambdaRank chi de giau trung binh 3 seed: valid MRR 0.3882 H@1 0.3352 H@10 0.4887 | nua B MRR 0.3886 H@1 0.3363 H@10 0.4883 | cay phan loai chi de giau nua B 0.3496
+=== TI_LE 0.5
+LambdaRank chi de giau seed 0: valid MRR 0.3838 H@1 0.3321 H@10 0.4829 | nua B MRR 0.3835 H@1 0.3317 H@10 0.4822 (647 cay, 185 s)
+LambdaRank chi de giau seed 1: valid MRR 0.3839 H@1 0.3321 H@10 0.4799 | nua B MRR 0.3851 H@1 0.3336 H@10 0.4809 (916 cay, 268 s)
+LambdaRank chi de giau seed 2: valid MRR 0.3807 H@1 0.3276 H@10 0.4841 | nua B MRR 0.3811 H@1 0.3284 H@10 0.4842 (208 cay, 55 s)
+LambdaRank chi de giau trung binh 3 seed: valid MRR 0.3891 H@1 0.3358 H@10 0.4910 | nua B MRR 0.3895 H@1 0.3363 H@10 0.4912 | cay phan loai chi de giau nua B 0.3496

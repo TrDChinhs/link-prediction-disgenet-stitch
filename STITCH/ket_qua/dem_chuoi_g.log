@@ -1,0 +1,43 @@
+giau 500/3326 18s
+giau 1000/3326 37s
+giau 1500/3326 54s
+giau 2000/3326 63s
+giau 2500/3326 69s
+giau 3000/3326 75s
+giau 3326/3326 79s
+giau: (3326, 500) | MRR 0.6744 | top 100 0.9185 | top 500 0.9768 | 79s
+giau cot 500/3326 5s
+giau cot 1000/3326 9s
+giau cot 1500/3326 14s
+giau cot 2000/3326 17s
+giau cot 2500/3326 20s
+giau cot 3000/3326 23s
+giau cot 3326/3326 25s
+giau nguoc 200/5302 29s
+giau nguoc 400/5302 31s
+giau nguoc 600/5302 33s
+giau nguoc 800/5302 35s
+giau nguoc 1000/5302 38s
+giau nguoc 1200/5302 40s
+giau nguoc 1400/5302 42s
+giau nguoc 1600/5302 44s
+giau nguoc 1800/5302 46s
+giau nguoc 2000/5302 48s
+giau nguoc 2200/5302 50s
+giau nguoc 2400/5302 52s
+giau nguoc 2600/5302 54s
+giau nguoc 2800/5302 56s
+giau nguoc 3000/5302 58s
+giau nguoc 3200/5302 60s
+giau nguoc 3400/5302 63s
+giau nguoc 3600/5302 65s
+giau nguoc 3800/5302 67s
+giau nguoc 4000/5302 70s
+giau nguoc 4200/5302 72s
+giau nguoc 4400/5302 74s
+giau nguoc 4600/5302 77s
+giau nguoc 4800/5302 79s
+giau nguoc 5000/5302 80s
+giau nguoc 5200/5302 82s
+giau nguoc 5302/5302 84s
+giau: (3326, 500, 16) 84s

@@ -1,0 +1,20 @@
+tat ca                       100.0% cau | MRR 0.4414 (vong 1 0.3412, +0.1002) | H@1 0.3947 H@10 0.5289 | lot 500 0.817
+benh -> gen                   50.0% cau | MRR 0.4417 (vong 1 0.3740, +0.0676) | H@1 0.3990 H@10 0.5200 | lot 500 0.809
+gen -> benh                   50.0% cau | MRR 0.4411 (vong 1 0.3083, +0.1327) | H@1 0.3905 H@10 0.5378 | lot 500 0.825
+-- theo so canh train cua dap an
+dap an 0-0 canh                4.6% cau | MRR 0.0000 (vong 1 0.0000, -0.0000) | H@1 0.0000 H@10 0.0000 | lot 500 0.000
+dap an 1-1 canh                2.7% cau | MRR 0.0601 (vong 1 0.0774, -0.0172) | H@1 0.0403 H@10 0.0980 | lot 500 0.272
+dap an 2-5 canh                6.8% cau | MRR 0.1578 (vong 1 0.1584, -0.0006) | H@1 0.1159 H@10 0.2390 | lot 500 0.521
+dap an 6-20 canh              17.5% cau | MRR 0.3591 (vong 1 0.3036, +0.0555) | H@1 0.3126 H@10 0.4453 | lot 500 0.769
+dap an 21-100 canh            50.1% cau | MRR 0.5186 (vong 1 0.3989, +0.1197) | H@1 0.4726 H@10 0.6029 | lot 500 0.917
+dap an 101-... canh           18.3% cau | MRR 0.5812 (vong 1 0.4119, +0.1693) | H@1 0.5153 H@10 0.7109 | lot 500 0.983
+-- theo so canh train cua nut hoi
+nut hoi 0-0 canh               4.6% cau | MRR 0.0581 (vong 1 0.0463, +0.0118) | H@1 0.0271 H@10 0.1168 | lot 500 0.452
+nut hoi 1-1 canh               2.7% cau | MRR 0.2685 (vong 1 0.2677, +0.0008) | H@1 0.2075 H@10 0.3833 | lot 500 0.728
+nut hoi 2-5 canh               6.8% cau | MRR 0.3318 (vong 1 0.3162, +0.0156) | H@1 0.2711 H@10 0.4483 | lot 500 0.793
+nut hoi 6-20 canh             17.5% cau | MRR 0.4361 (vong 1 0.3799, +0.0563) | H@1 0.3798 H@10 0.5414 | lot 500 0.848
+nut hoi 21-100 canh           50.1% cau | MRR 0.4993 (vong 1 0.3767, +0.1226) | H@1 0.4538 H@10 0.5846 | lot 500 0.857
+nut hoi 101-... canh          18.3% cau | MRR 0.4509 (vong 1 0.3020, +0.1489) | H@1 0.4139 H@10 0.5204 | lot 500 0.790
+-- dap an co trong 500 ung vien cua vong 1 khong
+co (giam khao thay duoc)      81.7% cau | MRR 0.5403 (vong 1 0.4176, +0.1227) | H@1 0.4833 H@10 0.6476 | lot 500 1.000
+khong (tran cua vong 2)       18.3% cau | MRR 0.0006 (vong 1 0.0006, -0.0000) | H@1 0.0000 H@10 0.0000 | lot 500 0.000

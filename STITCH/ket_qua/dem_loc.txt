@@ -1,0 +1,123 @@
+== cay: (1459000, 17) hang hoc, 165500 hang dung som
+179 cay, 26 s
+  diem cu          276738
+  thu hang         100130
+  phieu            68519
+  so duong         12469
+  cau max          12036
+  cos top 3        9943
+  cau TB           9700
+  cos max          9499
+  bac ung vien     9206
+  cos truc tiep    8855
+  cos TB           8614
+  ho so            7950
+  nguoc ho so      7712
+  nguoc phieu      7629
+  so cau           5683
+  bac nut hoi      2822
+  so nguoi giong   1446
+cay + 0 x diem cu: nua A top 100 0.9248 | hieu -0.0078 [-0.0124, -0.0030]
+cay + 0.1 x diem cu: nua A top 100 0.9272 | hieu -0.0054 [-0.0096, -0.0011]
+cay + 0.2 x diem cu: nua A top 100 0.9291 | hieu -0.0035 [-0.0076, +0.0007]
+cay + 0.3 x diem cu: nua A top 100 0.9313 | hieu -0.0013 [-0.0052, +0.0030]
+cay + 0.5 x diem cu: nua A top 100 0.9339 | hieu +0.0013 [-0.0022, +0.0050]
+cay + 1 x diem cu: nua A top 100 0.9354 | hieu +0.0028 [-0.0004, +0.0063]
+cay + 2 x diem cu: nua A top 100 0.9352 | hieu +0.0026 [+0.0000, +0.0054]
+cheo phan 0: 46 s
+cheo phan 1: 46 s
+cheo phan 2: 46 s
+== hai tang: top 100 chua dap an valid 0.9285, de giau 0.9227
+  (cap 7 cot cu: 505 cay, 70 s)
+hai tang 7 cot cu                 mu 2: A MRR 0.6962 H@1 0.6378 H@10 0.7983
+  (cap them hai phia: 545 cay, 59 s)
+hai tang them hai phia            mu 2: A MRR 0.6970 H@1 0.6378 H@10 0.7980
+  (cap ca 16 cot: 283 cay, 48 s)
+hai tang ca 16 cot                mu 2: A MRR 0.6989 H@1 0.6409 H@10 0.8022
+  (cap 16 cot + diem loc: 473 cay, 58 s)
+hai tang 16 cot + diem loc        mu 2: A MRR 0.6996 H@1 0.6417 H@10 0.8039
+== phan sua: vong 1 nua A MRR 0.7111 H@1 0.6613 H@10 0.8087 | chi tang loc A MRR 0.7016 H@1 0.6457 H@10 0.8041
+  (a 1: 420 cay, 38 s)
+a 1: A MRR 0.6737 H@1 0.6033 H@10 0.7865 | hieu so voi vong 1 -0.0375 [-0.0436, -0.0309]
+  (a 2: 366 cay, 39 s)
+a 2: A MRR 0.6816 H@1 0.6178 H@10 0.7863 | hieu so voi vong 1 -0.0295 [-0.0353, -0.0237]
+  (a 4: 298 cay, 21 s)
+a 4: A MRR 0.6773 H@1 0.6126 H@10 0.7852 | hieu so voi vong 1 -0.0339 [-0.0395, -0.0286]
+  (a 8: 600 cay, 12 s)
+a 8: A MRR 0.6867 H@1 0.6326 H@10 0.7824 | hieu so voi vong 1 -0.0245 [-0.0294, -0.0192]
+== mot giam khao 500 cho: vong 1 A MRR 0.7111 H@1 0.6613 H@10 0.8087
+  (cat100 la63: 466 cay, 192 s)
+cat100 la63            mu 2: A MRR 0.7080 H@1 0.6548 H@10 0.8080 | top 100 0.9370 | so voi vong 1 -0.0031 [-0.0063, +0.0003]
+  (cat30 la63: 159 cay, 57 s)
+cat30 la63             mu 2: A MRR 0.7072 H@1 0.6533 H@10 0.8063 | top 100 0.9352 | so voi vong 1 -0.0040 [-0.0071, -0.0008]
+  (cat10 la63: 103 cay, 49 s)
+cat10 la63             mu 2: A MRR 0.7048 H@1 0.6487 H@10 0.8037 | top 100 0.9367 | so voi vong 1 -0.0063 [-0.0093, -0.0033]
+  (cat30 la255: 108 cay, 71 s)
+cat30 la255            mu 2: A MRR 0.7026 H@1 0.6457 H@10 0.8076 | top 100 0.9365 | so voi vong 1 -0.0086 [-0.0121, -0.0049]
+  (cat30 la63 9 cot: 311 cay, 52 s)
+cat30 la63 9 cot       mu 2: A MRR 0.7045 H@1 0.6513 H@10 0.8054 | top 100 0.9352 | so voi vong 1 -0.0066 [-0.0102, -0.0030]
+  (cat30 la63 z: 161 cay, 37 s)
+cat30 la63 z           mu 2: A MRR 0.7127 H@1 0.6622 H@10 0.8083 | top 100 0.9363 | so voi vong 1 +0.0016 [-0.0012, +0.0041]
+  (cat10 la63 z: 106 cay, 17 s)
+cat10 la63 z           mu 2: A MRR 0.7132 H@1 0.6633 H@10 0.8122 | top 100 0.9365 | so voi vong 1 +0.0021 [-0.0002, +0.0044]
+  (cat30 la63 9 cot z: 170 cay, 21 s)
+cat30 la63 9 cot z     mu 2: A MRR 0.7114 H@1 0.6613 H@10 0.8102 | top 100 0.9354 | so voi vong 1 +0.0003 [-0.0022, +0.0030]
+== mot giam khao 500 cho: vong 1 A MRR 0.7111 H@1 0.6613 H@10 0.8087
+cat100 la63            mu 3: A MRR 0.7102 H@1 0.6587 H@10 0.8091 | top 100 0.9367 | so voi vong 1 -0.0010 [-0.0038, +0.0022]
+cat30 la63             mu 6: A MRR 0.7104 H@1 0.6580 H@10 0.8113 | top 100 0.9343 | so voi vong 1 -0.0008 [-0.0030, +0.0015]
+cat10 la63             mu 6: A MRR 0.7107 H@1 0.6589 H@10 0.8096 | top 100 0.9357 | so voi vong 1 -0.0005 [-0.0026, +0.0015]
+cat30 la255            mu 6: A MRR 0.7097 H@1 0.6585 H@10 0.8128 | top 100 0.9354 | so voi vong 1 -0.0014 [-0.0041, +0.0013]
+cat30 la63 9 cot       mu 6: A MRR 0.7111 H@1 0.6617 H@10 0.8107 | top 100 0.9333 | so voi vong 1 -0.0001 [-0.0026, +0.0026]
+cat30 la63 z           mu 3: A MRR 0.7133 H@1 0.6633 H@10 0.8107 | top 100 0.9367 | so voi vong 1 +0.0022 [-0.0001, +0.0045]
+cat10 la63 z           mu 2: A MRR 0.7132 H@1 0.6633 H@10 0.8122 | top 100 0.9365 | so voi vong 1 +0.0021 [-0.0002, +0.0044]
+cat30 la63 9 cot z     mu 4: A MRR 0.7121 H@1 0.6622 H@10 0.8122 | top 100 0.9350 | so voi vong 1 +0.0010 [-0.0011, +0.0031]
+  (cat100 la63 ca: 128 cay, 26 s)
+cat100 la63 ca         mu 6: A MRR 0.7125 H@1 0.6622 H@10 0.8117 | top 100 0.9365 | so voi vong 1 +0.0013 [-0.0006, +0.0034]
+  (cat30 la63 ca: 755 cay, 99 s)
+cat30 la63 ca          mu 6: A MRR 0.7127 H@1 0.6630 H@10 0.8102 | top 100 0.9348 | so voi vong 1 +0.0016 [-0.0005, +0.0037]
+  (cat10 la63 ca: 373 cay, 45 s)
+cat10 la63 ca          mu 6: A MRR 0.7108 H@1 0.6609 H@10 0.8104 | top 100 0.9354 | so voi vong 1 -0.0003 [-0.0025, +0.0021]
+== mot giam khao 500 cho: vong 1 A MRR 0.7111 H@1 0.6613 H@10 0.8087
+NUA B mot giam khao cat100 la63 ca mu 6: MRR 0.7023 H@1 0.6516 H@10 0.8032 | top 100 0.9272 | so voi vong 1 +0.0005 [-0.0013, +0.0024]
+== TEST 1 lan, cat100 la63 ca mu 6, 4616 cau: MRR 0.7017 H@1 0.6503 H@10 0.8003 | top 100 0.9305 | vong 1 MRR 0.7004 H@1 0.6493 H@10 0.7992 | so voi vong 1 +0.0014 [-0.0005, +0.0034] | BGF 0.702/0.657/0.795
+ban_top jac giau: (3326, 500, 4), TB [0.1432 0.0333 0.1655 0.0952], 4 s
+ban_top jac valid: (9230, 500, 4), TB [0.1538 0.0376 0.1926 0.1097], 12 s
+ban_top oof giau (cham cheo 3 phan): MRR 0.7031 H@1 0.6542 H@10 0.7943
+ban_top prf giau: (3326, 500, 4), TB [-0.     -0.0381  0.0965  0.043 ], 3 s
+ban_top prf valid: (9230, 500, 4), TB [-0.     -0.049   0.0841  0.048 ], 9 s
+== ban_top hoc: ban chot A MRR 0.7125 H@1 0.6622 H@10 0.8117
++ jac                                    (268 cay, 45 s) mu 4: A MRR 0.7109 H@1 0.6607 H@10 0.8102 | so voi ban chot -0.0016 [-0.0038, +0.0007]
++ diem vong truoc                        (841 cay, 123 s) mu 6: A MRR 0.7147 H@1 0.6652 H@10 0.8111 | so voi ban chot +0.0022 [+0.0001, +0.0043]
++ diem vong truoc + ban cung top         (190 cay, 35 s) mu 4: A MRR 0.7180 H@1 0.6687 H@10 0.8117 | so voi ban chot +0.0055 [+0.0024, +0.0087]
++ jac + diem vong truoc + ban cung top   (74 cay, 22 s) mu 4: A MRR 0.7156 H@1 0.6652 H@10 0.8102 | so voi ban chot +0.0032 [+0.0003, +0.0059]
+NUA B ban_top + diem vong truoc + ban cung top mu 4: MRR 0.7060 H@1 0.6544 H@10 0.8071 | ban chot B MRR 0.7023 H@1 0.6516 H@10 0.8032 | so voi ban chot +0.0037 [+0.0011, +0.0067] | so voi vong 1 +0.0042 [+0.0011, +0.0073]
+== TEST 1 lan ban_top + diem vong truoc + ban cung top mu 4, 4616 cau: MRR 0.7056 H@1 0.6566 H@10 0.8016 | ban chot test MRR 0.7017 H@1 0.6503 H@10 0.8003 | so voi ban chot +0.0038 [+0.0006, +0.0068] | so voi vong 1 +0.0052 [+0.0021, +0.0083] | BGF 0.702/0.657/0.795
+ban_top jac giau1: (3344, 500, 4), TB [0.1424 0.0331 0.1682 0.0965], 31 s
+ban_top jac giau2: (3254, 500, 4), TB [0.143  0.0333 0.1669 0.0956], 38 s
+ban_top jac giau3: (3186, 500, 4), TB [0.1431 0.0334 0.1672 0.0957], 25 s
+ban_top jac giau4: (3292, 500, 4), TB [0.1432 0.0331 0.1646 0.0954], 25 s
+ban_top jac giau5: (3252, 500, 4), TB [0.1451 0.0333 0.1669 0.0952], 14 s
+ban_top jac giau6: (3136, 500, 4), TB [0.1424 0.0333 0.1678 0.0961], 9 s
+ban_top jac giau7: (3202, 500, 4), TB [0.1434 0.0334 0.1664 0.0954], 24 s
+ban_top jac giau8: (3176, 500, 4), TB [0.1449 0.0335 0.1659 0.0958], 11 s
+ban_top jac giau9: (3134, 500, 4), TB [0.1429 0.0333 0.1681 0.0964], 7 s
+  giam khao 1_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: 1426 cay, 2087 s
+giam khao 1 (Sequence)_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 6: A MRR 0.7184 H@1 0.6724 H@10 0.8130 | so voi ban chinh +0.0004 [-0.0028, +0.0034]
+ban_top oof giau_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 (cham cheo 3 phan): MRR 0.7152 H@1 0.6693 H@10 0.8041
+ban_top prf giau_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3326, 500, 4), TB [-0.     -0.0398  0.0963  0.043 ]
+ban_top prf giau1_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3344, 500, 4), TB [ 0.     -0.0315  0.1062  0.0433]
+ban_top prf giau2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3254, 500, 4), TB [ 0.     -0.0561  0.0704  0.0442]
+ban_top prf giau3_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3186, 500, 4), TB [ 0.     -0.0527  0.0731  0.0451]
+ban_top prf giau4_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3292, 500, 4), TB [-0.     -0.0434  0.0831  0.0451]
+ban_top prf giau5_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3252, 500, 4), TB [-0.     -0.0503  0.0683  0.0443]
+ban_top prf giau6_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3136, 500, 4), TB [-0.     -0.0356  0.1003  0.0442]
+ban_top prf giau7_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3202, 500, 4), TB [-0.     -0.0473  0.0739  0.0458]
+ban_top prf giau8_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3176, 500, 4), TB [-0.     -0.0495  0.0715  0.0446]
+ban_top prf giau9_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (3134, 500, 4), TB [ 0.     -0.0482  0.0746  0.0451]
+ban_top prf valid_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: (9230, 500, 4), TB [ 0.     -0.0486  0.0825  0.0485]
+  giam khao 2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: 31662 cau, 792 cay, 1342 s
+giam khao 2 (Sequence)_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 1.5: A MRR 0.7261 H@1 0.6796 H@10 0.8187 | so voi ban chinh +0.0081 [+0.0042, +0.0119]
+  giam khao 2 + jac_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: 31662 cau, 1242 cay, 3367 s
+giam khao 2 + jac (Sequence)_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 1.5: A MRR 0.7226 H@1 0.6774 H@10 0.8135 | so voi ban chinh +0.0046 [+0.0004, +0.0087]
+NUA B nhieu_de_gk2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 1.5: MRR 0.7181 H@1 0.6704 H@10 0.8108 | ban chinh B MRR 0.7060 H@1 0.6544 H@10 0.8071 | so voi ban chinh +0.0120 [+0.0083, +0.0156]
+== TEST 1 lan nhieu_de_gk2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9 mu 1.5, 4616 cau: MRR 0.7149 H@1 0.6681 H@10 0.8048 | ban chinh test MRR 0.7056 H@1 0.6566 H@10 0.8016 | so voi ban chinh +0.0094 [+0.0059, +0.0128] | BGF 0.702/0.657/0.795

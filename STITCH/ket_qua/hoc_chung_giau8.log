@@ -1,0 +1,22 @@
+hoc chung_giau8: complex 256 reg 0.2 w 1.0 seed 0, 10 phan, 40 vong, cpu
+   hoc tiep ckpt_chung256_reg0.2_w1.0_giau8.pt tu vong 23 (tot nhat dang la vong 9: 0.6714)
+   reg 0.2 vong 23: loss 5.101 valid con MRR 0.6627 (19 s)
+   reg 0.2 vong 24: loss 5.140 valid con MRR 0.6572 (20 s)
+   reg 0.2 vong 25: loss 5.265 valid con MRR 0.6634 (20 s)
+   reg 0.2 vong 26: loss 5.223 valid con MRR 0.6652 (19 s)
+   reg 0.2 vong 27: loss 5.092 valid con MRR 0.6717 (24 s)
+   reg 0.2 vong 28: loss 5.265 valid con MRR 0.6732 (25 s)
+   reg 0.2 vong 29: loss 5.348 valid con MRR 0.6689 (26 s)
+   reg 0.2 vong 30: loss 5.202 valid con MRR 0.6675 (25 s)
+   reg 0.2 vong 31: loss 5.128 valid con MRR 0.6702 (43 s)
+   reg 0.2 vong 32: loss 5.052 valid con MRR 0.6638 (48 s)
+   reg 0.2 vong 33: loss 5.243 valid con MRR 0.6642 (53 s)
+   reg 0.2 vong 34: loss 5.158 valid con MRR 0.6698 (51 s)
+   reg 0.2 vong 35: loss 5.278 valid con MRR 0.6648 (52 s)
+   reg 0.2 vong 36: loss 5.245 valid con MRR 0.6672 (50 s)
+   reg 0.2 vong 37: loss 5.464 valid con MRR 0.6732 (55 s)
+   reg 0.2 vong 38: loss 5.041 valid con MRR 0.6616 (53 s)
+   reg 0.2 vong 39: loss 5.242 valid con MRR 0.6699 (52 s)
+   reg 0.2 vong 40: loss 5.362 valid con MRR 0.6711 (56 s)
+CHON hoc chung complex 256 reg 0.2 w 1.0 seed 0 vong 28: ho so + phieu (w 1.0) du valid MRR 0.6655 H@1 0.6015 H@10 0.7820
+moc: tron sau (complex 256 + phieu, log 1) valid 0.3157 test 0.3079 | test cham bang tron_bat_ngo.py

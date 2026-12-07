@@ -1,0 +1,17 @@
+== do cau hinh (valid) ==
+valid MRR 0.9811  H@1 0.9728  vong tot nhat 135  | dim 64 layers 3 dropout 0.2
+valid MRR 0.9789  H@1 0.9675  vong tot nhat 115  | dim 64 layers 2 dropout 0.2
+valid MRR 0.9747  H@1 0.9622  vong tot nhat 145  | dim 128 layers 2 dropout 0.2
+valid MRR 0.9741  H@1 0.9622  vong tot nhat  70  | dim 128 layers 3 dropout 0.2
+valid MRR 0.9670  H@1 0.9490  vong tot nhat  50  | dim 64 layers 3 dropout 0
+valid MRR 0.9653  H@1 0.9429  vong tot nhat  65  | dim 64 layers 2 dropout 0
+valid MRR 0.9637  H@1 0.9446  vong tot nhat  65  | dim 128 layers 3 dropout 0
+valid MRR 0.9619  H@1 0.9429  vong tot nhat 130  | dim 128 layers 2 dropout 0
+cau hinh chon: dim 64 layers 3 dropout 0.2
+vong tot nhat 5 seed: [120, 125, 105, 130, 90]
+valid 5 seed  MRR 0.9806 +- 0.0023  Hit@1 0.9712 +- 0.0031  Hit@10 0.9942 +- 0.0020
+valid gop 5   MRR 0.9923  Hit@1 0.9895  Hit@10 0.9982
+test 5 seed  MRR 0.9748 +- 0.0024  Hit@1 0.9616 +- 0.0024  Hit@10 0.9946 +- 0.0018
+test gop 5   MRR 0.9921  Hit@1 0.9889  Hit@10 0.9961
+Vong 1 (dim 64, 3 buoc, 100 vong): test 0.9637 / 0.9447 / 0.9921
+BioGraphFusion: MRR 0.974  Hit@1 0.963  Hit@10 0.991 | R-GCN cu: 0.901 / 0.823 / 0.993

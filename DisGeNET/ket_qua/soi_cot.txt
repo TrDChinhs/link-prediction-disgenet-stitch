@@ -1,0 +1,60 @@
+﻿
+== gk1_luat: 2364 cay, 41 dac trung (= 20 cot x 2)
+   36.0%  diem cu
+   18.6%  luat phia dong: log hang
+   17.7%  vi tri o vong 1 (log)
+    4.6%  phieu
+    2.7%  cos max
+    2.6%  luat phia dong: diem
+    2.4%  cau max
+    2.1%  luat phia cot: log hang
+    1.6%  so nguoi giong
+    1.4%  nguoc phieu
+    1.2%  bac ung vien
+    1.2%  ho so
+    1.2%  so duong
+    1.1%  luat phia cot: diem
+    1.0%  cos truc tiep
+    1.0%  nguoc ho so
+    0.9%  cau TB
+    0.7%  so cau
+    0.7%  cos TB
+    0.7%  cos top 3
+    0.5%  bac nut hoi
+
+== gk2_luat_jac: 835 cay, 57 dac trung (= 28 cot x 2)
+   86.8%  diem giam khao 1 (z)
+    1.5%  diem cu
+    1.2%  luat phia dong: log hang
+    0.7%  jac: nut hoi ~ hang xom ung vien (max)
+    0.7%  ban cung top: cos max
+    0.6%  nguoc ho so
+    0.5%  luat phia dong: diem
+    0.5%  jac: ung vien ~ dap an da biet (max)
+    0.5%  vi tri o vong 1 (log)
+    0.5%  cos max
+    0.5%  ban cung top: cos TB
+    0.4%  jac: ung vien ~ dap an da biet (TB)
+    0.4%  luat phia cot: log hang
+    0.4%  ban cung top: jac TB
+    0.4%  cau max
+    0.4%  bac nut hoi
+    0.4%  jac: nut hoi ~ hang xom ung vien (TB)
+    0.4%  phieu
+    0.4%  bac ung vien
+    0.3%  so cau
+    0.3%  so duong
+    0.3%  luat phia cot: diem
+    0.3%  nguoc phieu
+    0.3%  cos top 3
+    0.3%  ho so
+    0.3%  cos truc tiep
+    0.2%  cau TB
+    0.2%  so nguoi giong
+    0.2%  cos TB
+
+cap cot trung thong tin nhieu (|tuong quan hang| >= 0.8, TB trong cau):
+  +0.84  diem cu  ~  phieu
+  +0.91  cos max  ~  cos top 3
+  -1.00  luat phia cot: diem  ~  luat phia cot: log hang
+  -1.00  luat phia dong: diem  ~  luat phia dong: log hang

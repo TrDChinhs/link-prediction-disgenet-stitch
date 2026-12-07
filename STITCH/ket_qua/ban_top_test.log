@@ -1,0 +1,2 @@
+test prf 0/4616 0s
+== TEST 1 lan ban_top + diem vong truoc + ban cung top mu 4, 4616 cau: MRR 0.7056 H@1 0.6566 H@10 0.8016 | ban chot test MRR 0.7017 H@1 0.6503 H@10 0.8003 | so voi ban chot +0.0038 [+0.0006, +0.0068] | so voi vong 1 +0.0052 [+0.0021, +0.0083] | BGF 0.702/0.657/0.795

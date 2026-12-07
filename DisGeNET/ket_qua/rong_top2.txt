@@ -1,0 +1,8 @@
+top  50 {'n_iter_no_change': 50}                                nut dap an B: MRR 0.4296 H@1 0.3882 H@10 0.5073 (396 cay, 37 s)
+top 100 {'head': 50, 'neg': 50}                                 nut dap an B: MRR 0.4311 H@1 0.3879 H@10 0.5122 (387 cay, 63 s)
+top 100 {'head': 50, 'neg': 50, 'n_iter_no_change': 50}         nut dap an B: MRR 0.4383 H@1 0.3986 H@10 0.5117 (546 cay, 84 s)
+top 200 {'head': 50, 'neg': 50}                                 nut dap an B: MRR 0.4325 H@1 0.3929 H@10 0.5040 (505 cay, 105 s)
+top 200 {'head': 50, 'neg': 50, 'n_iter_no_change': 50}         nut dap an B: MRR 0.4336 H@1 0.3946 H@10 0.5037 (535 cay, 110 s)
+top 200 {'head': 0, 'neg': 49, 'n_iter_no_change': 50}          nut dap an B: MRR 0.4202 H@1 0.3708 H@10 0.5117 (380 cay, 62 s)
+top 200 {'head': 50, 'neg': 20, 'n_iter_no_change': 50}         nut dap an B: MRR 0.4161 H@1 0.3803 H@10 0.4793 (488 cay, 88 s)
+CHON top 100 {'head': 50, 'neg': 50, 'n_iter_no_change': 50}: theo cau B MRR 0.4390 H@1 0.3976 H@10 0.5140 (475 cay) | top 50 cu theo cau B 0.4312, top 100 cu 0.4373

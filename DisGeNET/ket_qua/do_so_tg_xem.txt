@@ -1,0 +1,37 @@
+﻿[xong] chon num luat (nua A valid)
+[xong] [valid] ho so (GPU, Kaggle)
+[xong] [valid] vong 1: 500 ung vien
+[xong] [valid] 16 cot
+[xong] [valid] 4 cot Jaccard
+[xong] [valid] 4 cot luat
+[xong] [test] vong 1: 500 ung vien
+[xong] [test] 16 cot
+[xong] [test] 4 cot Jaccard
+[xong] [test] 4 cot luat
+[xong] [giau] ho so (GPU, Kaggle)
+[xong] [giau] vong 1: 500 ung vien
+[xong] [giau] 16 cot
+[xong] [giau] 4 cot Jaccard
+[xong] [giau] 4 cot luat
+[xong] [giau1] ho so (GPU, Kaggle)
+[xong] [giau1] vong 1: 500 ung vien
+[xong] [giau1] 16 cot
+[xong] [giau1] 4 cot Jaccard
+[xong] [giau1] 4 cot luat
+[xong] [giau2] ho so (GPU, Kaggle)
+[xong] [giau2] vong 1: 500 ung vien
+[xong] [giau2] 16 cot
+[xong] [giau2] 4 cot Jaccard
+[xong] [giau2] 4 cot luat
+[xong] [giau3] ho so (GPU, Kaggle)
+[xong] [giau3] vong 1: 500 ung vien
+[xong] [giau3] 16 cot
+[xong] [giau3] 4 cot Jaccard
+[xong] [giau3] 4 cot luat
+[THIEU] giam khao 1 + cham cheo
+[THIEU] [giau] cot ban cung top
+[THIEU] [giau1] cot ban cung top
+[THIEU] [giau2] cot ban cung top
+[THIEU] [giau3] cot ban cung top
+[THIEU] [valid] cot ban cung top
+[THIEU] giam khao 2 (diem valid)

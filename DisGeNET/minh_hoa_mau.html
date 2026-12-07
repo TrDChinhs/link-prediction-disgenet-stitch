@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh họa truy vết</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#222; --muted:#777; --line:#ccc; --benh:#d9534f; --gen:#2b7bb9; --hoa:#3a9a5b;
+          --hot:#f0a500; --panel:#fff; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 16px 4px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; }
+  .wrap { display:flex; gap:12px; padding:8px 16px 16px; align-items:flex-start; flex-wrap:wrap; }
+  .graph { flex:1 1 640px; background:var(--panel); border:1px solid #e5e5e0; border-radius:8px; overflow:auto; }
+  .side { flex:0 1 340px; background:var(--panel); border:1px solid #e5e5e0; border-radius:8px; padding:12px 14px; font-size:14px; line-height:1.5; }
+  .btns { display:flex; gap:6px; flex-wrap:wrap; padding:0 16px; }
+  button { font:inherit; font-size:14px; padding:6px 12px; border:1px solid #bbb; background:#fff; border-radius:6px; cursor:pointer; }
+  button.on { background:#222; color:#fff; border-color:#222; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; margin-right:12px; font-size:13px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  #tip { position:fixed; pointer-events:none; background:#222; color:#fff; font-size:12px; padding:6px 8px; border-radius:4px; display:none; max-width:260px; }
+  ol { padding-left:22px; margin:6px 0; }
+  .ans { color:var(--benh); font-weight:600; }
+  text { font-size:10px; fill:#333; }
+  .colh { font-size:12px; fill:#666; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Truy vết làm bài 1 câu hỏi thật</h1>
+  <div class="sub" id="q"></div>
+</header>
+<div class="btns" id="btns"></div>
+<div class="wrap">
+  <div class="graph"><svg id="svg"></svg></div>
+  <div class="side">
+    <div class="legend">
+      <span><i class="dot" style="background:var(--benh)"></i>bệnh</span>
+      <span><i class="dot" style="background:var(--gen)"></i>gen</span>
+      <span><i class="dot" style="background:var(--hoa)"></i>hóa chất/thuốc</span>
+    </div>
+    <div id="text"></div>
+  </div>
+</div>
+<header><h1>Đường dẫn tới kết quả</h1>
+  <div class="sub">Chọn 1 gen để xem các đường 3 bước từ bệnh hỏi tới nó. Số trên mũi tên = van (0–1). Độ mạnh 1 đường ≈ tích 3 van.</div></header>
+<div class="btns" id="pbtns"></div>
+<div class="wrap">
+  <div class="graph"><svg id="psvg"></svg></div>
+  <div class="side" id="ptext"></div>
+</div>
+<div class="wrap"><div class="graph" style="padding:10px 14px"><b>So sánh: đáp án thật vs top 5</b><svg id="bars"></svg></div></div>
+<div id="tip"></div>
+<script>
+const DATA = /*DATA*/null;
+const {info, nodes, edges} = DATA;
+const color = {"benh":"var(--benh)", "gen":"var(--gen)", "hoa chat":"var(--hoa)"};
+const loai = {"benh":"bệnh", "gen":"gen", "hoa chat":"hóa chất/thuốc"};
+document.getElementById("q").innerHTML =
+  `Câu hỏi: <b>bệnh ${info.h} liên quan gen nào?</b> Đáp án bị giấu: <span class="ans">${info.ans}</span>. ` +
+  `Đang vẽ ${nodes.length} / ${info.n.toLocaleString("vi")} nút (mô hình thật vẫn tính trên đủ ${info.n.toLocaleString("vi")} nút).`;
+
+// Bo cuc: cot theo so buoc toi duoc nut (0..3)
+const colX = [70, 300, 530, 760], W = 980, rowH = 15, TOP = 40;
+const byCol = [0,1,2,3].map(d => nodes.filter(n => n.dist === d));
+const H = TOP + Math.max(...byCol.map(c => c.length)) * rowH + 30;
+const pos = {};
+byCol.forEach((c, d) => c.forEach((n, i) => pos[n.id] = [colX[d], TOP + (i + 0.5) * (H - TOP - 30) / c.length]));
+const svg = document.getElementById("svg");
+svg.setAttribute("width", W); svg.setAttribute("height", H);
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+["Bước 0: nút hỏi", "Bước 1", "Bước 2", "Bước 3"].forEach((s, d) => el("text", {x: colX[d] - 20, y: 20, class: "colh"}).textContent = s);
+
+const gE = el("g", {}), gN = el("g", {});
+// canh bi giau (dap an)
+const [hx, hy] = pos[info.h], [ax, ay] = pos[info.ans];
+el("line", {x1: hx, y1: hy, x2: ax, y2: ay, stroke: "var(--benh)", "stroke-dasharray": "5 4", "stroke-width": 1.5, opacity: 0.7}, gE);
+el("text", {x: (hx + ax) / 2 - 40, y: (hy + ay) / 2 - 6, fill: "var(--benh)"}, gE).textContent = "cạnh bị giấu = đáp án";
+const eEls = edges.map(e => {
+  const [x1, y1] = pos[e.s], [x2, y2] = pos[e.t];
+  const l = el("line", {x1, y1, x2, y2, stroke: "var(--hot)", "stroke-linecap": "round"}, gE);
+  l.addEventListener("mousemove", ev => tip(ev, `${e.s} → ${e.t}<br>loại cạnh: ${e.rel}<br>bước ${e.step}, van = <b>${e.gate}</b>`));
+  l.addEventListener("mouseleave", hide);
+  return [e, l];
+});
+const nEls = nodes.map(n => {
+  const [x, y] = pos[n.id];
+  const c = el("circle", {cx: x, cy: y, r: n.dist === 0 ? 9 : 5.5, stroke: color[n.kind], "stroke-width": 1.5}, gN);
+  const t = el("text", {x: x + 9, y: y + 3.5}, gN);
+  t.textContent = n.id + (n.known === "train" ? " (đã biết)" : n.known === "valid" ? " (đáp án valid)" : "");
+  c.addEventListener("mousemove", ev => tip(ev, `<b>${n.id}</b> (${loai[n.kind]})<br>số cạnh trong đồ thị: ${n.deg}` +
+    `<br>độ đậm tin sau bước 1/2/3: ${n.norm.map(v => v.toFixed(1)).join(" / ")}` +
+    `<br>điểm cuối: ${n.score.toFixed(2)}${n.rank ? `, hạng ${n.rank}` : " (bỏ qua khi xếp hạng: đã biết)"}`));
+  c.addEventListener("mouseleave", hide);
+  return [n, c, t];
+});
+
+const tipEl = document.getElementById("tip");
+function tip(ev, h) { tipEl.innerHTML = h; tipEl.style.display = "block"; tipEl.style.left = ev.clientX + 12 + "px"; tipEl.style.top = ev.clientY + 12 + "px"; }
+function hide() { tipEl.style.display = "none"; }
+
+const R = info.reached;
+const TEXT = [
+  `<h3>Bước 0: đặt câu hỏi</h3>Nút <b>${info.h}</b> nhận vector câu hỏi “tìm gen cho bệnh”. ` +
+  `Mọi nút khác cầm <b>giấy trắng</b> (vector 0) – mô hình không biết gì về chúng.`,
+  `<h3>Bước 1</h3>Tin đi từ ${info.h} sang hàng xóm trực tiếp. Mỗi mũi tên có một <b>van</b> (0–1), tính bằng công thức đã học: ` +
+  `tùy nút gửi, loại cạnh và câu hỏi. Mũi tên càng đậm/dày = van càng mở.<br>Sau bước này có <b>${R[0]}</b> nút cầm tin (kể cả chính nó).` +
+  `<br><br>Các gen “(đã biết)” là đáp án có sẵn trong train – đây là đường đi chính.`,
+  `<h3>Bước 2</h3>Các gen vừa nhận tin gửi tiếp sang những <b>bệnh khác</b> (và hóa chất) cùng liên quan. ` +
+  `Nút nào nhận nhiều tin qua van mở to thì <b>đậm</b> hơn.<br>Đã lan tới <b>${R[1]}</b> nút.`,
+  `<h3>Bước 3</h3>Từ các bệnh “họ hàng”, tin quay về <b>gen</b> của chúng. Gen nào có nhiều đường dẫn tới (qua van mở) thì đậm.` +
+  `<br>Đã lan tới <b>${R[2].toLocaleString("vi")}</b> / ${info.n.toLocaleString("vi")} nút. ` +
+  `Các nút còn lại vẫn cầm giấy trắng → cùng nhận một điểm thấp.`,
+  null,
+];
+function scoreText() {
+  const a = nodes.find(n => n.id === info.ans);
+  return `<h3>Chấm điểm</h3>Mỗi nút “đọc” tờ giấy của mình cùng câu hỏi → 1 con số. Xếp hạng toàn bộ ${info.n.toLocaleString("vi")} nút ` +
+    `→ một <b>danh sách</b>. Top 15 <b>thô</b> (chưa loại gì):<ol>${info.raw.map(t => `<li${t.file ? ' class="ans"' : ""}>${t.id}${t.file ? ` ✓ (đáp án, file ${t.file})` : ""}</li>`).join("")}</ol>` +
+    `<b>5 đáp án đúng</b> của bệnh này và hạng thô: ${info.truth.map(t => `${t.id} [${t.file}] hạng ${t.raw ?? ">5000"}`).join(", ")}.<br>` +
+    `Khi chấm ${info.ans}, luật “lọc” <b>loại</b> 4 đáp án đúng còn lại khỏi danh sách (không phạt mô hình vì xếp đáp án đúng khác lên trên). ` +
+    `Danh sách sau khi loại, top 10:<ol>${info.top.map(t => `<li${t === info.ans ? ' class="ans"' : ""}>${t}</li>`).join("")}</ol>` +
+    `Đáp án thật <span class="ans">${info.ans}</span> đứng <b>hạng ${info.rank_ans}</b>.<br><br>` +
+    `<b>Để ý:</b> top 10 toàn gen “nổi tiếng” (rất nhiều cạnh: KRAS, BRAF…) – đường nào cũng dẫn tới chúng. ` +
+    `Các đáp án khác đã biết của bệnh này: ${info.valid.join(", ")}. Theo sinh học, KCNJ8 và ABCC9 cùng ghép thành một kênh kali – ` +
+    `nhưng mô hình không có “hồ sơ” nút nên không biết điều đó, chỉ thấy hình dạng đường đi. Đây là chỗ nhánh hồ sơ có thể giúp.`;
+}
+
+function show(k) {
+  [...document.querySelectorAll("#btns button")].forEach((b, i) => b.classList.toggle("on", i === k));
+  const maxN = k >= 1 && k <= 3 ? Math.max(...nodes.map(n => n.norm[k - 1])) : 1;
+  const ranks = nodes.filter(n => n.rank).map(n => n.score), sMin = Math.min(...ranks), sMax = Math.max(...ranks);
+  nEls.forEach(([n, c, t]) => {
+    let op = 0;
+    if (k === 0) op = n.dist === 0 ? 1 : 0;
+    else if (k <= 3) op = n.dist <= k ? 0.15 + 0.85 * n.norm[k - 1] / maxN : 0;
+    else op = n.rank ? 0.1 + 0.9 * (n.score - sMin) / (sMax - sMin) : 0.1;
+    c.setAttribute("fill", k === 4 && n.rank && n.rank <= 10 ? "var(--hot)" : color[n.kind]);
+    c.setAttribute("fill-opacity", op);
+    c.setAttribute("stroke-width", k === 4 && n.id === info.ans ? 4 : 1.5);
+    t.setAttribute("opacity", k === 4 || n.dist <= Math.max(k, 1) ? 1 : 0.3);
+  });
+  eEls.forEach(([e, l]) => {
+    const on = k >= 1 && k <= 3 && e.step === k;
+    l.setAttribute("stroke-width", on ? 0.4 + 3.5 * e.gate : 0);
+    l.setAttribute("stroke-opacity", on ? 0.15 + 0.85 * e.gate : 0);
+  });
+  document.getElementById("text").innerHTML = k === 4 ? scoreText() : TEXT[k];
+}
+["Bước 0", "Bước 1", "Bước 2", "Bước 3", "Chấm điểm"].forEach((s, i) => {
+  const b = document.createElement("button"); b.textContent = s; b.onclick = () => show(i);
+  document.getElementById("btns").appendChild(b);
+});
+show(0);
+
+// ---- Duong dan toi ket qua ----
+const P = info.paths, psvg = document.getElementById("psvg");
+function showPath(name) {
+  [...document.querySelectorAll("#pbtns button")].forEach(b => b.classList.toggle("on", b.dataset.n === name));
+  const p = P[name], cols = [[], [], [], []];
+  p.top.forEach(t => t.nodes.forEach((v, i) => { if (!cols[i].includes(v)) cols[i].push(v); }));
+  const Wp = 900, Hp = 60 + 34 * Math.max(...cols.map(c => c.length)), xs = [60, 300, 540, 780];
+  psvg.innerHTML = ""; psvg.setAttribute("width", Wp); psvg.setAttribute("height", Hp);
+  const at = {}, kindOf = {};
+  p.top.forEach(t => t.nodes.forEach((v, i) => kindOf[v] = t.kinds[i]));
+  cols.forEach((c, i) => c.forEach((v, j) => at[i + v] = [xs[i], 45 + (j + 0.5) * (Hp - 55) / c.length]));
+  ["Bệnh hỏi", "Bước 1: gen", "Bước 2: bệnh khác", "Bước 3: gen"].forEach((s, i) => el("text", {x: xs[i] - 30, y: 20, class: "colh"}, psvg).textContent = s);
+  const seen = new Set();
+  p.top.forEach(t => t.nodes.slice(0, 3).forEach((v, i) => {
+    const key = i + v + t.nodes[i + 1]; if (seen.has(key)) return; seen.add(key);
+    const [x1, y1] = at[i + v], [x2, y2] = at[(i + 1) + t.nodes[i + 1]], gt = t.gates[i];
+    el("line", {x1, y1, x2, y2, stroke: "var(--hot)", "stroke-width": 1 + 5 * gt, "stroke-opacity": 0.35 + 0.65 * gt}, psvg);
+    const lb = el("text", {x: x1 + (x2 - x1) * 0.55, y: y1 + (y2 - y1) * 0.55 - 3, fill: "#555"}, psvg);
+    lb.textContent = gt.toFixed(3);
+  }));
+  cols.forEach((c, i) => c.forEach(v => {
+    const [x, y] = at[i + v];
+    el("circle", {cx: x, cy: y, r: i === 3 ? 10 : 7, fill: color[kindOf[v]], stroke: v === info.ans ? "#000" : "none", "stroke-width": 3}, psvg);
+    el("text", {x: x + 12, y: y + 4, style: "font-size:12px"}, psvg).textContent = v;
+  }));
+  document.getElementById("ptext").innerHTML =
+    `<h3>${name} – hạng ${p.rank}</h3>` +
+    `Có <b>${p.n}</b> đường 3 bước dẫn tới ${name} (đang vẽ ${p.top.length} đường mạnh nhất). ` +
+    `Tổng độ mạnh mọi đường: <b>${p.sum}</b>. ${name} có ${p.deg} cạnh trong đồ thị.<br><br>` +
+    `<b>Đường mạnh nhất:</b><br>${p.top.slice(0, 3).map(t => t.nodes.map((v, i) => i ? ` –<small>${t.gates[i - 1].toFixed(3)}</small>→ ${v}` : v).join("") + ` = ${t.prod}`).join("<br>")}` +
+    `<br><br><b>Để ý:</b> các van gần như <b>giống hệt nhau</b> trên mọi đường (bước 1 ≈ 1.0, bước 2–3 ≈ 0.02). ` +
+    `Mô hình chưa học được “đường nào đáng tin hơn” cho câu hỏi này – nên điểm chủ yếu đến từ <b>số lượng đường</b>. ` +
+    `Gen nổi tiếng có nhiều cạnh → nhiều đường → điểm cao.`;
+}
+Object.keys(P).forEach(name => {
+  const b = document.createElement("button"); b.dataset.n = name;
+  b.textContent = `${name} (hạng ${P[name].rank})`; b.onclick = () => showPath(name);
+  document.getElementById("pbtns").appendChild(b);
+});
+showPath(info.ans);
+
+// bieu do so duong
+const bars = document.getElementById("bars"), names = Object.keys(P), maxN = Math.max(...names.map(k => P[k].n));
+bars.setAttribute("width", 700); bars.setAttribute("height", 30 + names.length * 30);
+el("text", {x: 150, y: 16, class: "colh"}, bars).textContent = "số đường 3 bước tới gen  |  hạng cuối";
+names.forEach((k, i) => {
+  const y = 28 + i * 30, w = 420 * P[k].n / maxN;
+  el("text", {x: 0, y: y + 14, style: "font-size:12px;font-weight:" + (k === info.ans ? 700 : 400)}, bars).textContent = k;
+  el("rect", {x: 70, y, width: w, height: 20, fill: k === info.ans ? "var(--benh)" : "var(--gen)", rx: 3}, bars);
+  el("text", {x: 76 + w, y: y + 14, style: "font-size:12px"}, bars).textContent = `${P[k].n} đường (${P[k].deg} cạnh) → hạng ${P[k].rank}`;
+});
+</script>
+</body>
+</html>

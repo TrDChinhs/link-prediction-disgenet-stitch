@@ -1,0 +1,12 @@
+3000 nut hoi, 2043279 cap (h, b), ti le trung binh 0.00543 | 5 s
+deviance nhom kiem tra: doan trung binh 0.020997 | cay 0.016547 | tuong quan 0.242 | 25 s
+  xao cos: tuong quan con 0.252
+  xao cos hang: tuong quan con 0.255
+  xao log bac h: tuong quan con 0.188
+  xao log bac b: tuong quan con 0.178
+  xao so chung: tuong quan con 0.258
+  xao jaccard: tuong quan con 0.190
+  xao tong 1/log bac a: tuong quan con 0.189
+  xao tong 1/bac a: tuong quan con 0.225
+  xao phia: tuong quan con 0.252
+  xao log so b: tuong quan con 0.224

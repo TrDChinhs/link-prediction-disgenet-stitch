@@ -1,0 +1,8 @@
+cot ease valid num [64, 64]: (52328, 500, 4), 173 s
+cot luat valid num [5, 5]: (52328, 500, 4), 325 s
+cot khoi valid num 1024: (52328, 500, 4), 150 s
+cot spm valid num 512: (52328, 500, 2), 104 s
+cot ease giau num [64, 64]: (18040, 500, 4), 70 s
+cot luat giau num [5, 5]: (18040, 500, 4), 109 s
+cot khoi giau num 1024: (18040, 500, 4), 41 s
+cot spm giau num 512: (18040, 500, 2), 148 s

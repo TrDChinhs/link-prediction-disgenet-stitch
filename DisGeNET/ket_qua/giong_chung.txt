@@ -1,0 +1,14 @@
+benh
+  chung 0-0.05: 30000 cap mau | hon doi chung 0.910 | cos 0.114 so voi 0.003 | giu 20623
+  chung 0.05-0.1: 30000 cap mau | hon doi chung 0.989 | cos 0.347 so voi 0.151 | giu 24959
+  chung 0.1-0.25: 30000 cap mau | hon doi chung 0.996 | cos 0.507 so voi 0.255 | giu 27951
+  chung 0.25-0.5: 30000 cap mau | hon doi chung 0.997 | cos 0.721 so voi 0.404 | giu 29444
+  chung 0.5-1.01: 18832 cap mau | hon doi chung 0.999 | cos 0.920 so voi 0.509 | giu 18335
+  chi chung nho canh valid: hon doi chung 0.672 | cos 0.114 so voi 0.078 | giu 25077
+gen
+  chung 0-0.05: 30000 cap mau | hon doi chung 0.801 | cos 0.127 so voi 0.060 | giu 16555
+  chung 0.05-0.1: 30000 cap mau | hon doi chung 0.919 | cos 0.234 so voi 0.116 | giu 17686
+  chung 0.1-0.25: 30000 cap mau | hon doi chung 0.956 | cos 0.342 so voi 0.185 | giu 24296
+  chung 0.25-0.5: 30000 cap mau | hon doi chung 0.975 | cos 0.487 so voi 0.271 | giu 27456
+  chung 0.5-1.01: 30000 cap mau | hon doi chung 0.996 | cos 0.699 so voi 0.361 | giu 28508
+  chi chung nho canh valid: hon doi chung 0.570 | cos 0.126 so voi 0.110 | giu 23216

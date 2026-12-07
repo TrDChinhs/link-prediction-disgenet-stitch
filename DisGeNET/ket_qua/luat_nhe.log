@@ -1,0 +1,16 @@
+== luat_nhe giam khao 1 + luat (393 cay, 597 s) mu 0.1: A MRR 0.4511 H@1 0.4073 H@10 0.5350 | ban chot (giam khao 1) mu 0.2 A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0082 [+0.0065, +0.0097]
+oof phan 0: 637 cay, 962 s
+oof phan 1: 307 cay, 1122 s
+oof phan 2: 335 cay, 1293 s
+   luat_nhe oof luat: xong, 1293 s
+giau prf 0/18040 0s
+giau prf 10000/18040 29s
+   luat_nhe prf luat giau: (18040, 500, 4)
+valid prf 0/52328 0s
+valid prf 10000/52328 29s
+valid prf 20000/52328 57s
+valid prf 30000/52328 86s
+valid prf 40000/52328 115s
+valid prf 50000/52328 144s
+   luat_nhe prf luat valid: (52328, 500, 4)
+== luat_nhe ban nhe + luat (168 cay, 253 s) mu 0.1: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | ban nhe hien tai mu 0.2 A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0062 [+0.0046, +0.0078]

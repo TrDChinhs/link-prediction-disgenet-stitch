@@ -1,0 +1,9 @@
+b5 0: phieu:0.2809 log2:0.2978 log3:0.3015 log5:0.3025 log8:0.2997
+b5 0.03: phieu:0.2797 log2:0.2968 log3:0.3004 log5:0.3012 log8:0.2987
+b5 0.1: phieu:0.2767 log2:0.2945 log3:0.2979 log5:0.2984 log8:0.2959
+b5 0.3: phieu:0.2670 log2:0.2886 log3:0.2915 log5:0.2909 log8:0.2880
+b5 1: phieu:0.2403 log2:0.2747 log3:0.2747 log5:0.2715 log8:0.2660
+chi 3 buoc + CP log5             valid MRR 0.3025 H@1 0.2408 H@10 0.4237 | test MRR 0.2950 H@1 0.2330 H@10 0.4143
+CHON phieu mot minh (0, None)    valid MRR 0.2809 H@1 0.2218 H@10 0.3974 | test MRR 0.2743 H@1 0.2154 H@10 0.3898
+CHON tron (0, 5)                 valid MRR 0.3025 H@1 0.2408 H@10 0.4237 | test MRR 0.2950 H@1 0.2330 H@10 0.4143
+tron 3 buoc (do_num + CP log5) test 0.2950 | BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529

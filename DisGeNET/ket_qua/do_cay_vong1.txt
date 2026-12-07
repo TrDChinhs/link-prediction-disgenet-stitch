@@ -1,0 +1,8 @@
+{}                                                                                              nut dap an B: MRR 0.3669 H@1 0.3047 H@10 0.4827 (500 cay, 24 s)
+{'max_iter': 2000}                                                                              nut dap an B: MRR 0.3791 H@1 0.3209 H@10 0.4873 (1487 cay, 61 s)
+{'max_iter': 2000, 'learning_rate': 0.1}                                                        nut dap an B: MRR 0.3567 H@1 0.2943 H@10 0.4766 (105 cay, 6 s)
+{'max_iter': 2000, 'max_leaf_nodes': 63}                                                        nut dap an B: MRR 0.3865 H@1 0.3310 H@10 0.4875 (1159 cay, 55 s)
+{'max_iter': 2000, 'learning_rate': 0.1, 'max_leaf_nodes': 63}                                  nut dap an B: MRR 0.3669 H@1 0.3076 H@10 0.4805 (185 cay, 11 s)
+{'max_iter': 2000, 'l2_regularization': 1.0}                                                    nut dap an B: MRR 0.3814 H@1 0.3257 H@10 0.4838 (2000 cay, 83 s)
+{'max_iter': 2000, 'learning_rate': 0.1, 'max_leaf_nodes': 127, 'min_samples_leaf': 100}        nut dap an B: MRR 0.3836 H@1 0.3300 H@10 0.4850 (332 cay, 23 s)
+CHON {'max_iter': 2000, 'max_leaf_nodes': 63}: theo cau B MRR 0.3840 (1203 cay) | mac dinh theo cau B 0.3623

@@ -1,0 +1,37 @@
+== ease mot minh, nua A 26138 cau | vong 1 MRR 0.3483 H@1 0.2832 H@10 0.4756 | 13074 x 8947 nut, 91574 canh, khong canh train: 2093 dau, 1156 cuoi
+  ease cot num 1: MRR 0.2293 H@1 0.1751 H@10 0.3350 (136 s)
+  ease cot num 4: MRR 0.2828 H@1 0.2260 H@10 0.3915 (247 s)
+  ease cot num 16: MRR 0.3383 H@1 0.2820 H@10 0.4477 (297 s)
+  ease cot num 64: MRR 0.3669 H@1 0.3104 H@10 0.4769 (347 s)
+  ease cot num 256: MRR 0.3277 H@1 0.2704 H@10 0.4408 (427 s)
+  ease cot num 1024: MRR 0.2365 H@1 0.1823 H@10 0.3434 (557 s)
+  ease dong num 1: MRR 0.2291 H@1 0.1655 H@10 0.3511 (775 s)
+  ease dong num 4: MRR 0.3022 H@1 0.2393 H@10 0.4224 (889 s)
+  ease dong num 16: MRR 0.3557 H@1 0.2953 H@10 0.4700 (972 s)
+  ease dong num 64: MRR 0.3635 H@1 0.3036 H@10 0.4789 (1050 s)
+  ease dong num 256: MRR 0.3184 H@1 0.2581 H@10 0.4374 (1133 s)
+  ease dong num 1024: MRR 0.2318 H@1 0.1766 H@10 0.3411 (1215 s)
+  CHON ease_cot num [64, 64]: MRR 0.3669 H@1 0.3104 H@10 0.4769 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0002 | tot hon vong 1 o 0.344 so cau | gop tot nhat (oracle) voi vong 1 0.4166
+  CHON ease_dong num [64, 64]: MRR 0.3635 H@1 0.3036 H@10 0.4789 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0002 | tot hon vong 1 o 0.351 so cau | gop tot nhat (oracle) voi vong 1 0.4135
+== luat mot minh, nua A 26138 cau | vong 1 MRR 0.3483 H@1 0.2832 H@10 0.4756 | 13074 x 8947 nut, 91574 canh, khong canh train: 2093 dau, 1156 cuoi
+  luat cot num 0.5: MRR 0.1885 H@1 0.1360 H@10 0.2838 (75 s)
+  luat cot num 2: MRR 0.1996 H@1 0.1456 H@10 0.2936 (142 s)
+  luat cot num 5: MRR 0.2009 H@1 0.1473 H@10 0.2955 (208 s)
+  luat cot num 20: MRR 0.1912 H@1 0.1395 H@10 0.2835 (275 s)
+  luat dong num 0.5: MRR 0.2712 H@1 0.2053 H@10 0.3925 (389 s)
+  luat dong num 2: MRR 0.3283 H@1 0.2763 H@10 0.4235 (504 s)
+  luat dong num 5: MRR 0.3473 H@1 0.3099 H@10 0.4140 (610 s)
+  luat dong num 20: MRR 0.3256 H@1 0.2924 H@10 0.3837 (696 s)
+  CHON luat_cot num [5, 5]: MRR 0.2009 H@1 0.1473 H@10 0.2955 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0009 | tot hon vong 1 o 0.248 so cau | gop tot nhat (oracle) voi vong 1 0.3861
+  CHON luat_dong num [5, 5]: MRR 0.3473 H@1 0.3099 H@10 0.4140 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0013 | tot hon vong 1 o 0.317 so cau | gop tot nhat (oracle) voi vong 1 0.4419
+== khoi mot minh, nua A 26138 cau | vong 1 MRR 0.3483 H@1 0.2832 H@10 0.4756 | 13074 x 8947 nut, 91574 canh, khong canh train: 2093 dau, 1156 cuoi
+  khoi num 16: MRR 0.0266 H@1 0.0083 H@10 0.0543 (45 s)
+  khoi num 64: MRR 0.0266 H@1 0.0083 H@10 0.0543 (79 s)
+  khoi num 256: MRR 0.0266 H@1 0.0083 H@10 0.0543 (114 s)
+  CHON khoi_dc num 256: MRR 0.0266 H@1 0.0083 H@10 0.0543 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0018 | tot hon vong 1 o 0.165 so cau | gop tot nhat (oracle) voi vong 1 0.3573
+  CHON khoi_ua num 256: MRR 0.0002 H@1 0.0000 H@10 0.0000 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0000 | tot hon vong 1 o 0.068 so cau | gop tot nhat (oracle) voi vong 1 0.3483
+== spm mot minh, nua A 26138 cau | vong 1 MRR 0.3483 H@1 0.2832 H@10 0.4756 | 13074 x 8947 nut, 91574 canh, khong canh train: 2093 dau, 1156 cuoi
+  spm num 32: MRR 0.1870 H@1 0.1458 H@10 0.2613 (25 s)
+  spm num 128: MRR 0.2600 H@1 0.2102 H@10 0.3562 (56 s)
+  spm num 512: MRR 0.2629 H@1 0.2166 H@10 0.3503 (180 s)
+  CHON spm num 512: MRR 0.2629 H@1 0.2166 H@10 0.3503 | ngoai 500 cua vong 1 ma bang nay dua vao top 50: 0.0013 | tot hon vong 1 o 0.249 so cau | gop tot nhat (oracle) voi vong 1 0.3889

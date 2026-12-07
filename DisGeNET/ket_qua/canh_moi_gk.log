@@ -1,0 +1,12 @@
+  giam khao 1 ease: 20 cot, 593 cay, 661 s
+== giam khao 1 + ease (4 cot moi) mu 0.2: A MRR 0.4454 H@1 0.4004 H@10 0.5298 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu +0.0013 [+0.0000, +0.0026]
+  giam khao 1 ncn: 18 cot, 521 cay, 529 s
+== giam khao 1 + ncn (2 cot moi) mu 0.3: A MRR 0.4433 H@1 0.3966 H@10 0.5310 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu -0.0007 [-0.0017, +0.0005]
+  giam khao 1 luat: 20 cot, 230 cay, 296 s
+== giam khao 1 + luat (4 cot moi) mu 0.1: A MRR 0.4505 H@1 0.4054 H@10 0.5350 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu +0.0065 [+0.0049, +0.0080]
+  giam khao 1 khoi: 20 cot, 513 cay, 535 s
+== giam khao 1 + khoi (4 cot moi) mu 0.2: A MRR 0.4441 H@1 0.3982 H@10 0.5302 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu +0.0000 [-0.0012, +0.0013]
+  giam khao 1 spm: 18 cot, 492 cay, 498 s
+== giam khao 1 + spm (2 cot moi) mu 0.2: A MRR 0.4442 H@1 0.3982 H@10 0.5321 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu +0.0002 [-0.0009, +0.0014]
+  giam khao 1 luat+ease: 24 cot, 552 cay, 607 s
+== giam khao 1 + luat+ease (8 cot moi) mu 0.2: A MRR 0.4518 H@1 0.4081 H@10 0.5332 | goc mu 0.2 A MRR 0.4440 H@1 0.3976 H@10 0.5319 | hieu +0.0078 [+0.0062, +0.0094]

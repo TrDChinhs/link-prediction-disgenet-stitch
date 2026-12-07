@@ -1,0 +1,205 @@
+﻿[xong] chon num luat (nua A valid)
+[xong] [valid] ho so (GPU, Kaggle)
+[xong] [valid] vong 1: 500 ung vien
+[xong] [valid] 16 cot
+[xong] [valid] 4 cot Jaccard
+[xong] [valid] 4 cot luat
+[xong] [test] vong 1: 500 ung vien
+[xong] [test] 16 cot
+[xong] [test] 4 cot Jaccard
+[xong] [test] 4 cot luat
+[xong] [giau] ho so (GPU, Kaggle)
+[xong] [giau] vong 1: 500 ung vien
+[xong] [giau] 16 cot
+[xong] [giau] 4 cot Jaccard
+[xong] [giau] 4 cot luat
+[xong] [giau1] ho so (GPU, Kaggle)
+[xong] [giau1] vong 1: 500 ung vien
+[xong] [giau1] 16 cot
+[xong] [giau1] 4 cot Jaccard
+[xong] [giau1] 4 cot luat
+[xong] [giau2] ho so (GPU, Kaggle)
+[xong] [giau2] vong 1: 500 ung vien
+[xong] [giau2] 16 cot
+[xong] [giau2] 4 cot Jaccard
+[xong] [giau2] 4 cot luat
+[xong] [giau3] ho so (GPU, Kaggle)
+[xong] [giau3] vong 1: 500 ung vien
+[xong] [giau3] 16 cot
+[xong] [giau3] 4 cot Jaccard
+[xong] [giau3] 4 cot luat
+[xong] [giau4] ho so (GPU, Kaggle)
+[xong] [giau4] vong 1: 500 ung vien
+[xong] [giau4] 16 cot
+[xong] [giau4] 4 cot Jaccard
+[xong] [giau4] 4 cot luat
+[xong] [giau5] ho so (GPU, Kaggle)
+[xong] [giau5] vong 1: 500 ung vien
+[xong] [giau5] 16 cot
+[xong] [giau5] 4 cot Jaccard
+[xong] [giau5] 4 cot luat
+[xong] [giau6] ho so (GPU, Kaggle)
+[xong] [giau6] vong 1: 500 ung vien
+[xong] [giau6] 16 cot
+[xong] [giau6] 4 cot Jaccard
+[xong] [giau6] 4 cot luat
+
+>>> giam khao 1 + cham cheo: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 python DisGeNET/thu_nghiem/luat_nhe.py j1
+== luat_nhe_de_giau+giau1+giau2+giau3+giau4+giau5+giau6 giam khao 1 + luat (697 cay, 4959 s) mu 0.1: A MRR 0.4595 H@1 0.4169 H@10 0.5398
+oof phan 0: 1153 cay, 7245 s
+oof phan 1: 1184 cay, 9399 s
+oof phan 2: 760 cay, 10881 s
+   luat_nhe oof luat_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: xong, 10881 s
+<<< giam khao 1 + cham cheo: 181.8 phut
+
+>>> [giau] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=0 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau prf 0/18040 0s
+giau prf 10000/18040 12s
+   luat_nhe prf luat giau_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18040, 500, 4)
+<<< [giau] cot ban cung top: 0.6 phut
+
+>>> [giau1] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=1 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau1 prf 0/18810 0s
+giau1 prf 10000/18810 12s
+   luat_nhe prf luat giau1_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18810, 500, 4)
+<<< [giau1] cot ban cung top: 0.6 phut
+
+>>> [giau2] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=2 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau2 prf 0/18176 0s
+giau2 prf 10000/18176 12s
+   luat_nhe prf luat giau2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18176, 500, 4)
+<<< [giau2] cot ban cung top: 0.5 phut
+
+>>> [giau3] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=3 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau3 prf 0/18424 0s
+giau3 prf 10000/18424 11s
+   luat_nhe prf luat giau3_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18424, 500, 4)
+<<< [giau3] cot ban cung top: 0.5 phut
+
+>>> [giau4] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=4 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau4 prf 0/18298 0s
+giau4 prf 10000/18298 12s
+   luat_nhe prf luat giau4_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18298, 500, 4)
+<<< [giau4] cot ban cung top: 0.5 phut
+
+>>> [giau5] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=5 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau5 prf 0/18496 0s
+giau5 prf 10000/18496 12s
+   luat_nhe prf luat giau5_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18496, 500, 4)
+<<< [giau5] cot ban cung top: 0.5 phut
+
+>>> [giau6] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=6 python DisGeNET/thu_nghiem/luat_nhe.py prf
+giau6 prf 0/18292 0s
+giau6 prf 10000/18292 11s
+   luat_nhe prf luat giau6_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (18292, 500, 4)
+<<< [giau6] cot ban cung top: 0.5 phut
+
+>>> [valid] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 GIAU=d python DisGeNET/thu_nghiem/luat_nhe.py prf
+python : Traceback (most recent call last):
+At line:1 char:425
++ ... o_tg_4.log; python chay_ban_chinh.py chay 7 *> DisGeNET\ket_qua\do_so ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\luat_nhe.py", line 23, in <module>
+    import ban_top as T  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\ban_top.py", line 22, in <module>
+    import dem_mot as D  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\dem_mot.py", line 18, in <module>
+    from dem_gk import fmt, ranks
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\dem_gk.py", line 15, in <module>
+    from dem_loc import R, ci, ghi, nap, z
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\dem_loc.py", line 15, in <module>
+    from dem import TEN_COT
+  File "D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\dem.py", line 16, in <module>
+    import bat_ngo as B
+  File "D:\Đồ án\biomedical_kg\link_prediction\Code\bat_ngo.py", line 22, in <module>
+    from dem_duong import N, build, known, metrics, part, rank_true
+  File "D:\Đồ án\biomedical_kg\link_prediction\Code\dem_duong.py", line 36, in <module>
+    GIAU = [int(x) for x in os.environ.get("GIAU", "").split(",") if x]
+            ^^^^^^
+ValueError: invalid literal for int() with base 10: 'd'
+Traceback (most recent call last):
+  File "D:\Đồ án\biomedical_kg\link_prediction\chay_ban_chinh.py", line 126, in <module>
+    if __name__ == "__main__":
+        ^^^^^^^^^^^^
+  File "D:\Đồ án\biomedical_kg\link_prediction\chay_ban_chinh.py", line 122, in main
+    else:
+        ^^
+  File "D:\Đồ án\biomedical_kg\link_prediction\chay_ban_chinh.py", line 100, in chay
+    t0 = time.time()
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\PV\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 
+'DisGeNET/thu_nghiem/luat_nhe.py', 'prf']' returned non-zero exit status 1.
+[xong] chon num luat (nua A valid)
+[xong] [valid] ho so (GPU, Kaggle)
+[xong] [valid] vong 1: 500 ung vien
+[xong] [valid] 16 cot
+[xong] [valid] 4 cot Jaccard
+[xong] [valid] 4 cot luat
+[xong] [test] vong 1: 500 ung vien
+[xong] [test] 16 cot
+[xong] [test] 4 cot Jaccard
+[xong] [test] 4 cot luat
+[xong] [giau] ho so (GPU, Kaggle)
+[xong] [giau] vong 1: 500 ung vien
+[xong] [giau] 16 cot
+[xong] [giau] 4 cot Jaccard
+[xong] [giau] 4 cot luat
+[xong] [giau1] ho so (GPU, Kaggle)
+[xong] [giau1] vong 1: 500 ung vien
+[xong] [giau1] 16 cot
+[xong] [giau1] 4 cot Jaccard
+[xong] [giau1] 4 cot luat
+[xong] [giau2] ho so (GPU, Kaggle)
+[xong] [giau2] vong 1: 500 ung vien
+[xong] [giau2] 16 cot
+[xong] [giau2] 4 cot Jaccard
+[xong] [giau2] 4 cot luat
+[xong] [giau3] ho so (GPU, Kaggle)
+[xong] [giau3] vong 1: 500 ung vien
+[xong] [giau3] 16 cot
+[xong] [giau3] 4 cot Jaccard
+[xong] [giau3] 4 cot luat
+[xong] [giau4] ho so (GPU, Kaggle)
+[xong] [giau4] vong 1: 500 ung vien
+[xong] [giau4] 16 cot
+[xong] [giau4] 4 cot Jaccard
+[xong] [giau4] 4 cot luat
+[xong] [giau5] ho so (GPU, Kaggle)
+[xong] [giau5] vong 1: 500 ung vien
+[xong] [giau5] 16 cot
+[xong] [giau5] 4 cot Jaccard
+[xong] [giau5] 4 cot luat
+[xong] [giau6] ho so (GPU, Kaggle)
+[xong] [giau6] vong 1: 500 ung vien
+[xong] [giau6] 16 cot
+[xong] [giau6] 4 cot Jaccard
+[xong] [giau6] 4 cot luat
+[xong] giam khao 1 + cham cheo
+[xong] [giau] cot ban cung top
+[xong] [giau1] cot ban cung top
+[xong] [giau2] cot ban cung top
+[xong] [giau3] cot ban cung top
+[xong] [giau4] cot ban cung top
+[xong] [giau5] cot ban cung top
+[xong] [giau6] cot ban cung top
+
+>>> [valid] cot ban cung top: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 python DisGeNET/thu_nghiem/luat_nhe.py prf
+valid prf 0/52328 0s
+valid prf 10000/52328 13s
+valid prf 20000/52328 25s
+valid prf 30000/52328 38s
+valid prf 40000/52328 49s
+valid prf 50000/52328 62s
+   luat_nhe prf luat valid_de_giau+giau1+giau2+giau3+giau4+giau5+giau6: (52328, 500, 4)
+<<< [valid] cot ban cung top: 1.5 phut
+
+>>> giam khao 2 (diem valid): BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6 THEM=luat JAC=1 python DisGeNET/thu_nghiem/luat_nhe.py j2
+== luat_nhe_de_giau+giau1+giau2+giau3+giau4+giau5+giau6 + luat_jac (1346 cay, 3814 s) mu 0.2: A MRR 0.4687 H@1 0.4273 H@10 0.5462
+<<< giam khao 2 (diem valid): 63.7 phut

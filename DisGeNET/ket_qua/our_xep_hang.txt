@@ -1,0 +1,5 @@
+vong 1 (khong giam khao): valid MRR 0.3438 H@1 0.2786 H@10 0.4678 | nua B MRR 0.3434 H@1 0.2773 H@10 0.4667
+LambdaRank chi de giau seed 0: valid MRR 0.3666 H@1 0.3115 H@10 0.4696 | nua B MRR 0.3667 H@1 0.3115 H@10 0.4700 (3016 cay, 921 s)
+LambdaRank chi de giau seed 1: valid MRR 0.3644 H@1 0.3087 H@10 0.4681 | nua B MRR 0.3649 H@1 0.3092 H@10 0.4683 (3838 cay, 1405 s)
+LambdaRank chi de giau seed 2: valid MRR 0.3649 H@1 0.3090 H@10 0.4704 | nua B MRR 0.3653 H@1 0.3093 H@10 0.4711 (3257 cay, 1168 s)
+LambdaRank chi de giau trung binh 3 seed: valid MRR 0.3681 H@1 0.3123 H@10 0.4723 | nua B MRR 0.3681 H@1 0.3121 H@10 0.4732 | cay phan loai chi de giau nua B 0.3496

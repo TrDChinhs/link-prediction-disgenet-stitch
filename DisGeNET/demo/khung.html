@@ -1,0 +1,232 @@
+<title>Đồ thị chỉ có số</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Bố cục: một cột đọc; sơ đồ 4 cột (hỏi → hàng xóm → cầu → ứng viên) bên trái, bảng ứng viên bên phải; hẹp thì xếp chồng */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #16202a; --muted: #5a6876; --line: #c7d0d9;
+  --accent: #d9820b; --accent-soft: #fbe9cf;
+  --k0: #b0285c; --k1: #2b67b3; --k2: #6f8019;
+  --ok: #1e7a4c; --bad: #b3261e;
+  --f-text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141a; --surface: #161d25; --ink: #e2e8ee; --muted: #94a2b1; --line: #2d3946;
+  --accent: #f2a93b; --accent-soft: #3a2c14; --k0: #f06b9a; --k1: #6ea8ff; --k2: #b5c75a; --ok: #5ccf92; --bad: #ff8a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #161d25; --ink: #e2e8ee; --muted: #94a2b1; --line: #2d3946;
+  --accent: #f2a93b; --accent-soft: #3a2c14; --k0: #f06b9a; --k1: #6ea8ff; --k2: #b5c75a; --ok: #5ccf92; --bad: #ff8a80; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-text); }
+main { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--muted); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-family: var(--f-num); font-weight: 500; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 6px; padding: 6px 12px; }
+button:hover { border-color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.work { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.colh { font: 500 11px var(--f-text); letter-spacing: .06em; text-transform: uppercase; fill: var(--muted); }
+.edge { stroke: var(--line); stroke-width: 1.2; fill: none; }
+.edge.t4 { stroke: var(--muted); stroke-opacity: .45; }
+.edge.t5, .edge.t6 { stroke-dasharray: 2 4; stroke: var(--muted); stroke-opacity: .55; }
+.edge.on { stroke: var(--accent); stroke-opacity: 1; stroke-width: 2.4; }
+.edge.dim { stroke-opacity: .12; }
+.edge.test { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 6 4; }
+.node circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+.node text { font: 11px var(--f-num); fill: var(--ink); }
+.node.dim { opacity: .3; }
+.node.on circle { stroke: var(--accent); stroke-width: 2.6; }
+.node.q circle { fill: var(--ink); }
+.node.ans circle { stroke: var(--ok); stroke-width: 3; }
+.reveal .node.k0 circle { stroke: var(--k0); } .reveal .node.k1 circle { stroke: var(--k1); } .reveal .node.k2 circle { stroke: var(--k2); }
+.reveal .node.q circle { fill: var(--k0); }
+.cand { cursor: pointer; }
+.list { display: grid; gap: 2px; margin-top: 8px; }
+.row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 4.2em; gap: 8px; align-items: center; padding: 6px 8px;
+  border-radius: 6px; border: 1px solid transparent; text-align: left; background: none; width: 100%; }
+.row:hover { border-color: var(--line); }
+.row.sel { background: var(--accent-soft); border-color: var(--accent); }
+.row .who { min-width: 0; overflow-wrap: anywhere; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.tag { font-size: .75rem; padding: 0 6px; border-radius: 9px; border: 1px solid currentColor; margin-left: 6px; white-space: nowrap; }
+.tag.ok { color: var(--ok); } .tag.mute { color: var(--muted); }
+.small { font-size: .85rem; color: var(--muted); }
+.paths { display: grid; gap: 4px; margin-top: 10px; font-size: .85rem; }
+.paths div { font-family: var(--f-num); overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.verdict { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); }
+.verdict.good { border-color: var(--ok); } .verdict.miss { border-color: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); }
+.legend svg { display: inline-block; width: 34px; min-width: 0; height: 10px; vertical-align: middle; margin-right: 6px; }
+.howto { display: grid; gap: 8px; }
+.howto h2 { font-size: 1rem; margin: 0; }
+</style>
+
+<main>
+  <header style="display:grid;gap:10px">
+    <h1>Đồ thị chỉ có số</h1>
+    <p class="lead">Mỗi nút chỉ là một con số, mỗi cạnh chỉ có một số loại (4, 5 hoặc 6). Không có tên bệnh, tên gen hay kiến thức y học. Phiếu cầu vẫn đoán ra cạnh bị giấu, chỉ bằng cách đếm đường đi 3 bước.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Chọn câu hỏi"></div>
+
+  <div class="work">
+    <section class="panel">
+      <div class="legend">
+        <span><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge t4"/></svg>cạnh loại 4 (train)</span>
+        <span><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge t5"/></svg>cạnh loại 5, 6 (phiếu cầu không dùng)</span>
+        <span id="lg-test" hidden><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge test"/></svg>cạnh bị giấu (test)</span>
+      </div>
+      <div class="scroll"><svg id="g" role="img" aria-label="Mảnh đồ thị quanh nút hỏi"></svg></div>
+      <p class="small">Cột là vị trí trên đường đi, không phải loại nút. Hình chỉ vẽ 3 cây cầu mạnh nhất của mỗi ứng viên; điểm thì tính trên toàn bộ đồ thị train.</p>
+    </section>
+
+    <section class="panel" style="display:grid;gap:12px">
+      <div>
+        <div id="qtitle" style="font-weight:700"></div>
+        <div class="small">Bấm một ứng viên để xem các cây cầu của nó.</div>
+        <div class="list" id="list"></div>
+      </div>
+      <div id="detail"></div>
+      <div class="actions">
+        <button id="btn-ans" type="button">Lật đáp án</button>
+        <button id="btn-name" type="button" aria-pressed="false">Hiện tên thật</button>
+      </div>
+      <div id="verdict" hidden></div>
+    </section>
+  </div>
+
+  <section class="panel howto">
+    <h2>Phiếu cầu tính thế nào</h2>
+    <p>Hỏi nút <span class="num">X</span>: "nó nên nối thêm với nút nào?". Mỗi đường đi <span class="num">X → a → b → c</span> là một cây cầu bầu cho <span class="num">c</span>. Một cây cầu được ít phiếu hơn khi nút giữa <span class="num">b</span> quá đông (ai cũng nối với nó), và tổng phiếu của <span class="num">c</span> được chia cho số cầu "tình cờ cũng có" nếu <span class="num">a</span> và <span class="num">c</span> nối lung tung. Toàn bộ chỉ dùng số cạnh của từng nút.</p>
+    <p class="small">Cài đặt: α 0,75, β 0,65, đệm 1, γ 0,65 (chọn trên valid). Trên toàn bộ test, cách này đạt MRR 0,274; ghép thêm hồ sơ ComplEx (cũng chỉ dùng số) đạt 0,319.</p>
+  </section>
+</main>
+
+<script>
+const D = /*DATA*/;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const fmt = x => x.toLocaleString("vi-VN");
+const st = { ex: 0, sel: null, ans: false, names: false };
+
+$("facts").innerHTML = `<span><b>${fmt(D.stats.nodes)}</b> nút</span><span><b>${fmt(D.stats.train)}</b> cạnh loại 4 trong train</span><span><b>3</b> loại cạnh</span>`;
+D.ex.forEach((e, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = `Câu ${i + 1}`;
+  b.onclick = () => { Object.assign(st, { ex: i, sel: null, ans: false }); draw(); };
+  $("tabs").append(b);
+});
+$("btn-ans").onclick = () => { st.ans = !st.ans; draw(); };
+$("btn-name").onclick = () => { st.names = !st.names; draw(); };
+
+const label = id => st.names ? D.name[id] : "#" + D.num[id];
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
+
+function draw() {
+  const e = D.ex[st.ex];
+  [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", i === st.ex));
+  $("btn-ans").textContent = st.ans ? "Giấu đáp án" : "Lật đáp án";
+  $("btn-name").setAttribute("aria-pressed", st.names);
+  $("lg-test").hidden = !st.ans;
+
+  const shownCands = e.cands.filter((c, i) => i < 8 || st.ans);
+  const B = [...new Set(e.paths.map(p => p[1]))];
+  const drugs = [...new Set(e.drugs.flat().filter(x => D.kind[x] === 2))];
+  const cols = [[e.h], e.A, B.concat(drugs), shownCands.map(c => c.id)];
+  const rowH = 24, top = 40, X = [150, 330, 520, 690];
+  const H = top + Math.max(...cols.map(c => c.length)) * rowH + (drugs.length ? 20 : 0) + 10;
+  const pos = {};
+  cols.forEach((col, ci) => {
+    const span = H - top - 10, k = col.length;
+    col.forEach((id, i) => {
+      const gap = ci === 2 && i >= B.length ? 20 : 0;  // tách nhóm nút loại khác
+      pos[id] = [X[ci], top + gap + (i + .5) * ((span - (ci === 2 && drugs.length ? 20 : 0)) / k)];
+    });
+  });
+
+  const svg = $("g"); svg.innerHTML = "";
+  svg.setAttribute("viewBox", `0 0 860 ${H}`);
+  svg.classList.toggle("reveal", st.names);
+  ["Nút hỏi", "Hàng xóm đã biết", "Nút cầu", "Ứng viên"].forEach((t, i) =>
+    el("text", { x: X[i], y: 18, "text-anchor": "middle", class: "colh" }, svg).textContent = t);
+
+  const sel = st.sel, selPaths = e.paths.filter(p => p[2] === sel);
+  const onEdge = new Set(selPaths.flatMap(p => [e.h + "-" + p[0], p[0] + "-" + p[1], p[1] + "-" + p[2]]));
+  const onNode = new Set(selPaths.flat().slice(0).filter((x, i) => i % 4 !== 3).concat(sel === null ? [] : [e.h]));
+  const line = (a, b, cls) => {
+    if (!pos[a] || !pos[b]) return;
+    const [x1, y1] = pos[a], [x2, y2] = pos[b], mx = (x1 + x2) / 2;
+    const on = onEdge.has(a + "-" + b);
+    el("path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,
+      class: `edge ${cls}${on ? " on" : sel !== null && cls === "t4" ? " dim" : ""}` }, svg);
+  };
+  const seen = new Set();
+  e.A.forEach(a => line(e.h, a, "t4"));
+  e.paths.filter(p => shownCands.some(c => c.id === p[2])).forEach(([a, b, c]) => {
+    for (const [u, v] of [[a, b], [b, c]]) if (!seen.has(u + "-" + v)) { seen.add(u + "-" + v); line(u, v, "t4"); }
+  });
+  e.drugs.forEach(([x, y]) => D.kind[x] === 2 ? line(x, y, "t5") : line(x, y, "t6"));
+  if (st.ans) line(e.h, e.t, "test");
+  // vẽ lại các cạnh đang chọn lên trên cùng
+  [...svg.querySelectorAll(".edge.on")].forEach(n => svg.append(n));
+
+  Object.entries(pos).forEach(([id, [x, y]]) => {
+    id = +id;
+    const isC = shownCands.some(c => c.id === id);
+    const cls = ["node", "k" + D.kind[id], id === e.h ? "q" : "", isC ? "cand" : "",
+      onNode.has(id) ? "on" : sel !== null && id !== e.h ? "dim" : "", st.ans && id === e.t ? "ans" : ""].join(" ");
+    const g = el("g", { class: cls }, svg);
+    el("circle", { cx: x, cy: y, r: 6 }, g);
+    const right = x === X[3];
+    const t = el("text", { x: right ? x + 11 : x - 11, y: y + 4, "text-anchor": right ? "start" : "end" }, g);
+    t.textContent = label(id);
+    el("title", {}, g).textContent = `#${D.num[id]}: ${fmt(D.deg[id])} cạnh loại 4`;
+    if (isC) g.onclick = () => { st.sel = st.sel === id ? null : id; draw(); };
+  });
+
+  $("qtitle").innerHTML = `Nút <span class="num">${label(e.h)}</span> nên nối với ai?`;
+  const max = Math.max(...e.cands.map(c => c.s));
+  $("list").innerHTML = "";
+  shownCands.forEach((c, i) => {
+    const r = document.createElement("button");
+    r.type = "button"; r.className = "row" + (st.sel === c.id ? " sel" : "");
+    const tags = (st.ans && c.id === e.t ? '<span class="tag ok">đáp án bị giấu</span>' : "")
+      + (st.ans && c.hidden ? '<span class="tag ok">cũng đúng (valid/test)</span>' : "")
+      + (c.n === 0 ? '<span class="tag mute">0 cầu</span>' : "");
+    r.innerHTML = `<span class="num small">${i < 8 ? i + 1 : "…"}</span>
+      <span class="who"><span class="num">${label(c.id)}</span>${tags}<div class="bar"><i style="width:${(100 * c.s / max).toFixed(1)}%"></i></div></span>
+      <span class="num small" style="text-align:right">${c.n} cầu</span>`;
+    r.onclick = () => { st.sel = st.sel === c.id ? null : c.id; draw(); };
+    $("list").append(r);
+  });
+
+  const c = e.cands.find(c => c.id === sel);
+  $("detail").innerHTML = !c ? "" : `<div class="small">Ứng viên <span class="num">${label(c.id)}</span>: ${c.n} cây cầu, ${fmt(D.deg[c.id])} cạnh loại 4. Ba cầu mạnh nhất chiếm ${Math.round(100 * c.share)}% số phiếu:</div>
+    <div class="paths">${selPaths.map(([a, b, x, w]) => `<div>${label(e.h)} → ${label(a)} → ${label(b)} → ${label(x)} · ${w.toPrecision(2)}</div>`).join("") || "<div>Không có cây cầu nào: nút này chưa có cạnh trong train.</div>"}</div>`;
+
+  const v = $("verdict");
+  v.hidden = !st.ans;
+  const good = e.rank <= 10;
+  v.className = "verdict " + (good ? "good" : "miss");
+  v.innerHTML = `Cạnh bị giấu: <span class="num">${label(e.h)} — ${label(e.t)}</span>. Phiếu cầu xếp nó <b class="num">hạng ${fmt(e.rank)}</b> trên ${fmt(D.stats.nodes)} nút (đã bỏ các đáp án đúng khác).`
+    + (D.deg[e.t] === 0 ? " Nút này không có cạnh nào trong train, nên chỉ dùng số và cạnh thì không thể đoán ra. Đây là nhóm 4,6% câu hỏi \"bó tay\"." : "");
+}
+draw();
+</script>

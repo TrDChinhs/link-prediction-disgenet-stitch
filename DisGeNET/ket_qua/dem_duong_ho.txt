@@ -1,0 +1,15 @@
+32953 nut, train 91574 canh, valid 26164, test 13082
+== ho gen: khong (0 ho, 0 canh gen-ho)
+POP        valid MRR 0.0200 H@1 0.0061 H@10 0.0408 | test MRR 0.0209 H@1 0.0067 H@10 0.0427
+dem 3      valid MRR 0.1086 H@1 0.0744 H@10 0.1649 | test MRR 0.1090 H@1 0.0758 H@10 0.1648
+di ngau 3  valid MRR 0.1773 H@1 0.1133 H@10 0.2946 | test MRR 0.1777 H@1 0.1150 H@10 0.2945
+== ho gen: that (2356 ho, 10463 canh gen-ho)
+dem 3      valid MRR 0.1104 H@1 0.0759 H@10 0.1675 | test MRR 0.1108 H@1 0.0771 H@10 0.1672
+di ngau 3  valid MRR 0.1775 H@1 0.1122 H@10 0.2966 | test MRR 0.1779 H@1 0.1139 H@10 0.2976
+== ho gen: sach (2159 ho, 9540 canh gen-ho)
+dem 3      valid MRR 0.1094 H@1 0.0750 H@10 0.1662 | test MRR 0.1099 H@1 0.0764 H@10 0.1661
+di ngau 3  valid MRR 0.1762 H@1 0.1111 H@10 0.2950 | test MRR 0.1771 H@1 0.1134 H@10 0.2959
+== ho gen: xao (2356 ho, 10463 canh gen-ho)
+dem 3      valid MRR 0.1086 H@1 0.0743 H@10 0.1650 | test MRR 0.1090 H@1 0.0756 H@10 0.1649
+di ngau 3  valid MRR 0.1723 H@1 0.1078 H@10 0.2904 | test MRR 0.1731 H@1 0.1095 H@10 0.2906
+BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529

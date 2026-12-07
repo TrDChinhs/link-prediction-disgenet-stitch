@@ -1,0 +1,76 @@
+==> device: cpu
+umls
+n_train: 1066 n_valid: 651 n_test: 702 n_ent: 135 n_rel: 46
+==> model name: 5-layers-100
+==> perf_file: ../results/umls/5-layers-100.txt
+0.0012, 0.9980, 0.000140,  64, 5, 5, 10, 0.0100,tanh,100,32,1234,0.1000,0.7000,0.9000
+
+Load weight from D:\Đồ án\biomedical_kg\link_prediction\..\colab\ket_qua_bgf_st_um/data/umls\saveModel\5-layers-100-ValMRR_0.963_TestMRR_-1.pt
+0.7
+[VALID] MRR:0.9645 H@1:0.9508 H@3:0.9754 H@10:0.9836	 H@50:0.9945 MAP@1:0.9350 MAP@3:0.9625 MAP@10:0.9750 MAP@50:0.9925	[TEST] MRR:0.9527 H@1:0.9321 H@3:0.9701 H@10:0.9837	 H@50:0.9946 MAP@1:0.9150 MAP@3:0.9625 MAP@10:0.9725 MAP@50:0.9900	[TIME] train:0.0000 inference:267.4879
+[FAIR-TIES valid] MRR:0.9645 H@1:0.9508 H@10:0.9836
+[FAIR-TIES test] MRR:0.9527 H@1:0.9321 H@10:0.9837
+[BUCKET-query-node-degree valid] 0-2(n=0) MRR:nan H@1:nan H@10:nan | 3-10(n=2) MRR:1.0000 H@1:1.0000 H@10:1.0000 | 11-50(n=59) MRR:0.8939 H@1:0.8644 H@10:0.9322 | >50(n=305) MRR:0.9779 H@1:0.9672 H@10:0.9934
+[BUCKET-answer-node-degree valid] 0-2(n=0) MRR:nan H@1:nan H@10:nan | 3-10(n=2) MRR:1.0000 H@1:1.0000 H@10:1.0000 | 11-50(n=61) MRR:0.9310 H@1:0.9016 H@10:0.9672 | >50(n=303) MRR:0.9710 H@1:0.9604 H@10:0.9868
+[BUCKET-query-node-degree test] 0-2(n=0) MRR:nan H@1:nan H@10:nan | 3-10(n=3) MRR:0.6705 H@1:0.6667 H@10:0.6667 | 11-50(n=38) MRR:0.9619 H@1:0.9474 H@10:0.9737 | >50(n=327) MRR:0.9542 H@1:0.9327 H@10:0.9878
+[BUCKET-answer-node-degree test] 0-2(n=0) MRR:nan H@1:nan H@10:nan | 3-10(n=1) MRR:1.0000 H@1:1.0000 H@10:1.0000 | 11-50(n=60) MRR:0.9474 H@1:0.9333 H@10:0.9667 | >50(n=307) MRR:0.9536 H@1:0.9316 H@10:0.9870
+
+[COST] dataset=umls device=cpu params=118103 (0.5 MB float32) facts=9723 test_graph_edges=10789 bkg(file: [total, kept])={}
+[COST] final valid: 200 queries (366 answers) in 133.4 s = 667.0 ms/query, batch 10
+[COST] final test: 200 queries (368 answers) in 134.1 s = 670.4 ms/query, batch 10
+[COST] final eval peak_gpu_GB=nan checkpoint=None (0.0 MB)
+==> device: cpu
+STITCH
+n_train: 2586 n_valid: 928 n_test: 749 n_ent: 25015 n_rel: 3
+BKG (file: [total, kept]): {'disease-gene.txt': [130820, 1], 'disease-drug.txt': [14631, 1]}
+==> model name: 6-layers-300-disease-gene.txt-disease-drug.txt-10000-legacyBKG
+==> perf_file: ../results/STITCH/6-layers-300-disease-gene.txt-disease-drug.txt-10000-legacyBKG.txt
+0.0012, 0.9980, 0.000140,  64, 5, 6, 10, 0.0100,tanh,300,32,1234,0.1000,0.7000,0.9200
+
+Load weight from D:\Đồ án\biomedical_kg\link_prediction\..\colab\ket_qua_bgf_st_um/data/Protein-Chemical/STITCH\saveModel\6-layers-300-disease-gene.txt-disease-drug.txt-10000-legacyBKG-ValMRR_0.703_TestMRR_-1.pt
+0.7
+[VALID] MRR:0.7024 H@1:0.6549 H@3:0.7175 H@10:0.7991	 H@50:0.8944 MAP@1:0.4009 MAP@3:0.5160 MAP@10:0.7368 MAP@50:0.9214	[TEST] MRR:0.7219 H@1:0.6744 H@3:0.7420 H@10:0.8112	 H@50:0.9013 MAP@1:0.4041 MAP@3:0.5284 MAP@10:0.7002 MAP@50:0.8927	[TIME] train:0.0000 inference:623.8921
+[FAIR-TIES valid] MRR:0.6958 H@1:0.6483 H@10:0.7926
+[FAIR-TIES test] MRR:0.7172 H@1:0.6698 H@10:0.8065
+[BUCKET-query-node-degree valid] 0-2(n=59) MRR:0.4232 H@1:0.3390 H@10:0.5932 | 3-10(n=136) MRR:0.3992 H@1:0.2500 H@10:0.7794 | 11-50(n=305) MRR:0.7043 H@1:0.6328 H@10:0.8525 | >50(n=1337) MRR:0.7451 H@1:0.7150 H@10:0.7981
+[BUCKET-answer-node-degree valid] 0-2(n=49) MRR:0.0472 H@1:0.0408 H@10:0.0612 | 3-10(n=145) MRR:0.1148 H@1:0.0345 H@10:0.2759 | 11-50(n=200) MRR:0.5415 H@1:0.4800 H@10:0.6600 | >50(n=1443) MRR:0.8060 H@1:0.7623 H@10:0.8960
+[BUCKET-query-node-degree test] 0-2(n=41) MRR:0.4136 H@1:0.2683 H@10:0.7073 | 3-10(n=88) MRR:0.3715 H@1:0.2614 H@10:0.6364 | 11-50(n=175) MRR:0.6820 H@1:0.6171 H@10:0.8114 | >50(n=983) MRR:0.7732 H@1:0.7386 H@10:0.8311
+[BUCKET-answer-node-degree test] 0-2(n=21) MRR:0.0138 H@1:0.0000 H@10:0.0476 | 3-10(n=81) MRR:0.0781 H@1:0.0247 H@10:0.1852 | 11-50(n=184) MRR:0.5583 H@1:0.4728 H@10:0.6902 | >50(n=1001) MRR:0.8189 H@1:0.7782 H@10:0.9001
+
+[COST] dataset=STITCH device=cpu params=3309538 (12.6 MB float32) facts=54735 test_graph_edges=57321 bkg(file: [total, kept])={'disease-gene.txt': [130820, 1], 'disease-drug.txt': [14631, 1]}
+[COST] final valid: 200 queries (1837 answers) in 305.3 s = 1526.7 ms/query, batch 10
+[COST] final test: 200 queries (1287 answers) in 318.5 s = 1592.6 ms/query, batch 10
+[COST] final eval peak_gpu_GB=nan checkpoint=None (0.0 MB)
+
+>>> kiem tra tai lap test: BO=DisGeNET DE=giau,giau1,giau2,giau3,giau4,giau5,giau6,giau7,giau8,giau9 THEM=luat JAC=1 PHAN=test LUU_DIEM=1 python DisGeNET/thu_nghiem/luat_nhe.py test
+test prf 0/26164 0s
+test prf 10000/26164 10s
+test prf 20000/26164 21s
+<<< kiem tra tai lap test: 8.1 phut
+
+>>> kiem tra tai lap test: BO=STITCH DE=giau,giau1,giau2,giau3,giau4,giau5,giau6,giau7,giau8,giau9 PHAN=test LUU_DIEM=1 python DisGeNET/thu_nghiem/nhieu_de.py test
+test prf 0/4616 0s
+kiem tra tai lap test nhieu_de_gk2_de_giau+giau1+giau2+giau3+giau4+giau5+giau6+giau7+giau8+giau9: dung hang da cham, MRR 0.7149 H@1 0.6681 H@10 0.8048
+<<< kiem tra tai lap test: 1.2 phut
+==> device: cpu
+DisGeNet_cv
+n_train: 17120 n_valid: 10674 n_test: 7727 n_ent: 32953 n_rel: 7
+BKG (file: [total, kept]): {'disease-drug.txt': [14631, 1437], 'chemical-gene.txt': [277745, 13981]}
+==> model name: 6-layers-800-disease-drug.txt-chemical-gene.txt-15000-legacyBKG
+==> perf_file: ../results/DisGeNet_cv/6-layers-800-disease-drug.txt-chemical-gene.txt-15000-legacyBKG.txt
+0.0030, 0.9940, 0.000017,  32, 5, 6, 12, 0.0500,tanh,800,32,1234,0.1000,0.7000,0.9200
+
+Load weight from D:\Đồ án\biomedical_kg\link_prediction\..\colab\ket_qua_bgf_dg_goc/data/Disease-Gene/DisGeNet_cv\saveModel\6-layers-800-disease-drug.txt-chemical-gene.txt-15000-legacyBKG-ValMRR_0.383_TestMRR_-1.pt
+0.7
+[VALID] MRR:0.4266 H@1:0.3533 H@3:0.4687 H@10:0.5598	 H@50:0.6781 MAP@1:0.4021 MAP@3:0.4745 MAP@10:0.5551 MAP@50:0.6675	[TEST] MRR:0.3760 H@1:0.3288 H@3:0.3848 H@10:0.4621	 H@50:0.6000 MAP@1:0.3557 MAP@3:0.4089 MAP@10:0.4962 MAP@50:0.6417	[TIME] train:0.0000 inference:1018.1363
+[FAIR-TIES valid] MRR:0.3722 H@1:0.2991 H@10:0.5057
+[FAIR-TIES test] MRR:0.3258 H@1:0.2788 H@10:0.4121
+[BUCKET-query-node-degree valid] 0-2(n=95) MRR:0.5590 H@1:0.5158 H@10:0.6105 | 3-10(n=108) MRR:0.3386 H@1:0.3056 H@10:0.4444 | 11-50(n=308) MRR:0.4707 H@1:0.3896 H@10:0.6104 | >50(n=191) MRR:0.3392 H@1:0.2408 H@10:0.5183
+[BUCKET-answer-node-degree valid] 0-2(n=54) MRR:0.1640 H@1:0.1481 H@10:0.1852 | 3-10(n=74) MRR:0.1632 H@1:0.1351 H@10:0.2162 | 11-50(n=236) MRR:0.4808 H@1:0.4195 H@10:0.5890 | >50(n=338) MRR:0.4883 H@1:0.3876 H@10:0.6746
+[BUCKET-query-node-degree test] 0-2(n=67) MRR:0.5782 H@1:0.5522 H@10:0.6418 | 3-10(n=73) MRR:0.3163 H@1:0.2603 H@10:0.4110 | 11-50(n=279) MRR:0.4246 H@1:0.3728 H@10:0.5161 | >50(n=241) MRR:0.2816 H@1:0.2365 H@10:0.3651
+[BUCKET-answer-node-degree test] 0-2(n=66) MRR:0.1592 H@1:0.1515 H@10:0.1818 | 3-10(n=77) MRR:0.1604 H@1:0.1299 H@10:0.2208 | 11-50(n=253) MRR:0.3570 H@1:0.3123 H@10:0.4348 | >50(n=264) MRR:0.5113 H@1:0.4470 H@10:0.6288
+
+[COST] dataset=DisGeNet_cv device=cpu params=2140674 (8.2 MB float32) facts=229817 test_graph_edges=246937 bkg(file: [total, kept])={'disease-drug.txt': [14631, 1437], 'chemical-gene.txt': [277745, 13981]}
+[COST] final valid: 200 queries (702 answers) in 603.0 s = 3015.0 ms/query, batch 12
+[COST] final test: 200 queries (660 answers) in 415.1 s = 2075.5 ms/query, batch 12
+[COST] final eval peak_gpu_GB=nan checkpoint=None (0.0 MB)

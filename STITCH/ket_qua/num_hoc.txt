@@ -1,0 +1,15 @@
+valid_A: 2000 cau | num tay 0.7042 | trung lap 0.6855 (4 s/2 lan)
+  tu trung lap: MRR 0.7199 sau 200 lan | alpha 0.662 beta 0.474 dem 0.365 gamma 0.841 c 0.518 w 2.180 | 372 s
+  tu num tay: MRR 0.7161 sau 200 lan | alpha 0.827 beta 0.576 dem 3.826 gamma 1.002 c 0.211 w 2.393 | 708 s
+giau: 2000 cau | num tay 0.6093 | trung lap 0.6231 (3 s/2 lan)
+  tu trung lap: MRR 0.6706 sau 200 lan | alpha 0.890 beta 0.329 dem 0.911 gamma 0.907 c 0.618 w 2.911 | 321 s
+  tu num tay: MRR 0.6660 sau 200 lan | alpha 0.567 beta 0.411 dem 0.312 gamma 0.771 c 0.393 w 2.388 | 646 s
+num tay: A 0.6924 | B MRR 0.6879 H@1 0.6326 H@10 0.7903 | hang <= 100: 0.924
+giau tu trung lap: alpha 0.89 beta 0.33 dem 0.91 gamma 0.91 c 0.62 w 2.91
+  A 0.7069 | B MRR 0.6980 H@1 0.6490 H@10 0.7909 | hang <= 100: 0.919 | hieu B +0.0101 [+0.0062, +0.0142]
+giau tu num tay: alpha 0.57 beta 0.41 dem 0.31 gamma 0.77 c 0.39 w 2.39
+  A 0.7070 | B MRR 0.6971 H@1 0.6497 H@10 0.7898 | hang <= 100: 0.914 | hieu B +0.0092 [+0.0056, +0.0130]
+valid_A tu trung lap: alpha 0.66 beta 0.47 dem 0.37 gamma 0.84 c 0.52 w 2.18
+  A 0.7062 | B MRR 0.6980 H@1 0.6495 H@10 0.7903 | hang <= 100: 0.923 | hieu B +0.0101 [+0.0068, +0.0132]
+valid_A tu num tay: alpha 0.83 beta 0.58 dem 3.83 gamma 1.00 c 0.21 w 2.39
+  A 0.7045 | B MRR 0.6935 H@1 0.6443 H@10 0.7877 | hang <= 100: 0.905 | hieu B +0.0056 [+0.0009, +0.0101]

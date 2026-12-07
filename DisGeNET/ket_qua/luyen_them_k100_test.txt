@@ -1,0 +1,8 @@
+
+de giau 36850 cau (valid 52328); cong thuc cu: de giau MRR 0.2348 H@1 0.1720 H@10 0.3580 | valid MRR 0.3438 H@1 0.2786 H@10 0.4678 (gan nhau = de giau giong valid)
+[theo nut dap an] nua B: nua A MRR 0.4383 H@1 0.3986 H@10 0.5117 (546 cay) | nua A + 20230 cau giau MRR 0.4406 H@1 0.3995 H@10 0.5164 (828 cay) | chi de giau MRR 0.3534 H@1 0.2922 H@10 0.4715 (366 cay)
+[theo cau] nua B: nua A MRR 0.4390 H@1 0.3976 H@10 0.5140 (475 cay) | nua A + 36850 cau giau MRR 0.4447 H@1 0.4044 H@10 0.5199 (1040 cay) | chi de giau MRR 0.3496 H@1 0.2875 H@10 0.4690 (683 cay)
+TEST cay chi hoc de giau (chi nhan train, so cong bang voi BGF): MRR 0.3441 H@1 0.2825 H@10 0.4641 (683 cay)
+TEST cay chi hoc valid (dung nhan valid): MRR 0.4574 H@1 0.4209 H@10 0.5276 (903 cay) | top 50 truoc day: 0.4495
+TEST cay hoc valid + de giau: MRR 0.4617 H@1 0.4253 H@10 0.5305 (1531 cay)
+BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529

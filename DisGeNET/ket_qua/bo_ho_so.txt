@@ -1,0 +1,10 @@
+chi phieu, num chon tren A: alpha beta dem gamma c = (1, 0.5, 1, 0.65, 0.2) | A 0.2599
+nua B (26190 cau):
+  chi ho so: MRR 0.1680 H@1 0.1087 H@10 0.2859
+  chi phieu: MRR 0.2759 H@1 0.2142 H@10 0.3982
+  ho so + phieu: MRR 0.3339 H@1 0.2669 H@10 0.4624
+  ca hai - chi phieu: +0.0580 [+0.0550, +0.0613]
+  ca hai - chi ho so: +0.1659 [+0.1622, +0.1703]
+  chi ho so dat hang 1: 0.109 | khong thay trong top 100: 0.452
+  chi phieu dat hang 1: 0.214 | khong thay trong top 100: 0.375
+  ti le cau chi ho so dung hon chi phieu: 0.281, chi phieu dung hon: 0.639

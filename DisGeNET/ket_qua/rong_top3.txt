@@ -1,0 +1,15 @@
+vong 1 (khong cay): MRR 0.3438 H@1 0.2786 H@10 0.4678
+[theo nut dap an] vong 1 nua B: MRR 0.3479 H@1 0.2820 H@10 0.4721
+[theo nut dap an] top  10 (dap an trong top 0.472) nua B: MRR 0.4088 H@1 0.3707 H@10 0.4721 (304 cay)
+[theo nut dap an] top  20 (dap an trong top 0.532) nua B: MRR 0.4209 H@1 0.3826 H@10 0.4911 (363 cay)
+[theo nut dap an] top  30 (dap an trong top 0.568) nua B: MRR 0.4272 H@1 0.3885 H@10 0.4997 (416 cay)
+[theo nut dap an] top  40 (dap an trong top 0.595) nua B: MRR 0.4273 H@1 0.3855 H@10 0.5039 (376 cay)
+[theo nut dap an] top  50 (dap an trong top 0.615) nua B: MRR 0.4296 H@1 0.3882 H@10 0.5073 (396 cay)
+[theo nut dap an] top 100 (dap an trong top 0.679) nua B: MRR 0.4383 H@1 0.3986 H@10 0.5117 (546 cay)
+[theo cau] vong 1 nua B: MRR 0.3434 H@1 0.2773 H@10 0.4667
+[theo cau] top  10 (dap an trong top 0.467) nua B: MRR 0.4080 H@1 0.3701 H@10 0.4667 (333 cay)
+[theo cau] top  20 (dap an trong top 0.528) nua B: MRR 0.4207 H@1 0.3811 H@10 0.4906 (362 cay)
+[theo cau] top  30 (dap an trong top 0.564) nua B: MRR 0.4242 H@1 0.3833 H@10 0.5003 (364 cay)
+[theo cau] top  40 (dap an trong top 0.591) nua B: MRR 0.4293 H@1 0.3876 H@10 0.5066 (390 cay)
+[theo cau] top  50 (dap an trong top 0.611) nua B: MRR 0.4330 H@1 0.3921 H@10 0.5095 (439 cay)
+[theo cau] top 100 (dap an trong top 0.676) nua B: MRR 0.4390 H@1 0.3976 H@10 0.5140 (475 cay)

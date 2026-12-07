@@ -1,0 +1,6 @@
+ho_so {'silhouette': -0.01572265188076461, 'hang_xom_chung': 0.5851333333333333}
+ngau_nhien {'silhouette': 0.0017646258034398885, 'hang_xom_chung': 0.04273333333333333}
+t-SNE 2D: 55 s
+t-SNE 3D: 136 s
+t-SNE 2D: 43 s
+{'ho_so': {'silhouette': -0.01572265188076461, 'hang_xom_chung': 0.5851333333333333}, 'ngau_nhien': {'silhouette': 0.0017646258034398885, 'hang_xom_chung': 0.04273333333333333}, 'cos_canh': -0.02872814518889623, 'cos_ngau_nhien': 0.23118811139380954, 'cos_chung_hang_xom': 0.1876154037372145, 'trust_2d': 0.8402031160998492, 'trust_3d': 0.8451032557100575, 'so_node': 18772, 'so_benh': 10981, 'so_gen': 7791}

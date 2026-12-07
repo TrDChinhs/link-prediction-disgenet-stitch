@@ -1,0 +1,14 @@
+giau (18040 cau): dap an trong top 100 0.651 | khi trong top: hang 1 0.377, top 10 0.669, trung vi 3
+
+valid (52328 cau): dap an trong top 100 0.675 | khi trong top: hang 1 0.413, top 10 0.693, trung vi 3
+
+vong 1 (khong giam khao): valid MRR 0.3438 H@1 0.2786 H@10 0.4678 | nua B MRR 0.3434 H@1 0.2773 H@10 0.4667
+
+LambdaRank chi de giau seed 0: valid MRR 0.3875 H@1 0.3366 H@10 0.4827 | nua B MRR 0.3877 H@1 0.3368 H@10 0.4824 (1856 cay, 762 s)
+
+LambdaRank chi de giau seed 1: valid MRR 0.3883 H@1 0.3376 H@10 0.4837 | nua B MRR 0.3888 H@1 0.3386 H@10 0.4832 (1702 cay, 612 s)
+
+LambdaRank chi de giau seed 2: valid MRR 0.3874 H@1 0.3357 H@10 0.4833 | nua B MRR 0.3878 H@1 0.3366 H@10 0.4835 (1732 cay, 612 s)
+
+LambdaRank chi de giau trung binh 3 seed: valid MRR 0.3903 H@1 0.3388 H@10 0.4869 | nua B MRR 0.3907 H@1 0.3396 H@10 0.4871 | cay phan loai chi de giau nua B 0.3496
+

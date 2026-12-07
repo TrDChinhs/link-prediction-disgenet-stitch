@@ -1,0 +1,58 @@
+D:\\u0110\u1ed3 án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\giong.py:33: RuntimeWarning: Mean of empty slice
+  s /= s[np.unique(B.M[Mh.indices].indices)].mean()  # giu co cua phieu so voi dem
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+test 500/26164 18s
+test 1000/26164 36s
+test 1500/26164 52s
+test 2000/26164 69s
+test 2500/26164 84s
+test 3000/26164 103s
+test 3500/26164 117s
+test 4000/26164 135s
+test 4500/26164 152s
+test 5000/26164 167s
+test 5500/26164 185s
+test 6000/26164 202s
+test 6500/26164 220s
+test 7000/26164 236s
+test 7500/26164 252s
+test 8000/26164 268s
+test 8500/26164 284s
+test 9000/26164 301s
+test 9500/26164 319s
+test 10000/26164 344s
+test 10500/26164 370s
+test 11000/26164 398s
+test 11500/26164 426s
+test 12000/26164 453s
+test 12500/26164 488s
+test 13000/26164 507s
+test 13500/26164 517s
+test 14000/26164 526s
+test 14500/26164 536s
+test 15000/26164 546s
+test 15500/26164 555s
+test 16000/26164 564s
+test 16500/26164 575s
+test 17000/26164 595s
+test 17500/26164 605s
+test 18000/26164 624s
+test 18500/26164 644s
+test 19000/26164 663s
+test 19500/26164 684s
+test 20000/26164 705s
+test 20500/26164 724s
+test 21000/26164 744s
+test 21500/26164 760s
+test 22000/26164 770s
+test 22500/26164 779s
+test 23000/26164 788s
+test 23500/26164 796s
+test 24000/26164 805s
+test 24500/26164 814s
+test 25000/26164 824s
+test 25500/26164 839s
+test 26000/26164 859s
+test 26164/26164 867s
+test: (26164, 500) | MRR 0.3412 | top 100 0.6801 | top 500 0.8168 | 868s

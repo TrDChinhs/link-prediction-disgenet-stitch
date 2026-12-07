@@ -1,0 +1,33 @@
+cot svd valid: (52328, 500, 7), TB [0.1039 0.4098 0.3418 0.4786 0.1262 0.3759 0.1396], 167 s
+cot svd giau: (18040, 500, 7), TB [0.1076 0.4113 0.3385 0.4287 0.1296 0.3828 0.1418], 57 s
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+== khong_gpu_svd giam khao 1 (24 cot, 409 cay, 465 s) mu 0.1: A MRR 0.4472 H@1 0.4053 H@10 0.5283
+   so voi giam khao 1 co GPU: A MRR 0.4430 H@1 0.3967 H@10 0.5297 | +0.0042 [+0.0022, +0.0061] | H@10 -0.0015 [-0.0041, +0.0014]
+   so voi giam khao 1 khong GPU chua SVD: A MRR 0.4456 H@1 0.4038 H@10 0.5248 | +0.0016 [+0.0004, +0.0028] | H@10 +0.0035 [+0.0013, +0.0057]
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+oof phan 0: 332 cay, 654 s
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+oof phan 1: 336 cay, 811 s
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+oof phan 2: 270 cay, 912 s
+   khong_gpu_svd oof: xong, 912 s
+giau prf 0/18040 0s
+giau prf 10000/18040 11s
+   khong_gpu_svd prf giau (mu top 5 0.1): (18040, 500, 4), TB [0.     0.104  0.2293 0.0196]
+valid prf 0/52328 0s
+valid prf 10000/52328 11s
+valid prf 20000/52328 22s
+valid prf 30000/52328 33s
+valid prf 40000/52328 44s
+valid prf 50000/52328 56s
+   khong_gpu_svd prf valid (mu top 5 0.1): (52328, 500, 4), TB [0.     0.1014 0.2187 0.0206]
+C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+== khong_gpu_svd BAN NHE KHONG GPU (28 cot, 876 cay, 633 s) mu 0.1: A MRR 0.4547 H@1 0.4148 H@10 0.5280
+   so voi ban nhe co GPU: A MRR 0.4523 H@1 0.4068 H@10 0.5356 | +0.0024 [+0.0003, +0.0045] | H@10 -0.0076 [-0.0103, -0.0046]
+   so voi ban nhe co GPU + luat: A MRR 0.4586 H@1 0.4144 H@10 0.5396 | -0.0038 [-0.0056, -0.0020] | H@10 -0.0116 [-0.0144, -0.0086]
+   so voi ban khong GPU chua SVD: A MRR 0.4518 H@1 0.4089 H@10 0.5305 | +0.0030 [+0.0015, +0.0044] | H@10 -0.0025 [-0.0048, -0.0002]

@@ -1,0 +1,14 @@
+﻿52328/52328
+
+[ban BGF] cau co duong qua thuoc tu nut hoi: 44.3% | dap an toi duoc qua thuoc: 0.1% | so ung vien toi duoc (trung binh, cau co duong) 6 | nhom do hien tai MRR 0.2422 H@1 0.1667
+    lam    0: A 0.3442 | B MRR 0.3434 H@1 0.2773 | nhom co duong thuoc (B) 0.3198
+    lam  0.1: A 0.3442 | B MRR 0.3434 H@1 0.2773 | nhom co duong thuoc (B) 0.3198  <- chon tren A
+    lam  0.3: A 0.3442 | B MRR 0.3434 H@1 0.2773 | nhom co duong thuoc (B) 0.3198
+    lam    1: A 0.3430 | B MRR 0.3419 H@1 0.2749 | nhom co duong thuoc (B) 0.3164
+    lam    3: A 0.3326 | B MRR 0.3319 H@1 0.2606 | nhom co duong thuoc (B) 0.2937
+[day du] cau co duong qua thuoc tu nut hoi: 53.4% | dap an toi duoc qua thuoc: 8.5% | so ung vien toi duoc (trung binh, cau co duong) 960 | nhom do hien tai MRR 0.2441 H@1 0.1768
+    lam    0: A 0.3442 | B MRR 0.3434 H@1 0.2773 | nhom co duong thuoc (B) 0.3204  <- chon tren A
+    lam  0.1: A 0.3430 | B MRR 0.3430 H@1 0.2769 | nhom co duong thuoc (B) 0.3196
+    lam  0.3: A 0.3377 | B MRR 0.3379 H@1 0.2709 | nhom co duong thuoc (B) 0.3102
+    lam    1: A 0.2960 | B MRR 0.2951 H@1 0.2257 | nhom co duong thuoc (B) 0.2302
+    lam    3: A 0.2148 | B MRR 0.2122 H@1 0.1594 | nhom co duong thuoc (B) 0.0751

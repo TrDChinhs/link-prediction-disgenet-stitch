@@ -1,0 +1,26 @@
+alpha 1 beta 0.5 dem 0.3: valid con MRR 0.2400
+alpha 1 beta 0.5 dem 0.1: valid con MRR 0.2285
+alpha 1 beta 0.5 dem 1: valid con MRR 0.2271
+alpha 1 beta 0.75 dem 0.3: valid con MRR 0.2231
+alpha 0.5 beta 0.5 dem 3: valid con MRR 0.2224
+alpha 1 beta 0.25 dem 0.1: valid con MRR 0.2222
+alpha 0.5 beta 0.5 dem 1: valid con MRR 0.2189
+alpha 1 beta 0.25 dem 0.3: valid con MRR 0.2180
+alpha 0.5 beta 0.75 dem 3: valid con MRR 0.2166
+alpha 1 beta 0.75 dem 1: valid con MRR 0.2163
+alpha 1 beta 0.5 dem 0.3: du valid MRR 0.2301 H@1 0.1809 H@10 0.3235
+alpha 1 beta 0.5 dem 0.1: du valid MRR 0.2178 H@1 0.1684 H@10 0.3110
+alpha 1 beta 0.5 dem 1: du valid MRR 0.2226 H@1 0.1750 H@10 0.3105
+alpha 1 beta 1 dem 0.3: du valid MRR 0.2050 H@1 0.1627 H@10 0.2830
+Traceback (most recent call last):
+  File "D:\\u0110\u1ed3 án\baseline-rgcn\so_bai_bao\bat_ngo.py", line 64, in <module>
+    t = ranks(part["test"], best)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\\u0110\u1ed3 án\baseline-rgcn\so_bai_bao\bat_ngo.py", line 42, in ranks
+    W = weights(*cfg)
+        ^^^^^^^^^^^^^
+  File "D:\\u0110\u1ed3 án\baseline-rgcn\so_bai_bao\bat_ngo.py", line 36, in weights
+    return sp.csr_matrix((v / np.maximum(E + dem, 1e-9), (r, c)), shape=C.shape)
+                          ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'dict' and 'float'
+CHON alpha 1 beta 0.5 dem 0.3: valid MRR 0.2301 H@1 0.1809 H@10 0.3235 | test MRR 0.2254 H@1 0.1765 H@10 0.3170

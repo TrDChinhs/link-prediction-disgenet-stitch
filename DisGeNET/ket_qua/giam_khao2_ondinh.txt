@@ -1,0 +1,13 @@
+﻿chia 0: B tang +0.0029
+chia 1: B tang +0.0027
+chia 2: B tang +0.0026
+chia 3: B tang +0.0027
+chia 4: B tang +0.0030
+chia 5: B tang +0.0027
+chia 6: B tang +0.0025
+chia 7: B tang +0.0026
+chia 8: B tang +0.0029
+chia 9: B tang +0.0028
+10 cach chia: tang trung binh +0.0027, nho nhat +0.0025, lon nhat +0.0030
+test: tang +0.0027, khoang 95% (bootstrap) [+0.0020, +0.0034]
+test: so cau tot len 7672, xau di 9647, giu nguyen 8845

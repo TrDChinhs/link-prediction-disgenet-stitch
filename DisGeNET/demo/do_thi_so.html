@@ -1,0 +1,232 @@
+<title>Đồ thị chỉ có số</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Bố cục: một cột đọc; sơ đồ 4 cột (hỏi → hàng xóm → cầu → ứng viên) bên trái, bảng ứng viên bên phải; hẹp thì xếp chồng */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #16202a; --muted: #5a6876; --line: #c7d0d9;
+  --accent: #d9820b; --accent-soft: #fbe9cf;
+  --k0: #b0285c; --k1: #2b67b3; --k2: #6f8019;
+  --ok: #1e7a4c; --bad: #b3261e;
+  --f-text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141a; --surface: #161d25; --ink: #e2e8ee; --muted: #94a2b1; --line: #2d3946;
+  --accent: #f2a93b; --accent-soft: #3a2c14; --k0: #f06b9a; --k1: #6ea8ff; --k2: #b5c75a; --ok: #5ccf92; --bad: #ff8a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #161d25; --ink: #e2e8ee; --muted: #94a2b1; --line: #2d3946;
+  --accent: #f2a93b; --accent-soft: #3a2c14; --k0: #f06b9a; --k1: #6ea8ff; --k2: #b5c75a; --ok: #5ccf92; --bad: #ff8a80; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-text); }
+main { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--muted); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-family: var(--f-num); font-weight: 500; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 6px; padding: 6px 12px; }
+button:hover { border-color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.work { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.colh { font: 500 11px var(--f-text); letter-spacing: .06em; text-transform: uppercase; fill: var(--muted); }
+.edge { stroke: var(--line); stroke-width: 1.2; fill: none; }
+.edge.t4 { stroke: var(--muted); stroke-opacity: .45; }
+.edge.t5, .edge.t6 { stroke-dasharray: 2 4; stroke: var(--muted); stroke-opacity: .55; }
+.edge.on { stroke: var(--accent); stroke-opacity: 1; stroke-width: 2.4; }
+.edge.dim { stroke-opacity: .12; }
+.edge.test { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 6 4; }
+.node circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+.node text { font: 11px var(--f-num); fill: var(--ink); }
+.node.dim { opacity: .3; }
+.node.on circle { stroke: var(--accent); stroke-width: 2.6; }
+.node.q circle { fill: var(--ink); }
+.node.ans circle { stroke: var(--ok); stroke-width: 3; }
+.reveal .node.k0 circle { stroke: var(--k0); } .reveal .node.k1 circle { stroke: var(--k1); } .reveal .node.k2 circle { stroke: var(--k2); }
+.reveal .node.q circle { fill: var(--k0); }
+.cand { cursor: pointer; }
+.list { display: grid; gap: 2px; margin-top: 8px; }
+.row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 4.2em; gap: 8px; align-items: center; padding: 6px 8px;
+  border-radius: 6px; border: 1px solid transparent; text-align: left; background: none; width: 100%; }
+.row:hover { border-color: var(--line); }
+.row.sel { background: var(--accent-soft); border-color: var(--accent); }
+.row .who { min-width: 0; overflow-wrap: anywhere; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.tag { font-size: .75rem; padding: 0 6px; border-radius: 9px; border: 1px solid currentColor; margin-left: 6px; white-space: nowrap; }
+.tag.ok { color: var(--ok); } .tag.mute { color: var(--muted); }
+.small { font-size: .85rem; color: var(--muted); }
+.paths { display: grid; gap: 4px; margin-top: 10px; font-size: .85rem; }
+.paths div { font-family: var(--f-num); overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.verdict { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); }
+.verdict.good { border-color: var(--ok); } .verdict.miss { border-color: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); }
+.legend svg { display: inline-block; width: 34px; min-width: 0; height: 10px; vertical-align: middle; margin-right: 6px; }
+.howto { display: grid; gap: 8px; }
+.howto h2 { font-size: 1rem; margin: 0; }
+</style>
+
+<main>
+  <header style="display:grid;gap:10px">
+    <h1>Đồ thị chỉ có số</h1>
+    <p class="lead">Mỗi nút chỉ là một con số, mỗi cạnh chỉ có một số loại (4, 5 hoặc 6). Không có tên bệnh, tên gen hay kiến thức y học. Phiếu cầu vẫn đoán ra cạnh bị giấu, chỉ bằng cách đếm đường đi 3 bước.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Chọn câu hỏi"></div>
+
+  <div class="work">
+    <section class="panel">
+      <div class="legend">
+        <span><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge t4"/></svg>cạnh loại 4 (train)</span>
+        <span><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge t5"/></svg>cạnh loại 5, 6 (phiếu cầu không dùng)</span>
+        <span id="lg-test" hidden><svg viewBox="0 0 34 10"><line x1="0" y1="5" x2="34" y2="5" class="edge test"/></svg>cạnh bị giấu (test)</span>
+      </div>
+      <div class="scroll"><svg id="g" role="img" aria-label="Mảnh đồ thị quanh nút hỏi"></svg></div>
+      <p class="small">Cột là vị trí trên đường đi, không phải loại nút. Hình chỉ vẽ 3 cây cầu mạnh nhất của mỗi ứng viên; điểm thì tính trên toàn bộ đồ thị train.</p>
+    </section>
+
+    <section class="panel" style="display:grid;gap:12px">
+      <div>
+        <div id="qtitle" style="font-weight:700"></div>
+        <div class="small">Bấm một ứng viên để xem các cây cầu của nó.</div>
+        <div class="list" id="list"></div>
+      </div>
+      <div id="detail"></div>
+      <div class="actions">
+        <button id="btn-ans" type="button">Lật đáp án</button>
+        <button id="btn-name" type="button" aria-pressed="false">Hiện tên thật</button>
+      </div>
+      <div id="verdict" hidden></div>
+    </section>
+  </div>
+
+  <section class="panel howto">
+    <h2>Phiếu cầu tính thế nào</h2>
+    <p>Hỏi nút <span class="num">X</span>: "nó nên nối thêm với nút nào?". Mỗi đường đi <span class="num">X → a → b → c</span> là một cây cầu bầu cho <span class="num">c</span>. Một cây cầu được ít phiếu hơn khi nút giữa <span class="num">b</span> quá đông (ai cũng nối với nó), và tổng phiếu của <span class="num">c</span> được chia cho số cầu "tình cờ cũng có" nếu <span class="num">a</span> và <span class="num">c</span> nối lung tung. Toàn bộ chỉ dùng số cạnh của từng nút.</p>
+    <p class="small">Cài đặt: α 0,75, β 0,65, đệm 1, γ 0,65 (chọn trên valid). Trên toàn bộ test, cách này đạt MRR 0,274; ghép thêm hồ sơ ComplEx (cũng chỉ dùng số) đạt 0,319.</p>
+  </section>
+</main>
+
+<script>
+const D = {"ex": [{"h": 1445, "t": 10308, "rank": 1, "A": [4719, 5082, 5424, 18169, 18217], "cands": [{"id": 10308, "s": 20.632323015409302, "ratio": 19.852510976351983, "n": 120, "share": 0.16268392934713918, "hidden": false, "deg": 77}, {"id": 18253, "s": 17.191664226768133, "ratio": 19.852510976351994, "n": 69, "share": 0.19850811248911154, "hidden": true, "deg": 34}, {"id": 11203, "s": 16.5314744563983, "ratio": 19.85251097635198, "n": 119, "share": 0.1433905150658049, "hidden": true, "deg": 107}, {"id": 7806, "s": 9.186899209936568, "ratio": 19.852510976351986, "n": 46, "share": 0.27598087029629, "hidden": false, "deg": 44}, {"id": 13334, "s": 9.102152621500368, "ratio": 19.852510976351994, "n": 7, "share": 0.8666314682522733, "hidden": false, "deg": 8}, {"id": 6059, "s": 9.028256419299579, "ratio": 19.852510976351994, "n": 45, "share": 0.28083035322996436, "hidden": false, "deg": 44}, {"id": 12649, "s": 8.046681445935134, "ratio": 19.852510976351997, "n": 6, "share": 0.5883459379529968, "hidden": false, "deg": 4}, {"id": 8632, "s": 7.139098898192041, "ratio": 19.852510976352, "n": 8, "share": 0.6512143284607402, "hidden": false, "deg": 10}], "paths": [[5424, 18970, 10308, 1.3232284439739828], [5424, 19886, 10308, 1.0166594678661087], [5424, 20407, 10308, 1.0166594678661087], [5424, 23523, 18253, 1.3365524347135231], [5424, 19896, 18253, 1.3365524347135231], [18217, 23523, 18253, 0.7395799467752774], [5424, 19886, 11203, 0.8377802263933805], [5424, 20545, 11203, 0.8377802263933805], [5424, 22402, 11203, 0.6948961843133885], [18169, 653, 7806, 1.4121296902374656], [18169, 967, 7806, 0.5841010494531937], [5424, 22924, 7806, 0.5391776995919335], [5424, 20545, 13334, 3.278599166804397], [5424, 22402, 13334, 2.7194316350881014], [5424, 20352, 13334, 1.8901810887346449], [18169, 653, 6059, 1.412129690237466], [18169, 967, 6059, 0.584101049453194], [5424, 22924, 6059, 0.5391776995919337], [5424, 19839, 12649, 2.1133052824212495], [18217, 19839, 12649, 1.3741054894844595], [4719, 19839, 12649, 1.246821570811974], [18217, 26273, 8632, 1.7772567540475295], [5082, 26273, 8632, 1.435913370376706], [5082, 1500, 8632, 1.435913370376706]], "drugs": [[3979, 7806], [3846, 10308], [3775, 11203]], "nodes": [653, 967, 1445, 1500, 3775, 3846, 3979, 4719, 5082, 5424, 6059, 7806, 8632, 10308, 11203, 12649, 13334, 18169, 18217, 18253, 18970, 19839, 19886, 19896, 20352, 20407, 20545, 22402, 22924, 23523, 26273]}, {"h": 20494, "t": 7034, "rank": 5, "A": [6214, 12308, 14553, 15347], "cands": [{"id": 19128, "s": 27.115640176480102, "ratio": 19.852510976351997, "n": 117, "share": 0.07373606906219549, "hidden": false, "deg": 64}, {"id": 11107, "s": 26.61994130190265, "ratio": 19.852510976351986, "n": 115, "share": 0.0772793370343901, "hidden": false, "deg": 62}, {"id": 9331, "s": 24.566547040315882, "ratio": 19.852510976351986, "n": 86, "share": 0.10198163158737815, "hidden": false, "deg": 43}, {"id": 18871, "s": 23.89565339262935, "ratio": 19.852510976351997, "n": 100, "share": 0.08772358155338003, "hidden": false, "deg": 59}, {"id": 7034, "s": 22.94808356829685, "ratio": 19.852510976351994, "n": 119, "share": 0.07425383664389767, "hidden": false, "deg": 84}, {"id": 5202, "s": 18.258132216708304, "ratio": 19.85251097635199, "n": 113, "share": 0.08549823674468744, "hidden": false, "deg": 98}, {"id": 14700, "s": 14.731992611289355, "ratio": 19.85251097635199, "n": 24, "share": 0.4402780153796141, "hidden": false, "deg": 30}, {"id": 10095, "s": 14.037564531326403, "ratio": 19.852510976351994, "n": 26, "share": 0.33105289956440265, "hidden": false, "deg": 17}], "paths": [[6214, 18576, 19128, 0.692264332907589], [15347, 25421, 19128, 0.6772748698242772], [12308, 20087, 19128, 0.6298615139867133], [14553, 21253, 11107, 0.7060057212430141], [6214, 18576, 11107, 0.7048831986524186], [6214, 20254, 11107, 0.6462824958099838], [6214, 18576, 9331, 0.8649498213071865], [14553, 21253, 9331, 0.8484812592196748], [12308, 20087, 9331, 0.7919054691126277], [6214, 18576, 18871, 0.7249898034926958], [15347, 21243, 18871, 0.7108071471485631], [12308, 20087, 18871, 0.6604153485183638], [6214, 18576, 7034, 0.5919532973583689], [15347, 21243, 7034, 0.5753758192508267], [12308, 23418, 7034, 0.5366541319616309], [6214, 18576, 5202, 0.5409634732178162], [15347, 21243, 5202, 0.5240843454376402], [6214, 20254, 5202, 0.49599029212447515], [14553, 18799, 14700, 2.3759137541625934], [14553, 19808, 14700, 2.0551293576615115], [14553, 23445, 14700, 2.0551293576615115], [14553, 18799, 10095, 3.037225781160716], [6214, 23375, 10095, 0.8542413438330002], [14553, 21173, 10095, 0.7557093159243047]], "drugs": [[3885, 9331], [3791, 11107]], "nodes": [3791, 3885, 5202, 6214, 7034, 9331, 10095, 11107, 12308, 14553, 14700, 15347, 18576, 18799, 18871, 19128, 19808, 20087, 20254, 20494, 21173, 21243, 21253, 23375, 23418, 23445, 25421]}, {"h": 906, "t": 32199, "rank": 3061, "A": [5244, 5541, 18637, 24997, 28662], "cands": [{"id": 10096, "s": 9.90886832082927, "ratio": 19.852510976352004, "n": 30, "share": 0.3446827103138416, "hidden": false, "deg": 46}, {"id": 11499, "s": 6.80263684655052, "ratio": 19.852510976352004, "n": 31, "share": 0.3085758901388104, "hidden": false, "deg": 71}, {"id": 23787, "s": 6.5728327957877895, "ratio": 19.852510976351997, "n": 4, "share": 0.9402688502084734, "hidden": false, "deg": 11}, {"id": 18801, "s": 6.173109207461577, "ratio": 19.852510976351994, "n": 14, "share": 0.617021124079762, "hidden": false, "deg": 23}, {"id": 18740, "s": 6.008739673517816, "ratio": 19.852510976351994, "n": 26, "share": 0.39243416126654584, "hidden": false, "deg": 66}, {"id": 9909, "s": 5.437686826868503, "ratio": 19.852510976352, "n": 25, "share": 0.3124241294091514, "hidden": false, "deg": 48}, {"id": 21736, "s": 5.41010540538919, "ratio": 19.852510976351994, "n": 7, "share": 0.5988514027711574, "hidden": false, "deg": 10}, {"id": 7738, "s": 4.8702358631029945, "ratio": 19.852510976351997, "n": 4, "share": 0.960210774894572, "hidden": false, "deg": 4}, {"id": 32199, "s": 0.0, "ratio": null, "n": 0, "share": 0, "hidden": false, "deg": 0}], "paths": [[18637, 26002, 10096, 1.2070955446171532], [18637, 25459, 10096, 1.2070955446171532], [18637, 23461, 10096, 1.0012244997320923], [18637, 23461, 11499, 0.7788791400023268], [18637, 24820, 11499, 0.7788791400023268], [18637, 20954, 11499, 0.5413714402107432], [5541, 1380, 23787, 3.9021375362708155], [5541, 723, 23787, 1.4471381144835107], [5541, 56, 23787, 0.8309542847536047], [18637, 26002, 18801, 1.7690964589345468], [18637, 22121, 18801, 1.0199211616602617], [18637, 20954, 18801, 1.0199211616602617], [18637, 25459, 18740, 0.9800764426666985], [18637, 24820, 18740, 0.8129236748358631], [18637, 20954, 18740, 0.5650345965434207], [18637, 22121, 9909, 0.6792294544848675], [18637, 21980, 9909, 0.6227614843301071], [18637, 2625, 9909, 0.39687363406902815], [5244, 2473, 21736, 1.339250101869366], [5541, 2473, 21736, 1.0050029239652316], [5244, 18160, 21736, 0.8955961853225409], [5541, 24449, 7738, 2.9671700254796014], [5541, 19462, 7738, 1.0947805270215512], [5541, 1364, 7738, 0.6145023995283083]], "drugs": [[906, 2080], [3855, 10096], [3719, 11499]], "nodes": [56, 723, 906, 1364, 1380, 2080, 2473, 2625, 3719, 3855, 5244, 5541, 7738, 9909, 10096, 11499, 18160, 18637, 18740, 18801, 19462, 20954, 21736, 21980, 22121, 23461, 23787, 24449, 24820, 24997, 25459, 26002, 28662, 32199]}], "num": {"19462": 4202, "20494": 30151, "12308": 4771, "13334": 17669, "18970": 8179, "2080": 29862, "56": 29408, "7738": 28937, "20545": 10073, "2625": 12462, "10308": 9562, "6214": 6676, "5202": 7194, "22121": 16494, "4719": 25507, "9331": 1896, "20087": 5231, "5244": 29692, "7806": 12737, "3719": 9823, "653": 32432, "18576": 575, "26273": 29122, "21173": 27602, "9909": 5242, "19128": 8837, "3775": 11860, "18637": 23459, "3791": 24363, "723": 28909, "14553": 2260, "21736": 20515, "11499": 2190, "23787": 14548, "18160": 4948, "24820": 32168, "18169": 25685, "21243": 7422, "21253": 20170, "3846": 714, "3855": 32236, "20254": 5364, "18217": 1123, "3885": 11879, "5424": 15804, "18740": 27058, "18253": 23149, "25421": 1668, "23375": 15527, "1364": 14642, "19808": 10099, "11107": 29110, "1380": 21679, "12649": 20580, "14700": 19545, "10095": 30494, "18799": 659, "10096": 30899, "18801": 20577, "25459": 4146, "23418": 16620, "7034": 29168, "19839": 24775, "20352": 10215, "24449": 20059, "22402": 20998, "906": 1437, "3979": 26682, "22924": 23065, "26002": 6650, "23445": 18699, "1445": 9200, "5541": 26205, "23461": 31529, "24997": 25410, "2473": 13845, "6059": 19110, "19886": 18872, "20407": 22217, "8632": 32025, "19896": 17358, "18871": 26602, "11203": 4404, "967": 30242, "32199": 28775, "5082": 20398, "20954": 1204, "1500": 7321, "21980": 8073, "23523": 22267, "15347": 30177, "28662": 28146}, "deg": {"19462": 51, "20494": 4, "12308": 72, "13334": 8, "18970": 2, "2080": 0, "56": 54, "7738": 4, "20545": 3, "2625": 16, "10308": 77, "6214": 54, "5202": 98, "22121": 7, "4719": 172, "9331": 43, "20087": 6, "5244": 5, "7806": 44, "3719": 0, "653": 9, "18576": 7, "26273": 3, "21173": 34, "9909": 48, "19128": 64, "3775": 0, "18637": 71, "3791": 0, "723": 23, "14553": 25, "21736": 10, "11499": 71, "23787": 11, "18160": 78, "24820": 4, "18169": 18, "21243": 4, "21253": 15, "3846": 0, "3855": 0, "20254": 8, "18217": 144, "3885": 0, "5424": 59, "18740": 66, "18253": 34, "25421": 4, "23375": 15, "1364": 124, "19808": 5, "11107": 62, "1380": 5, "12649": 4, "14700": 30, "10095": 17, "18799": 4, "10096": 46, "18801": 23, "25459": 3, "23418": 6, "7034": 84, "19839": 9, "20352": 7, "24449": 11, "22402": 4, "906": 5, "3979": 0, "22924": 13, "26002": 3, "23445": 5, "1445": 5, "5541": 14, "23461": 4, "24997": 1, "2473": 42, "6059": 44, "19886": 3, "20407": 3, "8632": 10, "19896": 4, "18871": 59, "11203": 107, "967": 35, "32199": 0, "5082": 202, "20954": 7, "1500": 3, "21980": 8, "23523": 4, "15347": 95, "28662": 1}, "name": {"19462": "C0236733", "20494": "Lacrimation increased", "12308": "NHP2", "13334": "SDHAF2", "18970": "C1847319", "2080": "CIDm00003373", "56": "Hypotension", "7738": "HTR6", "20545": "Aphonia", "2625": "C0684276", "10308": "SDHB", "6214": "NOP10", "5202": "TERT", "22121": "C1865916", "4719": "PIK3CA", "9331": "WRAP53", "20087": "C3495676", "5244": "CCKBR", "7806": "MLH1", "3719": "CIDm00157429", "653": "C0035412", "18576": "C4020958", "26273": "C4022024", "21173": "Nail dystrophy", "9909": "GCK", "19128": "TERC", "3775": "CIDm00315411", "18637": "INS", "3791": "CIDm00455658", "723": "Drug hypersensitivity", "14553": "COL17A1", "21736": "GRIA1", "11499": "KCNJ11", "23787": "ADORA1", "18160": "C0236736", "24820": "C1856904", "18169": "DICER1", "21243": "C4023400", "21253": "Abnormal pigmentation", "3846": "CIDm05281007", "3855": "CIDm05359596", "20254": "C4280616", "18217": "AKT1", "3885": "CIDm06326970", "5424": "SDHC", "18740": "ABCC8", "18253": "SEC23B", "25421": "Interstitial pneumonia", "23375": "Leukoplakia oral", "1364": "Affective disorder", "19808": "C1856953", "11107": "PARN", "1380": "Ventricular dysfunction", "12649": "KLLN", "14700": "LAMC2", "10095": "KRT6A", "18799": "C1856954", "10096": "PDX1", "18801": "PLAGL1", "25459": "C1654921", "23418": "C3279601", "7034": "DKC1", "19839": "C0018553", "20352": "Vocal cord paralysis", "24449": "C0033941", "22402": "C0007279", "906": "Panic disorder", "3979": "CIDm11020241", "22924": "C1368816", "26002": "C1859523", "23445": "C0268374", "1445": "Large intestine polyp", "5541": "ADORA2A", "23461": "C1969879", "24997": "PAND1", "2473": "Withdrawal syndrome", "6059": "MSH6", "19886": "C1854337", "20407": "Neurofibromatosis", "8632": "AGGF1", "19896": "C4025896", "18871": "RTEL1", "11203": "SDHD", "967": "C0025149", "32199": "PAND2", "5082": "PTEN", "20954": "Ketonuria", "1500": "Venous insufficiency", "21980": "C0342276", "23523": "C4021849", "15347": "TINF2", "28662": "PAND3"}, "kind": {"19462": 0, "20494": 0, "12308": 1, "13334": 1, "18970": 0, "2080": 2, "56": 0, "7738": 1, "20545": 0, "2625": 0, "10308": 1, "6214": 1, "5202": 1, "22121": 0, "4719": 1, "9331": 1, "20087": 0, "5244": 1, "7806": 1, "3719": 2, "653": 0, "18576": 0, "26273": 0, "21173": 0, "9909": 1, "19128": 1, "3775": 2, "18637": 1, "3791": 2, "723": 0, "14553": 1, "21736": 1, "11499": 1, "23787": 1, "18160": 0, "24820": 0, "18169": 1, "21243": 0, "21253": 0, "3846": 2, "3855": 2, "20254": 0, "18217": 1, "3885": 2, "5424": 1, "18740": 1, "18253": 1, "25421": 0, "23375": 0, "1364": 0, "19808": 0, "11107": 1, "1380": 0, "12649": 1, "14700": 1, "10095": 1, "18799": 0, "10096": 1, "18801": 1, "25459": 0, "23418": 0, "7034": 1, "19839": 0, "20352": 0, "24449": 0, "22402": 0, "906": 0, "3979": 2, "22924": 0, "26002": 0, "23445": 0, "1445": 0, "5541": 1, "23461": 0, "24997": 1, "2473": 0, "6059": 1, "19886": 0, "20407": 0, "8632": 1, "19896": 0, "18871": 1, "11203": 1, "967": 0, "32199": 1, "5082": 1, "20954": 0, "1500": 0, "21980": 0, "23523": 0, "15347": 1, "28662": 1}, "stats": {"train": 91574, "nodes": 32953}};
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const fmt = x => x.toLocaleString("vi-VN");
+const st = { ex: 0, sel: null, ans: false, names: false };
+
+$("facts").innerHTML = `<span><b>${fmt(D.stats.nodes)}</b> nút</span><span><b>${fmt(D.stats.train)}</b> cạnh loại 4 trong train</span><span><b>3</b> loại cạnh</span>`;
+D.ex.forEach((e, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = `Câu ${i + 1}`;
+  b.onclick = () => { Object.assign(st, { ex: i, sel: null, ans: false }); draw(); };
+  $("tabs").append(b);
+});
+$("btn-ans").onclick = () => { st.ans = !st.ans; draw(); };
+$("btn-name").onclick = () => { st.names = !st.names; draw(); };
+
+const label = id => st.names ? D.name[id] : "#" + D.num[id];
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
+
+function draw() {
+  const e = D.ex[st.ex];
+  [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", i === st.ex));
+  $("btn-ans").textContent = st.ans ? "Giấu đáp án" : "Lật đáp án";
+  $("btn-name").setAttribute("aria-pressed", st.names);
+  $("lg-test").hidden = !st.ans;
+
+  const shownCands = e.cands.filter((c, i) => i < 8 || st.ans);
+  const B = [...new Set(e.paths.map(p => p[1]))];
+  const drugs = [...new Set(e.drugs.flat().filter(x => D.kind[x] === 2))];
+  const cols = [[e.h], e.A, B.concat(drugs), shownCands.map(c => c.id)];
+  const rowH = 24, top = 40, X = [150, 330, 520, 690];
+  const H = top + Math.max(...cols.map(c => c.length)) * rowH + (drugs.length ? 20 : 0) + 10;
+  const pos = {};
+  cols.forEach((col, ci) => {
+    const span = H - top - 10, k = col.length;
+    col.forEach((id, i) => {
+      const gap = ci === 2 && i >= B.length ? 20 : 0;  // tách nhóm nút loại khác
+      pos[id] = [X[ci], top + gap + (i + .5) * ((span - (ci === 2 && drugs.length ? 20 : 0)) / k)];
+    });
+  });
+
+  const svg = $("g"); svg.innerHTML = "";
+  svg.setAttribute("viewBox", `0 0 860 ${H}`);
+  svg.classList.toggle("reveal", st.names);
+  ["Nút hỏi", "Hàng xóm đã biết", "Nút cầu", "Ứng viên"].forEach((t, i) =>
+    el("text", { x: X[i], y: 18, "text-anchor": "middle", class: "colh" }, svg).textContent = t);
+
+  const sel = st.sel, selPaths = e.paths.filter(p => p[2] === sel);
+  const onEdge = new Set(selPaths.flatMap(p => [e.h + "-" + p[0], p[0] + "-" + p[1], p[1] + "-" + p[2]]));
+  const onNode = new Set(selPaths.flat().slice(0).filter((x, i) => i % 4 !== 3).concat(sel === null ? [] : [e.h]));
+  const line = (a, b, cls) => {
+    if (!pos[a] || !pos[b]) return;
+    const [x1, y1] = pos[a], [x2, y2] = pos[b], mx = (x1 + x2) / 2;
+    const on = onEdge.has(a + "-" + b);
+    el("path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,
+      class: `edge ${cls}${on ? " on" : sel !== null && cls === "t4" ? " dim" : ""}` }, svg);
+  };
+  const seen = new Set();
+  e.A.forEach(a => line(e.h, a, "t4"));
+  e.paths.filter(p => shownCands.some(c => c.id === p[2])).forEach(([a, b, c]) => {
+    for (const [u, v] of [[a, b], [b, c]]) if (!seen.has(u + "-" + v)) { seen.add(u + "-" + v); line(u, v, "t4"); }
+  });
+  e.drugs.forEach(([x, y]) => D.kind[x] === 2 ? line(x, y, "t5") : line(x, y, "t6"));
+  if (st.ans) line(e.h, e.t, "test");
+  // vẽ lại các cạnh đang chọn lên trên cùng
+  [...svg.querySelectorAll(".edge.on")].forEach(n => svg.append(n));
+
+  Object.entries(pos).forEach(([id, [x, y]]) => {
+    id = +id;
+    const isC = shownCands.some(c => c.id === id);
+    const cls = ["node", "k" + D.kind[id], id === e.h ? "q" : "", isC ? "cand" : "",
+      onNode.has(id) ? "on" : sel !== null && id !== e.h ? "dim" : "", st.ans && id === e.t ? "ans" : ""].join(" ");
+    const g = el("g", { class: cls }, svg);
+    el("circle", { cx: x, cy: y, r: 6 }, g);
+    const right = x === X[3];
+    const t = el("text", { x: right ? x + 11 : x - 11, y: y + 4, "text-anchor": right ? "start" : "end" }, g);
+    t.textContent = label(id);
+    el("title", {}, g).textContent = `#${D.num[id]}: ${fmt(D.deg[id])} cạnh loại 4`;
+    if (isC) g.onclick = () => { st.sel = st.sel === id ? null : id; draw(); };
+  });
+
+  $("qtitle").innerHTML = `Nút <span class="num">${label(e.h)}</span> nên nối với ai?`;
+  const max = Math.max(...e.cands.map(c => c.s));
+  $("list").innerHTML = "";
+  shownCands.forEach((c, i) => {
+    const r = document.createElement("button");
+    r.type = "button"; r.className = "row" + (st.sel === c.id ? " sel" : "");
+    const tags = (st.ans && c.id === e.t ? '<span class="tag ok">đáp án bị giấu</span>' : "")
+      + (st.ans && c.hidden ? '<span class="tag ok">cũng đúng (valid/test)</span>' : "")
+      + (c.n === 0 ? '<span class="tag mute">0 cầu</span>' : "");
+    r.innerHTML = `<span class="num small">${i < 8 ? i + 1 : "…"}</span>
+      <span class="who"><span class="num">${label(c.id)}</span>${tags}<div class="bar"><i style="width:${(100 * c.s / max).toFixed(1)}%"></i></div></span>
+      <span class="num small" style="text-align:right">${c.n} cầu</span>`;
+    r.onclick = () => { st.sel = st.sel === c.id ? null : c.id; draw(); };
+    $("list").append(r);
+  });
+
+  const c = e.cands.find(c => c.id === sel);
+  $("detail").innerHTML = !c ? "" : `<div class="small">Ứng viên <span class="num">${label(c.id)}</span>: ${c.n} cây cầu, ${fmt(D.deg[c.id])} cạnh loại 4. Ba cầu mạnh nhất chiếm ${Math.round(100 * c.share)}% số phiếu:</div>
+    <div class="paths">${selPaths.map(([a, b, x, w]) => `<div>${label(e.h)} → ${label(a)} → ${label(b)} → ${label(x)} · ${w.toPrecision(2)}</div>`).join("") || "<div>Không có cây cầu nào: nút này chưa có cạnh trong train.</div>"}</div>`;
+
+  const v = $("verdict");
+  v.hidden = !st.ans;
+  const good = e.rank <= 10;
+  v.className = "verdict " + (good ? "good" : "miss");
+  v.innerHTML = `Cạnh bị giấu: <span class="num">${label(e.h)} — ${label(e.t)}</span>. Phiếu cầu xếp nó <b class="num">hạng ${fmt(e.rank)}</b> trên ${fmt(D.stats.nodes)} nút (đã bỏ các đáp án đúng khác).`
+    + (D.deg[e.t] === 0 ? " Nút này không có cạnh nào trong train, nên chỉ dùng số và cạnh thì không thể đoán ra. Đây là nhóm 4,6% câu hỏi \"bó tay\"." : "");
+}
+draw();
+</script>

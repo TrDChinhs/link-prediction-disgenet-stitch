@@ -1,0 +1,5 @@
+vong 1 (khong cay): MRR 0.3438 H@1 0.2786 H@10 0.4678
+[theo nut dap an] vong 1 nua B: MRR 0.3479 H@1 0.2820 H@10 0.4721
+[theo nut dap an] top 110 (dap an trong top 0.688) nua B: MRR 0.4378 H@1 0.3977 H@10 0.5117 (520 cay)
+[theo cau] vong 1 nua B: MRR 0.3434 H@1 0.2773 H@10 0.4667
+[theo cau] top 110 (dap an trong top 0.685) nua B: MRR 0.4391 H@1 0.3989 H@10 0.5161 (480 cay)

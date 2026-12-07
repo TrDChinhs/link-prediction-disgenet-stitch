@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyên tử nút</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Bố cục: hình nguyên tử bên trái, bảng điều khiển + kết quả bên phải; hẹp thì xếp chồng */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #16202a; --muted: #5a6876; --line: #c7d0d9;
+  --accent: #d9820b; --accent-soft: #fbe9cf; --vote: #2b67b3; --red: #d0453a; --yellow: #d4a300; --ok: #1e7a4c; --ok-soft: #dff2e7;
+  --f-text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f141a; --surface: #161d25; --ink: #e2e8ee; --muted: #94a2b1; --line: #2d3946;
+  --accent: #f2a93b; --accent-soft: #3a2c14; --vote: #6ea8ff; --red: #ff7a6e; --yellow: #f2cc4b; --ok: #5ccf92; --ok-soft: #173426; color-scheme: dark } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-text); }
+main { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; display: grid; gap: 14px; }
+h1 { font-size: 1.6rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0; }
+p { margin: 0; }
+.muted, .small { color: var(--muted); } .small { font-size: .85rem; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; display: grid; gap: 12px; }
+svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.ring { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
+.edge { stroke: var(--muted); stroke-opacity: .45; stroke-width: 1.3; }
+.edge.dim { stroke-opacity: .1; }
+/* cầu q → a → b → c: xanh = q–a, đỏ = a–b (bạn của a), vàng = b–c (bạn của b) */
+.edge.s1 { stroke-opacity: 1; } .edge.s2 { stroke-opacity: .85; } .edge.s3 { stroke-opacity: .45; } .edge.s1, .s1 { stroke: var(--vote); color: var(--vote); }
+.edge.s2, .s2 { stroke: var(--red); color: var(--red); } .edge.s3, .s3 { stroke: var(--yellow); color: var(--yellow); }
+.edge.nb { stroke: var(--accent); stroke-opacity: .9; } .edge.far { stroke-opacity: .8; } .edge.off { stroke-opacity: .04; }
+.edge.hid { stroke: var(--ok); stroke-opacity: 1; stroke-dasharray: 7 5; stroke-width: 2.5; }
+.nd { cursor: pointer; }
+.nd circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.nd text { font: 500 11px var(--f-num); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.nd:hover circle { stroke-width: 3; }
+.nd.dim { opacity: .3; }
+svg.big .nd text { font-size: 9px; }
+.elab { font: 500 10px var(--f-num); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.nd.x circle { stroke: var(--ok); stroke-width: 3.5; }
+.nd.c circle { stroke: var(--accent); stroke-width: 3.5; }
+.nd.look circle { fill: var(--accent-soft); }
+.nd.q circle { fill: var(--ink); } .nd.q text { fill: var(--bg); }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; }
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.step { font-weight: 500; padding: 8px 12px; border-radius: 6px; background: var(--accent-soft); }
+.note { padding: 8px 12px; border-radius: 6px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: .9rem; }
+.note.ok { border-color: var(--ok); background: var(--ok-soft); }
+table { border-collapse: collapse; width: 100%; min-width: 600px; table-layout: fixed; font-size: .85rem; }
+th, td { padding: 7px 8px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sub { font-size: .68rem; font-weight: 400; }
+thead th { border-bottom: 2px solid var(--line); white-space: normal; line-height: 1.25; vertical-align: bottom; }
+th { font-size: .75rem; font-weight: 500; color: var(--muted); }
+td { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+th.l, td.l { text-align: left; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--bg); }
+tr.sel { background: var(--accent-soft) !important; }
+tr.x td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
+.vote { display: flex; align-items: center; gap: 8px; }
+.vote .num { width: 3.6em; text-align: right; flex: none; }
+.track { flex: 1; height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+.bar { display: block; height: 100%; border-radius: 4px; background: var(--vote); }
+tr.x .bar { background: var(--ok); }
+.tag { font: .7rem var(--f-text); color: var(--ok); border: 1px solid currentColor; border-radius: 9px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+.paths { display: grid; gap: 3px; font-family: var(--f-num); font-size: .85rem; }
+.eq { font-family: var(--f-num); font-size: .85rem; background: var(--bg); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header style="display:grid;gap:4px">
+    <h1 id="h1">Nguyên tử</h1>
+    <p class="muted"><span class="M"></span> nút thật cắt từ DisGeNET, chỉ còn số thứ tự và cạnh. Vòng xếp theo số cạnh: nút nhiều cạnh nhất (#1) ở giữa, càng ra ngoài càng ít cạnh. Bấm nút thứ nhất làm câu hỏi, nút thứ hai làm nút giấu: nếu hai nút có cạnh, cạnh đó bị gỡ và phiếu cầu thử tìm lại nó. Hạng ở đây tính trên <span class="M"></span> nút, không phải MRR của đồ án.</p>
+  </header>
+
+  <div class="work">
+    <section class="panel">
+      <div class="btns">
+        <button id="b-ex" type="button">Ví dụ (câu hỏi test thật)</button>
+        <button id="b-reset" type="button">Chọn lại</button>
+        <button id="b-walk" type="button" aria-pressed="false" title="Sau khi có câu hỏi: nút bấm thứ 1 ra cạnh xanh, thứ 2 (hàng xóm của nút trước) ra đỏ, thứ 3 ra vàng">Tự đi từng bước</button>
+      </div>
+      <svg id="g" viewBox="-375 -375 750 750" role="img" aria-label="các nút xếp thành vòng"></svg>
+      <p class="small" id="look">Bấm vào một hình tròn để xem số của nó.</p>
+    </section>
+
+    <section class="panel">
+      <div class="step" id="step"></div>
+      <div id="status"></div>
+      <div id="result" hidden style="display:grid;gap:10px">
+        <h2>Bảng dự đoán</h2>
+        <p class="small">Ứng viên: mọi nút ở phía bên kia (cùng loại với nút giấu) chưa nối với nút hỏi. Bấm một dòng để xem các đường 3 bước (cây cầu) tới nó.</p>
+        <div class="btns" role="group" aria-label="Xếp hạng theo"><span class="small" style="align-self:center">Xếp hạng theo:</span>
+          <button type="button" data-by="s" aria-pressed="true">Phiếu</button><button type="button" data-by="p" aria-pressed="false">Ô nhớ</button><button type="button" data-by="t" aria-pressed="false">Tổng</button></div>
+        <div style="overflow-x:auto"><table>
+          <colgroup><col style="width:7%"><col style="width:14%"><col style="width:7%"><col style="width:8%"><col style="width:15%"><col style="width:15%"><col style="width:14%"><col style="width:10%"><col style="width:10%"></colgroup>
+          <thead><tr><th>Hạng</th><th class="l">Nút</th><th>Số cạnh</th><th>Số đường<br><span class="sub">(3 bước)</span></th><th class="l">Phiếu<br><span class="sub">(cầu × độ giống)</span></th><th class="l">Ô nhớ<br><span class="sub">(máy học)</span></th><th class="l">Tổng<br><span class="sub">(vòng 1)</span></th><th>Phía ứng viên<br><span class="sub">(cos max)</span></th><th>Phía nút hỏi<br><span class="sub">(cos max)</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div id="paths"></div>
+      </div>
+      <h2>Cách chấm</h2>
+      <div class="eq">phiếu 1 cầu = k · giống(b) / bậc(b)<sup>γ</sup> / (E + đệm)<br>giống(b) = e<sup>2 · cos(thẻ b, thẻ nút hỏi)</sup> ÷ trung bình của mọi b<br>E = n · ((bậc(a) − 1)/n)<sup>α</sup> · (bậc(c)/n)<sup>β</sup></div>
+      <p class="small">Cầu: nút hỏi → a → b → c. Nút giữa b cùng loại với nút hỏi; b càng giống nút hỏi thì cầu đi qua nó càng nặng. Bậc = số cạnh của nút trong mảnh này (sau khi giấu). E là số cầu "tình cờ cũng có" giữa a và c; n là số nút cùng phía với nút hỏi; k chỉ giữ thang điểm. Hệ số như bản chốt (máy dò trên dữ liệu giấu): α 1,13 · β 0,58 · γ 0,65 · đệm 0,076.</p>
+      <div class="eq">ô nhớ = thẻ(nút hỏi) · thẻ(ứng viên), đổi ra % trong các ứng viên<br>tổng = log(ô nhớ) + 1,62 · log(tỉ lệ phiếu) − 0,056 · log(bậc + 1)</div>
+      <p class="small">Ô nhớ: mỗi nút một thẻ 16 số, lúc đầu ngẫu nhiên. Mỗi lần chọn câu hỏi, trang học lại 300 vòng trên đồ thị <b>đã giấu cạnh</b>: cạnh có thật thì kéo hai thẻ lại gần, nút khác phía thì đẩy ra xa. Cos trong phiếu và hai cột "phía" đều lấy từ các thẻ này. Tổng là điểm vòng 1; trừ theo bậc để bớt thiên vị nút quá phổ biến.</p>
+      <div class="eq">phía ứng viên = max cos(thẻ nút hỏi, thẻ u), u đã nối với ứng viên<br>phía nút hỏi = max cos(thẻ ứng viên, thẻ u), u đã nối với nút hỏi</div>
+      <p class="small">Hai cột này là đặc trưng "hai phía" mà vòng 2 (LightGBM, 33 đặc trưng) dùng để xếp lại. Trang không chạy vòng 2: giám khảo học trên toàn bộ dữ liệu, không học lại được trên <span class="M"></span> nút. Đây là bản thu nhỏ để minh họa (thẻ 16 số học riêng rồi ghép), không phải ComplEx 256 học chung với phiếu của đồ án, nên hạng ở đây không trùng số của đồ án.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+const D = {"nodes": [{"id": 1, "x": 0.0, "y": 0.0, "ring": 0}, {"id": 2, "x": 44.6, "y": -107.8, "ring": 1}, {"id": 3, "x": 107.8, "y": -44.6, "ring": 1}, {"id": 4, "x": 107.8, "y": 44.6, "ring": 1}, {"id": 5, "x": 44.6, "y": 107.8, "ring": 1}, {"id": 6, "x": -44.6, "y": 107.8, "ring": 1}, {"id": 7, "x": -107.8, "y": 44.6, "ring": 1}, {"id": 8, "x": -107.8, "y": -44.6, "ring": 1}, {"id": 9, "x": -44.6, "y": -107.8, "ring": 1}, {"id": 10, "x": 45.5, "y": -228.8, "ring": 2}, {"id": 11, "x": 129.6, "y": -194.0, "ring": 2}, {"id": 12, "x": 194.0, "y": -129.6, "ring": 2}, {"id": 13, "x": 228.8, "y": -45.5, "ring": 2}, {"id": 14, "x": 228.8, "y": 45.5, "ring": 2}, {"id": 15, "x": 194.0, "y": 129.6, "ring": 2}, {"id": 16, "x": 129.6, "y": 194.0, "ring": 2}, {"id": 17, "x": 45.5, "y": 228.8, "ring": 2}, {"id": 18, "x": -45.5, "y": 228.8, "ring": 2}, {"id": 19, "x": -129.6, "y": 194.0, "ring": 2}, {"id": 20, "x": -194.0, "y": 129.6, "ring": 2}, {"id": 21, "x": -228.8, "y": 45.5, "ring": 2}, {"id": 22, "x": -228.8, "y": -45.5, "ring": 2}, {"id": 23, "x": -194.0, "y": -129.6, "ring": 2}, {"id": 24, "x": -129.6, "y": -194.0, "ring": 2}, {"id": 25, "x": -45.5, "y": -228.8, "ring": 2}, {"id": 26, "x": 43.9, "y": -347.2, "ring": 3}, {"id": 27, "x": 128.8, "y": -325.4, "ring": 3}, {"id": 28, "x": 205.7, "y": -283.2, "ring": 3}, {"id": 29, "x": 269.7, "y": -223.1, "ring": 3}, {"id": 30, "x": 316.7, "y": -149.0, "ring": 3}, {"id": 31, "x": 343.8, "y": -65.6, "ring": 3}, {"id": 32, "x": 349.3, "y": 22.0, "ring": 3}, {"id": 33, "x": 332.9, "y": 108.2, "ring": 3}, {"id": 34, "x": 295.5, "y": 187.5, "ring": 3}, {"id": 35, "x": 239.6, "y": 255.1, "ring": 3}, {"id": 36, "x": 168.6, "y": 306.7, "ring": 3}, {"id": 37, "x": 87.0, "y": 339.0, "ring": 3}, {"id": 38, "x": 0.0, "y": 350.0, "ring": 3}, {"id": 39, "x": -87.0, "y": 339.0, "ring": 3}, {"id": 40, "x": -168.6, "y": 306.7, "ring": 3}, {"id": 41, "x": -239.6, "y": 255.1, "ring": 3}, {"id": 42, "x": -295.5, "y": 187.5, "ring": 3}, {"id": 43, "x": -332.9, "y": 108.2, "ring": 3}, {"id": 44, "x": -349.3, "y": 22.0, "ring": 3}, {"id": 45, "x": -343.8, "y": -65.6, "ring": 3}, {"id": 46, "x": -316.7, "y": -149.0, "ring": 3}, {"id": 47, "x": -269.7, "y": -223.1, "ring": 3}, {"id": 48, "x": -205.7, "y": -283.2, "ring": 3}, {"id": 49, "x": -128.8, "y": -325.4, "ring": 3}, {"id": 50, "x": -43.9, "y": -347.2, "ring": 3}], "edges": [[1, 2], [1, 3], [1, 4], [1, 10], [1, 18], [1, 19], [1, 20], [1, 22], [1, 26], [1, 27], [1, 28], [1, 29], [1, 30], [1, 31], [1, 32], [1, 33], [1, 34], [1, 35], [1, 37], [1, 39], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 11], [2, 12], [2, 13], [2, 14], [2, 15], [2, 16], [2, 17], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 11], [3, 12], [3, 13], [3, 14], [3, 15], [3, 16], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 12], [4, 13], [4, 14], [4, 15], [4, 16], [4, 17], [5, 18], [5, 19], [5, 23], [5, 24], [5, 31], [5, 32], [5, 33], [5, 34], [5, 35], [5, 38], [5, 40], [5, 41], [5, 42], [5, 43], [5, 44], [5, 45], [5, 46], [6, 22], [6, 23], [6, 25], [6, 37], [6, 40], [6, 41], [6, 42], [6, 43], [6, 44], [6, 47], [6, 48], [6, 49], [6, 50], [7, 20], [7, 22], [7, 23], [7, 24], [7, 39], [7, 49], [8, 10], [8, 25], [8, 26], [8, 27], [8, 50], [9, 18], [9, 24], [9, 28], [9, 45], [9, 46], [11, 19], [11, 21], [12, 20], [12, 23], [12, 24], [13, 23], [13, 24], [13, 29], [14, 23], [14, 30], [15, 21], [15, 36], [16, 19], [16, 21], [17, 19], [17, 21], [17, 23], [17, 36]], "example": [16, 19], "tried": 5};
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 2) => x.toLocaleString("vi-VN", { maximumFractionDigits: d, minimumFractionDigits: d });
+const CFG = { alpha: 1.1345, beta: .58, gamma: .6532, dem: .076, p: 2, W: 1.624, c: .0557 };  // hệ số của bản chốt (giong.py, dem.py): máy dò trên dữ liệu giấu
+const st = { q: null, x: null, c: null, look: null, node: null, warn: "", walking: false, walk: [], by: "s" };  // by: xếp bảng theo phiếu (s) / ô nhớ (p) / tổng (t)  // node: nút đang xem riêng các cạnh; walk: các nút đã bấm khi tự đi từng bước
+const ADJ = new Map(D.nodes.map(n => [n.id, new Set()]));
+D.edges.forEach(([a, b]) => { ADJ.get(a).add(b); ADJ.get(b).add(a); });
+const key = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+
+// ---- phiếu cầu theo độ giống trên 50 nút (cùng công thức giong.py): cầu đi qua b càng giống nút hỏi (cos thẻ) thì càng nặng
+const cos = (a, b) => dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b) + 1e-12);
+function votes(q, x, cfg, CARD) {
+  const adj = new Map([...ADJ].map(([k, s]) => [k, new Set(s)]));
+  const hidden = adj.get(q).has(x);
+  if (hidden) { adj.get(q).delete(x); adj.get(x).delete(q); }
+  const deg = id => adj.get(id).size;
+  const side = new Map([[q, 0]]), queue = [q];  // tô 2 màu bằng số bước trên đồ thị gốc: biết "phía" (loại nút) mà không cần tên
+  while (queue.length) { const u = queue.shift(); for (const v of ADJ.get(u)) if (!side.has(v)) { side.set(v, 1 - side.get(u)); queue.push(v); } }
+  const n = D.nodes.filter(v => deg(v.id) > 0 && side.get(v.id) === 0).length;
+  const dist = new Map([[q, 0]]), qu = [q];  // số bước từ nút hỏi, sau khi giấu
+  while (qu.length) { const u = qu.shift(); for (const v of adj.get(u)) if (!dist.has(v)) { dist.set(v, dist.get(u) + 1); qu.push(v); } }
+  const ids = D.nodes.map(v => v.id);
+  const k = ids.reduce((s, i) => s + deg(i) ** 2, 0) / ids.reduce((s, i) => s + Math.max(deg(i), 1) ** -cfg.gamma * deg(i) ** 2, 0);
+  // hệ số giống của b: exp(p · cos), chia trung bình trên các b chạm tới được để giữ cỡ phiếu (như giong.py)
+  const B2 = new Set([...adj.get(q)].flatMap(a => [...adj.get(a)])), cb = new Map([...B2].map(b => [b, cos(CARD.get(b), CARD.get(q))]));
+  const mean = [...B2].reduce((t, b) => t + Math.exp(cfg.p * cb.get(b)), 0) / Math.max(B2.size, 1);
+  const paths = new Map();
+  for (const a of adj.get(q)) for (const b of adj.get(a)) {
+    if (b === q) continue;  // q → a → q → c chỉ tới hàng xóm sẵn có của q, không phải ứng viên
+    const sb = Math.exp(cfg.p * cb.get(b)) / mean;
+    for (const c of adj.get(b)) {
+      if (c === q || adj.get(q).has(c)) continue;
+      const E = n * ((deg(a) - 1) / n) ** cfg.alpha * (deg(c) / n) ** cfg.beta;
+      const v = k * sb * Math.max(deg(b), 1) ** -cfg.gamma / Math.max(E + cfg.dem, 1e-9);
+      if (!paths.has(c)) paths.set(c, []);
+      paths.get(c).push({ a, b, c, v, E, sb, cb: cb.get(b), da: deg(a), db: deg(b) });
+    }
+  }
+  // hai phía (đặc trưng vòng 2): phía ứng viên = nút đã nối với c giống nút hỏi nhất; phía nút hỏi = nút đã nối với q giống c nhất
+  const maxCos = (nb, ref) => nb.size ? Math.max(...[...nb].map(u => cos(CARD.get(u), ref))) : null;
+  const cands = ids.filter(c => side.get(c) === 1 && !adj.get(q).has(c)).map(c => {  // cùng phía với nút hỏi thì không thể nối (vd bệnh–bệnh)
+    const p = (paths.get(c) || []).sort((u, w) => w.v - u.v);
+    return { id: c, deg: deg(c), n: p.length, s: p.reduce((t, z) => t + z.v, 0), paths: p,
+      hc: maxCos(adj.get(c), CARD.get(q)), hq: maxCos(adj.get(q), CARD.get(c)) };
+  }).sort((u, w) => w.s - u.s || u.id - w.id);
+  return { hidden, cands, n, k, dist };
+}
+
+// ---- vẽ
+const svg = $("g"), NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
+const P = new Map(D.nodes.map(n => [n.id, n]));
+[...new Set(D.nodes.map(n => Math.hypot(n.x, n.y)))].filter(r => r > 1).forEach(r => el("circle", { class: "ring", r }));
+const gE = el("g", {}), gL = el("g", {}), gN = el("g", {});  // cạnh, số trên cạnh, nút
+const M = D.nodes.length;
+document.title = $("h1").textContent = `Nguyên tử ${M} nút`;
+document.querySelectorAll(".M").forEach(e => e.textContent = M);
+if (M > 60) svg.classList.add("big");
+const EDGE = new Map(D.edges.map(([a, b]) => [key(a, b), el("line", { class: "edge", x1: P.get(a).x, y1: P.get(a).y, x2: P.get(b).x, y2: P.get(b).y }, gE)]));
+const NODE = new Map(D.nodes.map(n => {
+  const g = el("g", { class: "nd", tabindex: 0, role: "button", "aria-label": "nút " + n.id }, gN);
+  el("circle", { cx: n.x, cy: n.y, r: n.ring === 0 ? 17 : M > 60 ? 11 : 13 }, g);
+  const t = el("text", { x: n.x, y: n.y + (M > 60 ? 3 : 4) }, g); t.textContent = n.id;
+  g.onclick = () => clickNode(n.id);
+  g.onkeydown = e => { if (e.key === "Enter") clickNode(n.id); };
+  return [n.id, g];
+}));
+
+let R = null;
+// chỉ nhận cặp hợp lệ: nút hỏi còn cạnh khác sau khi giấu; nút thứ hai phải ở phía bên kia (cùng phía thì không bao giờ nối, vd bệnh–bệnh)
+const SIDE = new Map([[1, 0]]), sq = [1];
+while (sq.length) { const u = sq.shift(); for (const v of ADJ.get(u)) if (!SIDE.has(v)) { SIDE.set(v, 1 - SIDE.get(u)); sq.push(v); } }
+const canAsk = id => ADJ.get(id).size >= 2;
+const canHide = id => SIDE.get(id) !== SIDE.get(st.q);
+function clickNode(id) {
+  st.look = id; st.warn = "";
+  if (st.q === null) {
+    st.node = id;
+    if (canAsk(id)) st.q = id;
+    else st.warn = `Nút #${id} chỉ có ${ADJ.get(id).size} cạnh: giấu đi thì không còn gì để dò. Chọn nút khác.`;
+  } else if (st.x === null) {
+    if (id === st.q) st.q = st.node = null;  // bấm lại nút hỏi = bỏ chọn
+    else if (canHide(id)) { st.x = id; st.node = null; }
+    else st.warn = `#${id} cùng phía (cùng loại) với #${st.q}, mà hai nút cùng loại không bao giờ nối nhau. Chọn một nút sáng.`;
+  } else if (st.walking) {  // bấm lại nút cuối = lùi 1 bước; hàng xóm của nút cuối = đi tiếp (tối đa 3); nút khác = đi lại từ đầu
+    const w = st.walk, last = w[w.length - 1];
+    st.walk = last === id ? w.slice(0, -1) : w.length && w.length < 3 && ADJ.get(last).has(id) ? [...w, id] : [id];
+    st.c = null;
+  } else st.node = st.node === id ? null : id;  // đã có câu hỏi: bấm nút = xem riêng cạnh của nó, bấm lại = quay về
+  run();
+}
+// ---- ô nhớ: thẻ nhỏ học ngay trên trang (softmax trên các nút khác phía, Adam), hạt giống cố định nên lần nào cũng ra như nhau
+const dot = (a, b) => a.reduce((t, z, d) => t + z * b[d], 0);
+function learn(q, x, dim = 16, epochs = 300, lr = .05, reg = 1e-3) {
+  let s = 12345; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647 - .5;
+  const ids = D.nodes.map(v => v.id), ix = new Map(ids.map((id, i) => [id, i])), N = ids.length;
+  const E = ids.map(() => Array.from({ length: dim }, () => rnd() * .2));
+  const nb = ids.map(id => [...ADJ.get(id)].filter(v => !(id === q && v === x || id === x && v === q)).map(v => ix.get(v)));  // cạnh giấu không được học
+  const other = ids.map(id => ids.filter(v => SIDE.get(v) !== SIDE.get(id)).map(v => ix.get(v)));
+  const M1 = E.map(r => r.map(() => 0)), M2 = E.map(r => r.map(() => 0));
+  for (let t = 1; t <= epochs; t++) {
+    const G = E.map(r => r.map(z => reg * z));
+    for (let u = 0; u < N; u++) {
+      if (!nb[u].length) continue;
+      const O = other[u], sc = O.map(j => dot(E[u], E[j])), mx = Math.max(...sc);
+      const ex = sc.map(z => Math.exp(z - mx)), Z = ex.reduce((a, b) => a + b), tg = new Set(nb[u]);
+      O.forEach((j, k) => {  // đoán đúng hàng xóm thật thì kéo thẻ lại gần, đoán nhầm nút khác thì đẩy ra
+        const g = ex[k] / Z - (tg.has(j) ? 1 / nb[u].length : 0);
+        for (let d = 0; d < dim; d++) { G[u][d] += g * E[j][d]; G[j][d] += g * E[u][d]; }
+      });
+    }
+    for (let i = 0; i < N; i++) for (let d = 0; d < dim; d++) {
+      const g = G[i][d]; M1[i][d] = .9 * M1[i][d] + .1 * g; M2[i][d] = .999 * M2[i][d] + .001 * g * g;
+      E[i][d] -= lr * (M1[i][d] / (1 - .9 ** t)) / (Math.sqrt(M2[i][d] / (1 - .999 ** t)) + 1e-8);
+    }
+  }
+  return new Map(ids.map((id, i) => [id, E[i]]));
+}
+function addMemory(R, E) {  // p = % ô nhớ trong các ứng viên; t = điểm vòng 1 của bản chốt (học riêng rồi ghép)
+  const c = R.cands, S = c.reduce((t, z) => t + z.s, 0) + 1e-12;
+  const lm = c.map(z => dot(E.get(st.q), E.get(z.id))), mx = Math.max(...lm), lse = mx + Math.log(lm.reduce((s, z) => s + Math.exp(z - mx), 0));
+  c.forEach((z, i) => { z.p = Math.exp(lm[i] - lse); z.t = lm[i] - lse + CFG.W * Math.log(z.s / S + 1e-6) - CFG.c * Math.log(z.deg + 1); });
+  for (const k of ["s", "p", "t"]) c.forEach(z => z["r" + k] = 1 + c.filter(o => o[k] > z[k]).length);
+}
+function run() {
+  const k = st.q + "-" + st.x;
+  if (st.q === null || st.x === null) R = null;
+  else if (!R || R.key !== k) {  // chỉ học lại khi đổi câu hỏi; thẻ học trước vì phiếu cần cos giữa các thẻ
+    const t0 = performance.now(), E = learn(st.q, st.x);
+    R = votes(st.q, st.x, CFG, E); R.key = k; addMemory(R, E); R.ms = performance.now() - t0;
+  }
+  if (R && !R.cands.some(c => c.id === st.c)) st.c = null;
+  draw();
+}
+
+// 3 chế độ vẽ: xem riêng 1 nút (cam) · đường tới 1 ứng viên (3 màu + số "dòng nước") · lan ra từ nút hỏi (3 màu theo số bước)
+function draw() {
+  const c = R && R.cands.find(z => z.id === st.c);
+  const W = R && st.walking && st.walk.length ? st.walk : null, N = W ? null : st.node, pc = N === null && !W ? c : null;
+  const wc = new Map();  // tự đi: cạnh của nút bấm thứ i tô màu thứ i; cạnh nối 2 nút liền nhau lấy màu nút bấm trước
+  if (W) [...W].reverse().forEach((id, i) => ADJ.get(id).forEach(v => wc.set(key(id, v), "s" + (W.length - i))));
+  const flow = new Map(), role = new Map(), hop = new Map();  // hop: màu cạnh theo số bước từ nút hỏi, đổi theo từng đề
+  if (R) for (const k of EDGE.keys()) {
+    const [u, v] = k.split("-").map(Number), du = R.dist.get(u), dv = R.dist.get(v);
+    if (du !== undefined && dv !== undefined && Math.min(du, dv) < 3) hop.set(k, "s" + (Math.min(du, dv) + 1));
+  }
+  // xem nút: số trên cạnh của nút đó = phiếu chảy tới ứng viên đang chọn trong bảng, chưa chọn thì cộng cho mọi ứng viên
+  const TP = pc ? pc.paths : R && (N !== null || W) ? (c ? c.paths : R.cands.flatMap(z => z.paths)) : null, F = N !== null ? [N] : W || [];
+  if (TP) for (const p of TP) [[key(st.q, p.a), "s1"], [key(p.a, p.b), "s2"], [key(p.b, p.c), "s3"]].forEach(([k, r]) => {
+    if (pc) role.set(k, r);
+    flow.set(k, (flow.get(k) || 0) + p.v);  // phiếu chảy qua cạnh = tổng phiếu các đường đi qua nó
+  });
+  if (!pc && N === null && !W) hop.forEach((r, k) => role.set(k, r));
+  const lit = W ? new Set([...W.flatMap(id => [id, ...ADJ.get(id)]), st.q, st.x]) : N !== null ? new Set([N, ...ADJ.get(N), st.q, st.x]) : new Set([st.q, st.x, st.c, ...(pc ? pc.paths.flatMap(p => [p.a, p.b]) : [])]);
+  gL.replaceChildren();
+  for (const [k, e] of EDGE) {
+    const hid = R && R.hidden && k === key(st.q, st.x);
+    const mine = N !== null && k.split("-").map(Number).includes(N);
+    e.setAttribute("class", "edge" + (hid ? " hid" : W ? " " + (wc.get(k) || "off") : N !== null ? (mine ? (R ? " " + (hop.get(k) || "far") : " nb") : " off") : role.has(k) ? " " + role.get(k) : pc ? " dim" : ""));
+    const [u, v] = k.split("-").map(Number);
+    if (flow.has(k) && (pc || F.includes(u) || F.includes(v))) {
+      el("text", { class: "elab", x: (P.get(u).x + P.get(v).x) / 2, y: (P.get(u).y + P.get(v).y) / 2 + 3 }, gL).textContent = fmt(flow.get(k));
+    }
+  }
+  const z = e => ["hid", "s1", "nb", "s2"].findIndex(c => e.classList.contains(c));  // vẽ sau = nằm trên: nét đứt > xanh/cam > đỏ > vàng, xám
+  [...EDGE.values()].sort((a, b) => (z(a) < 0 ? 9 : z(a)) - (z(b) < 0 ? 9 : z(b))).reverse().forEach(e => gE.append(e));
+  for (const [id, g] of NODE) {
+    const cls = ["nd", id === st.q ? "q" : "", id === st.x ? "x" : "", id === st.c && id !== st.x ? "c" : "", id === st.look ? "look" : "",
+      (pc || N !== null || W) && !lit.has(id) || st.q === null && !canAsk(id) || st.q !== null && st.x === null && id !== st.q && !canHide(id) ? "dim" : ""];
+    g.setAttribute("class", cls.join(" "));
+  }
+  const L = st.look, tnote = TP && !pc ? (c
+    ? ` Số trên cạnh = phiếu chảy qua cạnh đó tới <b class="num">#${c.id}</b> (dòng đang chọn trong bảng); cạnh không có số = không có cầu nào tới #${c.id} đi qua. Bấm lại dòng để xem cho mọi ứng viên.`
+    : ` Số trên cạnh = phiếu cạnh đó góp cho <b>mọi ứng viên</b> cộng lại (cộng các cạnh xanh = tổng cột Phiếu). Cạnh không có số = cách #${st.q} quá 3 bước, hoặc chỉ dẫn tới nút đã nối sẵn với #${st.q}. Bấm một dòng trong bảng để xem riêng cho ứng viên đó.`) : "";
+  $("look").innerHTML = L === null ? "Bấm vào một hình tròn để xem số của nó." :
+    `Nút <b class="num">${L}</b> (vòng ${P.get(L).ring}): ${ADJ.get(L).size} cạnh, nối với <span class="num">${[...ADJ.get(L)].sort((a, b) => a - b).map(v => "#" + v).join(", ") || "không nút nào"}</span>.` +
+    (W ? ` Đường bạn đang đi: ${W.map((id, i) => `<b class="s${i + 1}">#${id}</b>`).join(" → ")}. Cạnh của nút bấm thứ 1 tô <b class="s1">xanh</b>, thứ 2 <b class="s2">đỏ</b>, thứ 3 <b class="s3">vàng</b>. ${W.length < 3 ? `Bấm một hàng xóm của #${W.at(-1)} để đi tiếp, bấm` : "Bấm"} lại #${W.at(-1)} để lùi một bước, bấm nút khác để đi lại từ đầu.`
+     : R && st.walking ? " Đang bật Tự đi từng bước: bấm một nút để bắt đầu, cạnh của nó ra màu xanh."
+     : N === L && R ?` #${L} cách nút hỏi #${st.q} ${R.dist.get(L) ?? "∞"} bước (sau khi giấu). Hình chỉ hiện ${ADJ.get(L).size} cạnh này, tô theo bước đi từ #${st.q}: <b class="s1">xanh</b> bước 1, <b class="s2">đỏ</b> bước 2, <b class="s3">vàng</b> bước 3, xám là xa hơn. Bấm lại nút để quay về.`
+     : N === L ? ` Hình đang chỉ hiện ${ADJ.get(L).size} cạnh này (màu cam).` : R ? " Bấm một nút trên hình để xem riêng các cạnh của nó." : "") + tnote;
+  $("step").textContent = st.q === null ? "Bước 1: bấm nút hỏi." : st.x === null ? `Nút hỏi #${st.q}. Bước 2: bấm nút thứ hai (một nút sáng, gần hay xa đều được; nối thẳng với #${st.q} thì cạnh bị giấu và được chấm).` :
+    `Câu hỏi: nút #${st.q} nên nối với nút nào? (${R.hidden ? "nút giấu" : "nút chọn"} #${st.x})`;
+  $("result").hidden = !R;
+  if (!R) { $("status").innerHTML = st.warn && `<div class="note">${st.warn}</div>`; return; }
+  const x = R.cands.find(z => z.id === st.x), by = st.by;
+  const ranks = `phiếu cầu <b>hạng ${x.rs}</b> (${x.n} đường 3 bước), ô nhớ <b>hạng ${x.rp}</b> (${fmt(100 * x.p, 1)}%), tổng <b>hạng ${x.rt}</b>, trên ${R.cands.length} ứng viên`;
+  $("status").innerHTML = (R.hidden
+    ? `<div class="note ok">Đã giấu cạnh <b class="num">#${st.q}–#${st.x}</b> (nét đứt). Xếp nút giấu: ${ranks}.</div>`
+    : `<div class="note">#${st.q} và #${st.x} <b>chưa có cạnh</b>, nên không có đáp án thật để chấm đúng sai. Xếp #${st.x}: ${ranks}. Hạng càng cao thì mô hình càng "nghi" hai nút này có liên quan.</div>`)
+    + `<p class="small">Ô nhớ vừa học 300 vòng trên đồ thị đã giấu cạnh, mất ${Math.round(R.ms)} ms.</p>`;
+  const list = [...R.cands].sort((u, w) => w[by] - u[by] || u.id - w.id), ix = list.indexOf(x);  // bảng: hạng 1 tới kết quả đúng; ngoài top 10 thì top 10 + 1 dòng kết quả
+  const shown = ix < 10 ? list.slice(0, ix + 1) : [...list.slice(0, 10), x];
+  const barOf = z => by === "t" ? Math.exp(z.t) : z[by], maxB = Math.max(...list.map(barOf), 1e-12);
+  const cell = (z, k, txt) => `<td class="l">${k !== by ? `<span class="num">${txt}</span>` : `<div class="vote"><span class="num">${txt}</span><span class="track"><span class="bar" style="width:${(100 * barOf(z) / maxB).toFixed(1)}%"></span></span></div>`}</td>`;
+  document.querySelectorAll("[data-by]").forEach(b => b.setAttribute("aria-pressed", b.dataset.by === by));
+  $("rows").innerHTML = shown.map(z => `<tr data-id="${z.id}" tabindex="0" class="${z.id === st.c ? "sel" : ""} ${z.id === st.x ? "x" : ""}">
+    <td>${z["r" + by]}</td><td class="l">#${z.id}${z.id === st.x ? `<span class="tag">${R.hidden ? "nút giấu" : "nút chọn"}</span>` : ""}</td><td>${z.deg}</td><td>${z.n}</td>
+    ${cell(z, "s", fmt(z.s))}${cell(z, "p", fmt(100 * z.p, 1) + "%")}${cell(z, "t", fmt(z.t))}<td>${z.hc === null ? "–" : fmt(z.hc)}</td><td>${fmt(z.hq)}</td></tr>`).join("");
+  for (const tr of $("rows").children) {
+    const pick = () => { const id = +tr.dataset.id; st.c = st.c === id ? null : id; st.look = id; st.node = null; st.walk = []; draw(); };  // bấm lại dòng = quay về
+    tr.onclick = pick; tr.onkeydown = e => { if (e.key === "Enter") pick(); };
+  }
+  const legend = `<b class="s1">xanh</b> #${st.q} → a, <b class="s2">đỏ</b> a → b (bạn của a), <b class="s3">vàng</b> b → c (bạn của b)`;
+  const top = c ? c.paths.slice(0, 10) : [];
+  $("paths").innerHTML = !c
+    ? `<p class="small">Hình đang tô theo số bước đi từ #${st.q}: ${legend}. Bấm một dòng trong bảng để chỉ xem các đường tới ứng viên đó.</p>`
+    : `<p class="small">Các đường 3 bước (cây cầu) tới <b class="num">#${c.id}</b> (${c.n} đường, tổng ${fmt(c.s)} phiếu${c.n > top.length ? `; liệt kê ${top.length} đường nhiều phiếu nhất, hình vẽ đủ cả ${c.n}` : ""}). Màu cạnh: ${legend}. Số trên cạnh = tổng phiếu chảy qua cạnh đó, nên cộng các cạnh cùng màu đều ra ${fmt(c.s)}. Bấm lại dòng để quay về.</p>
+    <div class="paths">${top.map(p => `<div>#${st.q} <b class="s1">→</b> #${p.a} <b class="s2">→</b> #${p.b} <b class="s3">→</b> #${p.c} : ${fmt(p.v)} phiếu <span class="small">(cos(#${p.b}, #${st.q}) ${fmt(p.cb)} → nhân ${fmt(p.sb)}; bậc a ${p.da}, bậc b ${p.db}, E ${fmt(p.E)})</span></div>`).join("")
+      || '<div class="small">Không có đường 3 bước nào tới nút này.</div>'}</div>`;
+}
+
+$("b-ex").onclick = () => { [st.q, st.x] = D.example; st.c = st.node = null; st.walk = []; st.look = st.x; run(); };
+$("b-reset").onclick = () => { Object.assign(st, { q: null, x: null, c: null, look: null, node: null, warn: "", walk: [] }); run(); };
+document.querySelectorAll("[data-by]").forEach(b => b.onclick = () => { st.by = b.dataset.by; draw(); });
+$("b-walk").onclick =e => { st.walking = !st.walking; e.currentTarget.setAttribute("aria-pressed", st.walking); st.walk = []; st.node = null; draw(); };
+$("b-ex").title = `Câu hỏi test thật. Đã thử ${D.tried} câu và giữ câu đầu tiên mà phiếu cầu (chưa nhân độ giống) xếp nút giấu trong top 3: không phải câu nào cũng được như vậy.`;
+run();
+</script>
+</body>
+</html>

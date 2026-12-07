@@ -1,0 +1,6 @@
+TEST cay mac dinh (500 cay, 31 la): MRR 0.3584 H@1 0.2968 H@10 0.4773 (500 cay)
+TEST cay da do (255 la)          : MRR 0.4153 H@1 0.3705 H@10 0.5000 (874 cay)
+da do - mac dinh: +0.0569, 95% bootstrap [+0.0546, +0.0592]; tot hon 5329 / te hon 1978
+BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529
+hoc tren nua valid theo nut dap an: TEST mac dinh 0.3534 | da do 0.3863 | tang +0.0329
+hoc tren nua valid theo cau: TEST mac dinh 0.3532 | da do 0.3817 | tang +0.0284

@@ -1,0 +1,14 @@
+# trong so, cache, goi nen: nang, de o goi tai rieng
+*.pt
+*.npz
+*.npy
+*.zip
+__pycache__/
+# ma nguon goc cua BGF: chua kiem tra giay phep
+BGF_original/
+giam_khao_our*.txt
+gom_*.txt
+gon*_*cot.txt
+# du lieu goc (lay tu repo BGF) va ban cat nho cua no: khong chia se lai, xem README de tai
+data/
+Test/dg*/

@@ -1,0 +1,1 @@
+{'pat': 200, 'lambdarank_truncation_level': 100, 'n_estimators': 6000}                                    nut B seed 0: MRR 0.4516 H@1 0.4189 H@10 0.5088 (2991 cay, 563 s) | lan 2 tot nhat seed 0 0.4516
