@@ -1,9 +1,0 @@
-test prf 0/26164 0s
-test prf 10000/26164 23s
-test prf 20000/26164 46s
-== TEST 1 lan khong_gpu_svd_de_giau+giau1+giau2+giau3 mu 0.1 (top 5 mu 0.1), 26164 cau: MRR 0.4607 H@1 0.4176 H@10 0.5403 | BGF 0.429/0.377/0.529 | vong 1 EASE MRR 0.3757 H@1 0.3176 H@10 0.4885
-   so voi ban nhe co GPU test MRR 0.4515 H@1 0.4052 H@10 0.5360: +0.0091 [+0.0072, +0.0112] | H@10 +0.0044 [+0.0015, +0.0073]
-   so voi ban nhe co GPU + luat test MRR 0.4573 H@1 0.4121 H@10 0.5392: +0.0034 [+0.0016, +0.0052] | H@10 +0.0011 [-0.0015, +0.0039]
-   so voi ban khong GPU 1 the gioi test MRR 0.4522 H@1 0.4103 H@10 0.5298: +0.0084 [+0.0069, +0.0099] | H@10 +0.0105 [+0.0079, +0.0130]
-   so voi ban co GPU 4 the gioi test MRR 0.4585 H@1 0.4134 H@10 0.5409: +0.0021 [+0.0002, +0.0041] | H@10 -0.0006 [-0.0033, +0.0020]
-   so voi ban chinh 10 the gioi + jac test MRR 0.4662 H@1 0.4241 H@10 0.5441: -0.0056 [-0.0073, -0.0036] | H@10 -0.0038 [-0.0065, -0.0011]

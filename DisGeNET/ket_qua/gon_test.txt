@@ -1,3 +1,0 @@
-valid nua B MRR 0.3806 H@1 0.3264 H@10 0.4821
-test 256: (26164, 100, 7), top 100 chua dap an 0.672, vong 1 MRR 0.3235 H@1 0.2571 H@10 0.4505
-TEST ban gon: MRR 0.3705 H@1 0.3146 H@10 0.4772 | vong 1 MRR 0.3235 H@1 0.2571 H@10 0.4505 | ban day du: MRR 0.3880 H@1 0.3341 H@10 0.4919 | BioGraphFusion: MRR 0.429 H@1 0.377 H@10 0.529

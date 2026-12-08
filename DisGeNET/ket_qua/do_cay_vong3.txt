@@ -1,5 +1,0 @@
-{'max_leaf_nodes': 255, 'random_state': 1}                   nut dap an B: MRR 0.3971 H@1 0.3466 H@10 0.4909 (450 cay, 41 s)
-{'max_leaf_nodes': 255, 'random_state': 2}                   nut dap an B: MRR 0.3922 H@1 0.3399 H@10 0.4895 (390 cay, 34 s)
-{'max_leaf_nodes': 511}                                      nut dap an B: MRR 0.3994 H@1 0.3509 H@10 0.4904 (255 cay, 34 s)
-{'max_leaf_nodes': 1023}                                     nut dap an B: MRR 0.3998 H@1 0.3502 H@10 0.4921 (154 cay, 34 s)
-{'max_leaf_nodes': 255, 'l2_regularization': 1.0}            nut dap an B: MRR 0.3770 H@1 0.3190 H@10 0.4837 (199 cay, 21 s)

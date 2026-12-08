@@ -1,0 +1,29 @@
+{
+ "dataset": "STITCH",
+ "data_dir": "../link_prediction/STITCH/data/Protein-Chemical/STITCH",
+ "stage1_knobs": {
+  "alpha": 0.8901612666233716,
+  "beta": 0.3286352574662513,
+  "offset": 0.9107977380572478,
+  "gamma": 0.9071236779549374,
+  "degree_penalty": 0.6180339887498948,
+  "vote_weight": 2.9106289652941366
+ },
+ "rules_k": null,
+ "judge2_uses_jaccard": false,
+ "same_top_mu0": 6,
+ "final_mu": 1.5,
+ "n_practice_worlds": 10,
+ "profile": {
+  "dim": 256,
+  "reg": 0.2,
+  "vote_weight": 1.0,
+  "epochs": 40,
+  "seed": 0
+ },
+ "reported_test": {
+  "MRR": 0.7149,
+  "H@1": 0.6681,
+  "H@10": 0.8048
+ }
+}

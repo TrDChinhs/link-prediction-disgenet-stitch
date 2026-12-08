@@ -1,2 +1,0 @@
-valid nua B MRR 0.3965 H@1 0.3451 H@10 0.4956
-TEST Our chot: MRR 0.3880 H@1 0.3341 H@10 0.4919 | ban cu MRR 0.3822 H@1 0.3294 H@10 0.4835 | hieu +0.0059 KTC 95% [+0.0047, +0.0070] | BioGraphFusion: MRR 0.429 H@1 0.377 H@10 0.529

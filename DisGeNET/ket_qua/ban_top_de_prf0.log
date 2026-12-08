@@ -1,3 +1,0 @@
-giau prf 0/18040 0s
-giau prf 10000/18040 10s
-ban_top prf giau_de_giau+giau1+giau2+giau3: (18040, 500, 4), TB [-0.      0.1092  0.22    0.0226]

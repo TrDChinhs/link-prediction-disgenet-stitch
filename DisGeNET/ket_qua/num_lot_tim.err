@@ -1,4 +1,0 @@
-D:\Đồ án\biomedical_kg\link_prediction\DisGeNET\thu_nghiem\num_lot.py:41: RuntimeWarning: Mean of empty slice
-  s /= s[np.unique(B.M[Mh.indices].indices)].mean()
-C:\Users\PV\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
-  ret = ret.dtype.type(ret / rcount)

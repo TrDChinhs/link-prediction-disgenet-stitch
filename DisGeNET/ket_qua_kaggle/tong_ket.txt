@@ -1,7 +1,0 @@
-CHON complex 128 reg 0.1 vong 93: valid MRR 0.3001 H@1 0.2352 H@10 0.4252 | test MRR 0.2881 H@1 0.2222 H@10 0.4172
-CHON complex 256 reg 0.2 vong 73: valid MRR 0.3064 H@1 0.2404 H@10 0.4339 | test MRR 0.2982 H@1 0.2318 H@10 0.4241
-CHON complex 64 reg 0.1 vong 100 (vong cuoi - con tang?): valid MRR 0.2759 H@1 0.2097 H@10 0.4048 | test MRR 0.2668 H@1 0.2016 H@10 0.3965
-CHON cp 128 reg 0.1 vong 94: valid MRR 0.2627 H@1 0.1958 H@10 0.3900 | test MRR 0.2563 H@1 0.1890 H@10 0.3835
-CHON distmult 128 reg 0.1 vong 99: valid MRR 0.2612 H@1 0.1965 H@10 0.3891 | test MRR 0.2516 H@1 0.1875 H@10 0.3775
-Moc (CPU, 30 vong): complex 64 valid 0.2552 test 0.2453 | cp 128 reg 0.1 valid 0.2527 test 0.2455
-VONG = 100 | tong 1.80 gio

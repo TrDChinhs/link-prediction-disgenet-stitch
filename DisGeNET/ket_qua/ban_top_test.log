@@ -1,4 +1,0 @@
-test prf 0/26164 0s
-test prf 10000/26164 12s
-test prf 20000/26164 23s
-== TEST 1 lan ban_top + diem vong truoc + ban cung top mu 0.2, 26164 cau: MRR 0.4515 H@1 0.4052 H@10 0.5360 | ban chot test MRR 0.4414 H@1 0.3947 H@10 0.5289 | so voi ban chot +0.0101 [+0.0088, +0.0115] | so voi vong 1 +0.1103 [+0.1066, +0.1140] | BGF 0.429/0.377/0.529

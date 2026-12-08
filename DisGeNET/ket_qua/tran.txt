@@ -1,2 +1,0 @@
-﻿valid: 52328 cau, MRR 0.3438 | dap an trong top K: K1 0.279  K10 0.468  K20 0.528  K50 0.610  K100 0.675  K200 0.738
-test: 26164 cau, MRR 0.3345 | dap an trong top K: K1 0.269  K10 0.461  K20 0.525  K50 0.608  K100 0.674  K200 0.739

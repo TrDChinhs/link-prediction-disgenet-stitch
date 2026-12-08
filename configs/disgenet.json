@@ -1,0 +1,32 @@
+{
+ "dataset": "DisGeNET",
+ "data_dir": "../link_prediction/DisGeNET/data/Disease-Gene/DisGeNet_cv",
+ "stage1_knobs": {
+  "alpha": 1.1345015478225018,
+  "beta": 0.579984418293056,
+  "offset": 0.07598900703727723,
+  "gamma": 0.6532209282503287,
+  "degree_penalty": 0.05572809000084123,
+  "vote_weight": 1.0827030227254255
+ },
+ "rules_k": [
+  5,
+  5
+ ],
+ "judge2_uses_jaccard": true,
+ "same_top_mu0": 0.2,
+ "final_mu": 0.1,
+ "n_practice_worlds": 10,
+ "profile": {
+  "dim": 256,
+  "reg": 0.2,
+  "vote_weight": 1.0,
+  "epochs": 40,
+  "seed": 0
+ },
+ "reported_test": {
+  "MRR": 0.4709,
+  "H@1": 0.4294,
+  "H@10": 0.5478
+ }
+}

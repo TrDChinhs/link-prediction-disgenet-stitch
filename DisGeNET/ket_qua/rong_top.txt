@@ -1,8 +1,0 @@
-
-valid 52328 cau; dap an trong top 50 / 100 / 200: 0.610 / 0.675 / 0.738
-[theo nut dap an] top  50 nua B: MRR 0.4276 H@1 0.3850 H@10 0.5074 (366 cay)
-[theo nut dap an] top 100 nua B: MRR 0.4311 H@1 0.3879 H@10 0.5122 (387 cay)
-[theo nut dap an] top 200 nua B: MRR 0.4029 H@1 0.3492 H@10 0.5047 (98 cay)
-[theo cau] top  50 nua B: MRR 0.4312 H@1 0.3894 H@10 0.5091 (409 cay)
-[theo cau] top 100 nua B: MRR 0.4373 H@1 0.3953 H@10 0.5131 (445 cay)
-[theo cau] top 200 nua B: MRR 0.4014 H@1 0.3487 H@10 0.5019 (80 cay)

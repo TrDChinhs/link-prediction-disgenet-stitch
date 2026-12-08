@@ -1,7 +1,0 @@
-biet_k: 500 benh (>= 15 gen train, trong 10981 benh), 30384 cau, so gen ung vien 7791
-k  0: MRR 0.0160 H@1 0.0042 H@10 0.0299 | MRR TB theo benh 0.0176 [0.0157; 0.0197]
-k  1: MRR 0.0256 H@1 0.0101 H@10 0.0473 | MRR TB theo benh 0.0395 [0.0348; 0.0448]
-k  2: MRR 0.0383 H@1 0.0169 H@10 0.0730 | MRR TB theo benh 0.0623 [0.0563; 0.0693]
-k  3: MRR 0.0482 H@1 0.0200 H@10 0.0955 | MRR TB theo benh 0.0782 [0.0710; 0.0855]
-k  5: MRR 0.0700 H@1 0.0299 H@10 0.1402 | MRR TB theo benh 0.1059 [0.0975; 0.1143]
-k 10: MRR 0.1372 H@1 0.0878 H@10 0.2293 | MRR TB theo benh 0.2101 [0.1937; 0.2272]

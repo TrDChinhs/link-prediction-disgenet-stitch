@@ -1,5 +1,0 @@
-  (cat100 la63 ca: 6 cay, 5 s)
-== 3944 cau valid, mu 3, doan bua MRR khoang 0.0038
-nua B valid: POP MRR 0.0184 H@1 0.0067 H@10 0.0289 | vong 1 MRR 0.0223 H@1 0.0062 H@10 0.0428 | giam khao MRR 0.0244 H@1 0.0067 H@10 0.0480
-test: POP MRR 0.0194 H@1 0.0051 H@10 0.0334 | vong 1 MRR 0.0247 H@1 0.0071 H@10 0.0491 | giam khao MRR 0.0288 H@1 0.0086 H@10 0.0628
-test giam khao so voi POP +0.0094 [+0.0052, +0.0135] | so voi vong 1 +0.0041 [+0.0011, +0.0073]

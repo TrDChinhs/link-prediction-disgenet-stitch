@@ -1,7 +1,0 @@
-UMLS: da kiem tra o lan chay thu truoc (K 135, 50 vong: test MRR 0.9655, van dang len)
-== DisGeNET (valid day du) ==
-   valid con (2000) qua tung vong: 0.1686 0.2045 0.1715 0.1589 0.1736
-buoc 3 K 100000: valid MRR 0.1961 H@1 0.1529 H@10 0.2744 | vong tot nhat 2 / 5
-Moc: dem duong (di ngau 3 buoc) valid MRR 0.1773 | BioGraphFusion test MRR 0.429
-Tong thoi gian 0.19 gio | uoc tinh ban day du DisGeNET ~2.7 gio
-CHAY THU: on khi DisGeNET tang ro qua tung vong (lan truoc K 1000 dung yen ~0.089) -> dat THU = False, chay lai

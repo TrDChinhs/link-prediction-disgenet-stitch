@@ -1,8 +1,0 @@
-du doan cay: 34 s
-A, cos p 2 w x1.5 (ban tot nhat hien tai): 0.3392 | 59 s
-cay ^ 0.5, gamma 0.65: w x1 0.3234 w x1.5 0.3230 w x2 0.3181 | 84 s
-cay ^ 1, gamma 0.65: w x1 0.3314 w x1.5 0.3217 w x2 0.3134 | 111 s
-cay ^ 2, gamma 0.65: w x1 0.3210 w x1.5 0.3082 w x2 0.2966 | 136 s
-cay ^ 0.5, gamma 0.00: w x1 0.3204 w x1.5 0.3162 w x2 0.3094 | 161 s
-cay ^ 1, gamma 0.00: w x1 0.3289 w x1.5 0.3189 w x2 0.3121 | 187 s
-cay ^ 2, gamma 0.00: w x1 0.3207 w x1.5 0.3102 w x2 0.2986 | 211 s

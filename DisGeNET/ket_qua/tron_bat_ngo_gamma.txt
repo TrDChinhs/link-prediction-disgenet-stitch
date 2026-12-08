@@ -1,5 +1,0 @@
-valid MRR: xs0:0.2431 xs0.1:0.2483 xs0.2:0.2531 xs0.3:0.2584 xs0.5:0.2709 xs0.7:0.2855 xs0.8:0.2919 xs0.9:0.2937 xs1:0.2761 log0.1:0.2504 log0.3:0.2616 log0.5:0.2704 log1:0.2836 log2:0.2942 log3:0.2978 log5:0.2978 log10:0.2938
-CP mot minh            valid MRR 0.2431 H@1 0.1772 H@10 0.3696 | test MRR 0.2362 H@1 0.1723 H@10 0.3616
-bat ngo mem mot minh   valid MRR 0.2761 H@1 0.2172 H@10 0.3922 | test MRR 0.2698 H@1 0.2107 H@10 0.3856
-CHON ('log', 5)        valid MRR 0.2978 H@1 0.2361 H@10 0.4195 | test MRR 0.2910 H@1 0.2297 H@10 0.4098
-tron cu (gamma 0, log 2) test 0.2749 | BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529

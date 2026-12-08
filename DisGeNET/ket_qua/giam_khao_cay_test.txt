@@ -1,5 +1,0 @@
-﻿TEST cong thuc cu    : MRR 0.3345 H@1 0.2689 H@10 0.4614
-TEST giam khao 2     : MRR 0.3372 H@1 0.2709 H@10 0.4653
-TEST giam khao cay   : MRR 0.3506 H@1 0.2872 H@10 0.4715 (500 cay)
-cay - giam khao 2: +0.0134, 95% bootstrap [+0.0121, +0.0148]; cau tot hon 3650 / te hon 2786
-BioGraphFusion test: MRR 0.429  H@1 0.377  H@10 0.529

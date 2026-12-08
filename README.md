@@ -1,88 +1,98 @@
-# Dự đoán liên kết trên DisGeNET và STITCH, so với BGF
+# kg-rerank: retrieve-and-rerank link prediction on DisGeNET and STITCH
 
-Cập nhật 04/12/2026.
+Clean, English version of the thesis model. Given a query node (a disease, a gene, a protein or a chemical), the model ranks every
+candidate node on the other side of a two-sided graph to find missing edges. It uses **only the training edges of the graph
+itself**: no names, text or outside data.
 
-**Bài toán.** Cho một nút hỏi, xếp hạng mọi nút ứng viên để tìm cạnh còn thiếu.
-- DisGeNET: bệnh ↔ gen (train 91.574, valid 26.164, test 13.082 cạnh).
-- STITCH: gen ↔ hóa chất (train 16.151, valid 4.615, test 2.308 cạnh).
+## Results on test (scored once per finished version)
 
-Mỗi cạnh test được hỏi theo cả 2 chiều. Đáp án đúng khác đã biết bị loại trước khi xếp hạng. Khi hòa điểm thì lấy hạng trung bình. Chỉ số: MRR, H@1, H@10.
+Every test edge is asked in both directions. Other known true answers are filtered out. Ties get the **average** rank.
 
-**Ràng buộc.** Chỉ dùng cạnh train của chính đồ thị: không dùng tên, văn bản hay dữ liệu ngoài. BGF dùng thêm 15.418 cạnh ngoài trên DisGeNET và tính hòa kiểu `min`, cách này có lợi cho BGF.
+| Dataset | Model | MRR | H@1 | H@3 | H@5 | H@10 |
+|---|---|---|---|---|---|---|
+| DisGeNET (26,164 questions) | **kg-rerank** (10 practice worlds + Jaccard + rules) | **0.4709** | **0.4294** | **0.4851** | **0.5109** | **0.5478** |
+| | BGF, paper (5 seeds, min ties) | 0.429 | 0.377 | – | – | 0.529 |
+| | BGF, our rerun, seed 42 (min ties) | 0.3940 | 0.3352 | 0.4180 | 0.4564 | 0.5055 |
+| | BGF, our rerun, seed 42 (average ties) | 0.3568 | 0.2982 | 0.3810 | 0.4194 | 0.4685 |
+| STITCH (4,616 questions) | **kg-rerank** (10 practice worlds) | **0.7149** | **0.6681** | **0.7331** | **0.7621** | **0.8048** |
+| | BGF, paper (5 seeds, min ties) | 0.702 | 0.657 | – | – | 0.795 |
+| | BGF, our rerun (min ties) | 0.6935 | 0.6436 | 0.7123 | 0.7413 | 0.7870 |
 
-## Kết quả test (MRR / H@1 / H@10)
+The BGF paper reports only MRR, H@1 and H@10. BGF also uses 15,418 outside edges on DisGeNET and gives tied candidates the best
+(minimum) rank, which favours it.
 
-| Bộ | Bản | MRR | H@1 | H@10 | Chi phí học |
-|---|---|---|---|---|---|
-| DisGeNET | BGF (bài báo) | 0.429 | 0.377 | 0.529 | |
-| DisGeNET | **Bản chính:** 10 thế giới + Jaccard + luật | **0.4709** | **0.4294** | **0.5478** | 11 hồ sơ ≈ 19 h GPU + ≈ 10 h CPU |
-| DisGeNET | Bản nhẹ: 1 thế giới + bạn cùng top + luật | 0.4573 | 0.4121 | 0.5392 | 2 hồ sơ ≈ 3,5 h GPU |
-| DisGeNET | Không GPU, 10 thế giới | 0.4669 | 0.4264 | 0.5426 | ≈ 10 h CPU |
-| DisGeNET | Không GPU, 4 thế giới | 0.4607 | 0.4176 | 0.5403 | ≈ 2 h CPU |
-| STITCH | BGF (bài báo) | 0.702 | 0.657 | 0.795 | |
-| STITCH | **Bản chính:** 10 thế giới | **0.7149** | **0.6681** | **0.8048** | 11 hồ sơ ≈ 9 h CPU + ≈ 1,7 h CPU |
+## How it works
 
-Bậc thang đầy đủ, chi phí và cách so cho công bằng: [so_sanh_bgf.md](so_sanh_bgf.md).
+1. **Profiles.** One ComplEx embedding (256 complex dimensions) per node, trained together with the votes of step 2. The votes
+   are fixed during training, so the profile learns what the votes get wrong.
+2. **Stage 1 (retrieve).** Score = profile score + similarity-weighted votes (three-step bridges query → known answer → b →
+   candidate, weighted by surprise and by how much b resembles the query) − a small degree penalty. The top 500 candidates
+   are kept. The six stage-1 knobs come from a Powell search on a practice world.
+3. **Clue columns** for each of the 500 candidates: 16 base clues (stage-1 scores, path counts, profile similarity to the
+   query's known answers, degrees, reverse-question scores), 4 Jaccard clues and 4 association-rule clues.
+4. **Practice worlds.** Hide one tenth of the training edges (a fixed hash fold), rebuild everything from the other 90 %, and
+   ask the hidden edges. Ten such worlds give the judges realistic training questions.
+5. **Judges (rerank).** LightGBM LambdaRank. Judge 1 reads the clue columns. Judge 2 also reads "same top" columns: how much
+   each candidate resembles judge 1's current top 5. Final score = z(judge 2) + μ · z(stage-1 score), with μ chosen on half A
+   of valid.
 
-Quy tắc chọn bản: chọn trên nửa A của valid, chấm nửa B một lần, chấm test một lần cho bản đã chốt.
+Model selection: every choice is made on half A of valid; half B is scored once to confirm; test is scored once per finished version.
 
-## Cách làm, nói gọn
+## Reproduce the reported test ranks (no training)
 
-1. **Vòng 1:** hồ sơ ComplEx 256 chiều học cùng phiếu bầu theo độ giống. Mỗi câu hỏi lấy ra 500 ứng viên.
-2. **Cột đặc trưng** cho từng ứng viên: 16 cột cơ bản (điểm, đếm đường đi, độ giống với đáp án đã biết, bậc…), 4 cột Jaccard, 4 cột luật kết hợp.
-3. **"Thế giới luyện tập":** giấu 10% cạnh train (mỗi thế giới giấu một phần khác nhau), rồi học lại hồ sơ và tính cột như thật. Các cạnh bị giấu trở thành đề luyện cho giám khảo.
-4. **Giám khảo 1 và 2:** cây xếp hạng LightGBM (LambdaRank). Giám khảo 2 dùng thêm cột "bạn cùng top", tức độ giống với top 5 của giám khảo 1.
-
-## Chạy bản chính bằng một lệnh
-
-Chạy trong thư mục này. Thêm chữ `STITCH` vào cuối lệnh để chạy bộ STITCH, mặc định là DisGeNET.
+The saved model is small: `models/<dataset>/` holds the profile (68 MB for DisGeNET, 51 MB for STITCH) and the two judges
+(23 MB / 16 MB as text). Prediction also needs the training graph.
 
 ```bash
-python chay_ban_chinh.py              # xem bước nào xong, bước nào thiếu
-python chay_ban_chinh.py chay         # chạy các bước còn thiếu; bị ngắt thì chạy lại, nó làm tiếp
-python chay_ban_chinh.py kiem         # tính lại test từ giám khảo đã lưu, phải ra đúng hạng đã chấm
-python chay_ban_chinh.py chay 4       # cùng công thức nhưng chỉ 4 thế giới (file riêng, không ghi đè)
-python chay_ban_chinh.py B            # chấm nửa B, chỉ 1 lần
-python chay_ban_chinh.py test         # chấm test, chỉ 1 lần
-python chay_ban_chinh.py kiem STITCH
+pip install -r requirements.txt
+python reproduce_test.py STITCH      # a few minutes on a laptop CPU
+python reproduce_test.py DisGeNET    # about 1-3 hours on a laptop CPU
 ```
 
-Script chỉ gọi lại các script trong `DisGeNET/thu_nghiem/` theo đúng thứ tự, nên điểm giữ nguyên. Chế độ `kiem` đã kiểm tra ra đúng hạng test của cả hai bộ (04/12/2026).
+The script rebuilds the shortlist and all clue columns from the graph and the profile, applies the saved judges, and checks that
+every test rank equals `results/<dataset>_test_ranks_reported.npy`. It exits with an error if a single rank differs.
 
-**Hồ sơ:**
-- DisGeNET cần GPU, nên học trên Kaggle bằng `../colab/kaggle_gon.ipynb`, `kaggle_giau456.ipynb`, `kaggle_giau789.ipynb`, rồi đặt file vào `DisGeNET/ket_qua_gon/`.
-- STITCH thì script tự học trên CPU.
+## Train from scratch
 
-Bản không GPU chạy bằng `DisGeNET/thu_nghiem/khong_gpu.py`; xem đầu file đó để biết các bước.
+```bash
+python run_pipeline.py DisGeNET          # list steps
+python run_pipeline.py DisGeNET run      # run missing steps, report half A of valid
+python run_pipeline.py DisGeNET half-b   # once
+python run_pipeline.py DisGeNET test     # once, for a finished version
+```
 
-## Thư mục
+Cost: DisGeNET needs 11 profiles × about 105 min on a T4 GPU, plus about 10 h of CPU for columns and judges. STITCH runs on a CPU
+(11 profiles × about 48 min, plus about 1.7 h).
 
-| Thư mục | Nội dung |
-|---|---|
-| `Code/` | Phần dùng chung: đọc dữ liệu, hồ sơ (`ho_so.py`, `hoc_chung.py`), chấm điểm (`truy_vet.py`), mốc sàn (`dem_duong.py`) |
-| `DisGeNET/thu_nghiem/` | Các bước của bản chính và các thử nghiệm đã làm. Mỗi file có ghi chú cách chạy ở đầu |
-| `DisGeNET/ket_qua/`, `STITCH/ket_qua/` | Cột, giám khảo, hạng, log (`dem_loc.txt`) |
-| `*/ket_qua_gon/` | Hồ sơ của thế giới thật và 10 thế giới luyện tập |
-| `Test/` | Đồ thị đồ chơi để thử quy trình |
-| `../colab/` | Notebook Kaggle/Colab (hồ sơ, chạy lại BGF) |
+Check (STITCH, reusing the saved profiles): the 500-candidate shortlists and 16 clue columns of all 10 practice worlds and of
+valid are bit-identical to the original run, and so is judge 1. The judges are not bit-identical from run to run: multi-threaded
+LightGBM adds floats in a varying order, which can move the early-stopping point. One out-of-fold part stopped at 525 trees
+instead of 946. Valid half A is 0.7256 (mu 2) against 0.7261 (mu 1.5) in the original run. Profile training was not re-run
+here (it needs a GPU).
 
-Trọng số và kết quả trung gian (hàng chục GB) không nằm trong kho. File mô hình cây (`*/ket_qua/*.txt`) có trong kho.
+## Data
 
-**Dữ liệu** (`DisGeNET/data/`, `STITCH/data/`, `UMLS/data/`) không nằm trong kho: lấy từ kho của BGF (BioGraphFusion) và đặt đúng các thư mục này.
+`configs/*.json` point to the data folders of the original research code (`../link_prediction/<dataset>/data/...`); edit
+`data_dir` to wherever you keep the data. The research code itself (Vietnamese file names) is kept in this repository's history,
+commit `6cba640`. Each folder needs
+`nut_loader.txt` (one node name per line; the line number is the node id), `train.txt`, `valid.txt`, `test.txt` (tab-separated
+`head relation tail`) and optionally `facts.txt` (side relations, used only to train profiles). The splits are those of the
+BGF repository; the data is not redistributed here.
 
-## Còn chờ
+## Layout
 
-- Chạy lại BGF trên Kaggle: xong (DisGeNET 2 seed: test 0,3887 và 0,3940, đều dưới 0,429 của bài báo; STITCH 0,6935). Chi tiết ở [so_sanh_bgf.md](so_sanh_bgf.md).
-- BGF DisGeNET chỉ dùng đồ thị (bỏ cạnh ngoài): chưa chạy.
+| Path | Content | Research-code origin |
+|---|---|---|
+| `src/kgrerank/data.py` | load graph, practice worlds, questions, filters | `Code/dem_duong.py` |
+| `src/kgrerank/graph.py` | training graph, bridge weights, similarity-weighted votes | `Code/bat_ngo.py`, `thu_nghiem/giong.py` |
+| `src/kgrerank/profiles.py` | ComplEx profile, joint training with votes | `Code/ho_so.py`, `Code/hoc_chung.py` |
+| `src/kgrerank/stage1.py` | top-500 shortlist, stage-1 knob search | `thu_nghiem/dem.py top`, `thu_nghiem/num_hoc.py` |
+| `src/kgrerank/features.py` | base, Jaccard, rule and same-top columns | `dem.py cot`, `ban_top.py`, `canh_moi.py` |
+| `src/kgrerank/judges.py` | feature rows, LambdaRank judges, out-of-fold scores, μ | `dem_mot.py`, `ban_top.py`, `nhieu_de.py`, `luat_nhe.py` |
+| `src/kgrerank/metrics.py` | filtered rank with average ties, MRR / H@k, bootstrap CI | `Code/truy_vet.py`, `thu_nghiem/dem_gk.py` |
+| `reproduce_test.py` | recompute test from the saved model | `chay_ban_chinh.py kiem` |
+| `run_pipeline.py` | full training | `chay_ban_chinh.py chay` |
 
-## Đã đo: cần bao nhiêu thế giới (05/12/2026)
-
-Cùng công thức bản chính (luật + Jaccard), nửa A valid, MRR / H@1 / H@10:
-
-| Số thế giới | MRR | H@1 | H@10 |
-|---|---|---|---|
-| 4 | 0.4651 | 0.4224 | 0.5448 |
-| 7 | 0.4687 | 0.4273 | 0.5462 |
-| 10 | 0.4705 | 0.4285 | 0.5478 |
-
-Tăng chậm dần (+0.0036 rồi +0.0018). Giữ 10 thế giới làm bản chính; bản 4 và 7 không chấm nửa B / test.
+Vocabulary of the research code (Vietnamese) → this code: *thế giới giấu / giau* → practice world, *hồ sơ* → profile,
+*phiếu* → votes, *vòng 1* → stage 1, *ứng viên* → candidate, *cột* → clue column, *giám khảo* → judge,
+*bạn cùng top* → same top, *luật* → rules, *nửa A / B* → half A / B of valid.

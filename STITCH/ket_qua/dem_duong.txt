@@ -1,5 +1,0 @@
-25015 nut, train 16151 canh, valid 4615, test 2308 (chi khoi 'khong ho gen')
-POP        valid MRR 0.0824 H@1 0.0294 H@10 0.1626 | test MRR 0.0803 H@1 0.0279 H@10 0.1625 | 21s
-dem 3      valid MRR 0.6392 H@1 0.5908 H@10 0.7194 | test MRR 0.6306 H@1 0.5819 H@10 0.7082 | 43s
-di ngau 3  valid MRR 0.6305 H@1 0.5387 H@10 0.7691 | test MRR 0.6197 H@1 0.5264 H@10 0.7587 | 66s
-BioGraphFusion test: MRR 0.702  H@1 0.657  H@10 0.795

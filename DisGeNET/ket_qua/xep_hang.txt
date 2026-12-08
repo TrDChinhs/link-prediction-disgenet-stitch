@@ -1,8 +1,0 @@
-[theo nut dap an] LambdaRank seed 0: MRR 0.4316 H@1 0.3920 H@10 0.5044 (757 cay, 105 s)
-[theo nut dap an] LambdaRank seed 1: MRR 0.4185 H@1 0.3757 H@10 0.4988 (234 cay, 35 s)
-[theo nut dap an] LambdaRank seed 2: MRR 0.4255 H@1 0.3857 H@10 0.5015 (574 cay, 78 s)
-[theo nut dap an] LambdaRank trung binh 3 seed: MRR 0.4295 H@1 0.3884 H@10 0.5068 | cay phan loai 0.4383
-[theo cau] LambdaRank seed 0: MRR 0.4295 H@1 0.3886 H@10 0.5070 (389 cay, 52 s)
-[theo cau] LambdaRank seed 1: MRR 0.4223 H@1 0.3780 H@10 0.5050 (234 cay, 32 s)
-[theo cau] LambdaRank seed 2: MRR 0.4238 H@1 0.3805 H@10 0.5049 (265 cay, 37 s)
-[theo cau] LambdaRank trung binh 3 seed: MRR 0.4286 H@1 0.3853 H@10 0.5100 | cay phan loai 0.439
